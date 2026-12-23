@@ -7,6 +7,7 @@ import { Crumb } from '../components/layout/Shell'
 import { Button, LinkButton } from '../components/ui'
 import { progress, useProgress } from '../lib/progress'
 import { warmPhp } from '../lib/php'
+import { rich } from '../lib/rich'
 import { cn } from '../lib/cn'
 
 export function LessonPage() {
@@ -44,9 +45,12 @@ export function LessonPage() {
 
   const headings = useMemo(
     () =>
-      ref?.lesson.blocks
-        .filter((b): b is { b: 'h2'; text: string } => b.b === 'h2')
-        .map((b) => ({ id: slug(b.text), text: b.text })) ?? [],
+      ref?.lesson.blocks.flatMap((b) => {
+        if (b.b === 'h2') return [{ id: slug(b.text), text: b.text }]
+        if (b.b === 'mistakes') return [{ id: 'mistakes', text: 'Common mistakes' }]
+        if (b.b === 'practice') return [{ id: 'practice', text: 'Your turn' }]
+        return []
+      }) ?? [],
     [ref],
   )
 
@@ -88,7 +92,7 @@ export function LessonPage() {
             <h1 className="font-display text-[2.1rem] leading-[1.12] font-semibold text-ink sm:text-[2.65rem]">
               {lesson.title}
             </h1>
-            <p className="mt-3 text-[1.08rem] leading-relaxed text-ink-2">{lesson.summary}</p>
+            <p className="mt-3 text-[1.08rem] leading-relaxed text-ink-2">{rich(lesson.summary)}</p>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.72rem] text-ink-3">
               <span className="flex items-center gap-1.5">
@@ -200,9 +204,15 @@ export function LessonPage() {
                 <li key={h.id}>
                   <a
                     href={`#${h.id}`}
+                    onClick={(e) => {
+                      /* The router owns the URL hash, so following this link
+                         would leave the lesson. Scroll instead. */
+                      e.preventDefault()
+                      document.getElementById(h.id)?.scrollIntoView({ behavior: 'smooth' })
+                    }}
                     className="block border-l-2 border-transparent py-1 pl-3 text-[0.82rem] leading-snug text-ink-3 transition-colors hover:border-accent hover:text-ink"
                   >
-                    {h.text}
+                    {rich(h.text)}
                   </a>
                 </li>
               ))}

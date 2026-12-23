@@ -14,6 +14,11 @@ const PHP_VERSION = '8.0'
 const DOCROOT = '/www'
 const SHIM_PATH = '/wdsp/mysqli-shim.php'
 const PRELUDE = `<?php require_once '${SHIM_PATH}'; ?>`
+/* A loop that never ends would freeze the tab, because PHP's own time limit
+   needs signals WebAssembly does not have. Ticks give the shim a look-in
+   after every statement, so it can stop the script instead. */
+const GUARDED = `<?php declare(ticks=1); require_once '${SHIM_PATH}'; register_tick_function('__wdsp_tick'); ?>`
+const MAX_OUTPUT = 60_000
 
 export type PhpStatus =
   | { phase: 'idle' }
@@ -172,6 +177,12 @@ export function bridgeMysqli(code: string): string {
     .replace(/\bmysqli::/g, '__wdsp_mysqli::')
 }
 
+/** Keep the start of a runaway output, and the message at the end of it. */
+function trimOutput(text: string) {
+  if (text.length <= MAX_OUTPUT) return { stdout: text, cut: false }
+  return { stdout: text.slice(0, 4000) + '\n' + text.slice(-600).split('\n').slice(1).join('\n'), cut: true }
+}
+
 const FATAL = /(Fatal error|Parse error|Warning|Notice|Deprecated|Uncaught)/
 
 function splitErrors(text: string) {
@@ -242,9 +253,9 @@ async function runPhpNow(code: string, opts: RunOptions = {}): Promise<PhpResult
   const scriptPath = `${DOCROOT}/${scriptName}`
 
   for (const [name, contents] of Object.entries(opts.files ?? {})) {
-    instance.writeFile(`${DOCROOT}/${name}`, PRELUDE + bridgeMysqli(contents))
+    instance.writeFile(`${DOCROOT}/${name}`, GUARDED + bridgeMysqli(contents))
   }
-  instance.writeFile(scriptPath, PRELUDE + bridgeMysqli(code))
+  instance.writeFile(scriptPath, GUARDED + bridgeMysqli(code))
 
   const query = opts.get && Object.keys(opts.get).length ? encodePairs(opts.get) : ''
   const body = opts.post && Object.keys(opts.post).length ? encodePairs(opts.post) : ''
@@ -283,12 +294,13 @@ async function runPhpNow(code: string, opts: RunOptions = {}): Promise<PhpResult
     }
   }
 
-  const stdout = response.text ?? ''
+  const full = response.text ?? ''
+  const { stdout, cut } = trimOutput(full)
   const { body: cleanBody, errs } = splitErrors(stdout)
   const stderr = tidyErrors([errs, response.errors ?? ''].filter(Boolean).join('\n'))
 
   return {
-    output: cleanBody.replace(/^\n+/, ''),
+    output: cleanBody.replace(/^\n+/, '') + (cut ? '\n… (output cut short — there was too much to show)' : ''),
     errors: stderr,
     exitCode: response.exitCode ?? 0,
     ms: performance.now() - started,

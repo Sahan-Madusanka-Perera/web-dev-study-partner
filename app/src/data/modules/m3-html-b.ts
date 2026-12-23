@@ -12,6 +12,20 @@ export const m3LessonsB: Lesson[] = [
     outcomes: ['Organizes data using lists and tables in the web page'],
     blocks: [
       {
+        b: 'plain',
+        text: 'A list needs two tags: one for the **whole list** and one for **each item**. `<ul>` gives bullets, `<ol>` gives numbers, and each item is an `<li>`.',
+        like: 'an egg tray. The tray is `<ul>` or `<ol>`, and each egg is an `<li>`. Eggs go in the tray, never loose on the table.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Unordered list', m: 'A list with bullets. The order does not matter: `<ul>`.' },
+          { w: 'Ordered list', m: 'A list with numbers or letters. The order does matter: `<ol>`.' },
+          { w: 'List item', m: 'One entry in the list: `<li>`.' },
+          { w: 'Nested list', m: 'A list inside an item of another list.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Lists are a common text element on the web, used to break up a page and highlight key points. HTML gives you three kinds, and the choice between them is about **meaning**, not appearance.',
       },
@@ -172,6 +186,27 @@ export const m3LessonsB: Lesson[] = [
         text: 'Write the outer list first and check it renders. Only then open a nested list inside one `<li>`, and close it **before** closing that `<li>`. Indenting your code by one level per nesting depth makes the mistake visible.',
       },
 
+      {
+        b: 'walk',
+        title: 'Build a nested list slowly',
+        lang: 'html',
+        code: `<ol>
+  <li>ICT
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+    </ul>
+  </li>
+  <li>Physics</li>
+</ol>`,
+        steps: [
+          { at: [1, 9], text: 'The outer list. It has numbers, because it is an `<ol>`.' },
+          { at: 2, text: 'Item 1 opens and says *ICT*. Notice that it does **not** close yet.' },
+          { at: [3, 6], text: 'While item 1 is still open, a whole new list goes inside it. This one has bullets.' },
+          { at: 7, text: '**Now** item 1 closes, after the inner list. This is the line everyone gets wrong.' },
+          { at: 8, text: 'Item 2 is an ordinary item. The numbering carries on: 2. Physics.' },
+        ],
+      },
       { b: 'h2', text: 'Description lists' },
       {
         b: 'p',
@@ -213,6 +248,66 @@ export const m3LessonsB: Lesson[] = [
         ],
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'html',
+            wrong: `<ol>
+  <li>ICT</li>
+  <ul>
+    <li>HTML</li>
+  </ul>
+</ol>`,
+            right: `<ol>
+  <li>ICT
+    <ul>
+      <li>HTML</li>
+    </ul>
+  </li>
+</ol>`,
+            why: 'The `<li>` closed too early, so the inner list is not inside any item. It may look the same on screen, but it is invalid and loses the mark.',
+          },
+          {
+            lang: 'html',
+            wrong: `<ol type="A" start="C">`,
+            right: `<ol type="A" start="3">`,
+            why: '`start` always takes a **number**. C is the 3rd letter, so write 3.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Bullets or numbers? (a) How to make tea. (b) Things to buy at the market.',
+            a: '(a) `<ol>`: the steps must be in order. (b) `<ul>`: you can buy them in any order.',
+          },
+          {
+            level: 'try-it',
+            q: 'Write a list that shows: iv. Mango, v. Papaya, vi. Guava.',
+            a: 'Small Roman numerals are `type="i"`, and iv is 4, so start at 4.',
+            aCode: `<ol type="i" start="4">
+  <li>Mango</li>
+  <li>Papaya</li>
+  <li>Guava</li>
+</ol>`,
+          },
+          {
+            level: 'exam',
+            q: 'What does this code display? (3 marks)',
+            code: `<ol type="A" start="4">
+  <li>Input</li>
+  <li>Process
+    <ul><li>CPU</li></ul>
+  </li>
+  <li>Output</li>
+</ol>`,
+            a: '**D. Input**, then **E. Process** with a bullet **CPU** indented beneath it, then **F. Output**. The inner list does not disturb the outer lettering.',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {
@@ -326,6 +421,21 @@ export const m3LessonsB: Lesson[] = [
     outcomes: ['Organizes data using lists and tables in the web page'],
     blocks: [
       {
+        b: 'plain',
+        text: 'A table is built **one row at a time**, from top to bottom. Open a row with `<tr>`, put its cells in from left to right with `<td>`, close the row, and start the next.',
+        like: 'laying floor tiles. Finish the first row of tiles before starting the second. You never lay a whole column at once, and HTML has no tag for a column of cells either.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'tr', m: '**T**able **r**ow: one line across.' },
+          { w: 'td', m: '**T**able **d**ata: one ordinary cell.' },
+          { w: 'th', m: '**T**able **h**eading: a cell that is a label. It comes out bold and centred.' },
+          { w: 'colspan', m: 'How many **columns** a cell covers. The cell gets wider.' },
+          { w: 'rowspan', m: 'How many **rows** a cell covers. The cell gets taller.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Tables display data in a **tabular format** — rows and columns of related values. Everything about them follows from three tags, so start there and add the rest once those are automatic.',
       },
@@ -367,6 +477,28 @@ export const m3LessonsB: Lesson[] = [
         text: 'The number of `<tr>` elements is the number of **rows**. The number of `<td>` elements inside one `<tr>` is the number of **columns**. If a table looks wrong, count those two numbers first.',
       },
 
+      {
+        b: 'walk',
+        title: 'From a drawing to code',
+        lang: 'html',
+        code: `<table border="1">
+  <tr>
+    <th>Fruit</th>
+    <th>Price</th>
+  </tr>
+  <tr>
+    <td>Mango</td>
+    <td>80</td>
+  </tr>
+</table>`,
+        steps: [
+          { at: 1, text: 'Open the table. `border="1"` draws the lines, so use it while you are learning.' },
+          { at: [2, 5], text: 'The **first row**. On paper this is the top line: *Fruit | Price*.' },
+          { at: [3, 4], text: 'Two cells in this row, from left to right. They are labels, so they are `<th>`.' },
+          { at: [6, 9], text: 'The **second row**: *Mango | 80*. These are ordinary values, so they are `<td>`.' },
+          { at: 10, text: 'Close the table. Count again: 2 `<tr>` = 2 rows, and 2 cells in each = 2 columns.' },
+        ],
+      },
       { b: 'h2', text: 'Header cells' },
       {
         b: 'p',
@@ -549,6 +681,55 @@ export const m3LessonsB: Lesson[] = [
         text: 'For `colspan="n"`, delete **n − 1 cells to the right** in the same row. For `rowspan="n"`, delete **n − 1 cells below** in the following rows. Forgetting to delete them is why a student’s table suddenly has an extra column sticking out.',
       },
 
+      { b: 'h3', text: 'A method that always works' },
+      {
+        b: 'steps',
+        items: [
+          {
+            title: 'Draw the table with every line in it',
+            text: 'Ignore the merging at first. Draw the full grid, for example 3 columns by 3 rows.',
+          },
+          {
+            title: 'Write one letter in each square',
+            text: 'Squares that are merged get the **same** letter.',
+            code: `A  A  B
+C  D  E
+C  F  G`,
+          },
+          {
+            title: 'Go along each row and write a cell only the first time you see a letter',
+            text: 'Row 1: A covers 2 columns, so `colspan="2"`, then B. Row 2: C covers 2 rows, so `rowspan="2"`, then D and E. Row 3: C has already been written, so **skip it**. Write only F and G.',
+            code: `<tr> <td colspan="2">A</td> <td>B</td> </tr>
+<tr> <td rowspan="2">C</td> <td>D</td> <td>E</td> </tr>
+<tr> <td>F</td> <td>G</td> </tr>`,
+            lang: 'html',
+          },
+        ],
+      },
+      {
+        b: 'lab',
+        spec: {
+          lab: 'html',
+          title: 'Check the letters method',
+          height: 250,
+          html: `<table border="1" cellpadding="10">
+  <tr>
+    <td colspan="2">A</td>
+    <td>B</td>
+  </tr>
+  <tr>
+    <td rowspan="2">C</td>
+    <td>D</td>
+    <td>E</td>
+  </tr>
+  <tr>
+    <td>F</td>
+    <td>G</td>
+  </tr>
+</table>`,
+          note: 'Compare it with the letter grid above. Then add an extra `<td>X</td>` after G and see what happens when you forget to skip a merged cell.',
+        },
+      },
       { b: 'h2', text: 'Structured tables' },
       {
         b: 'p',
@@ -584,6 +765,92 @@ export const m3LessonsB: Lesson[] = [
         },
       },
 
+      {
+        b: 'note',
+        tone: 'beyond',
+        title: 'Where tfoot goes today',
+        text: 'Older notes put `<tfoot>` before `<tbody>`, as in the lab above. The current HTML standard puts it **after** `<tbody>`, in the order you would read it. Browsers draw the footer at the bottom either way. In the exam, follow your notes; in new work, write it last.',
+      },
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'html',
+            wrong: `<table border="1">
+  <td>Mango</td>
+  <td>80</td>
+</table>`,
+            right: `<table border="1">
+  <tr>
+    <td>Mango</td>
+    <td>80</td>
+  </tr>
+</table>`,
+            why: 'Cells must live inside a row. Browsers often add the missing `<tr>` for you, which is exactly why the mistake survives until the exam.',
+          },
+          {
+            lang: 'html',
+            wrong: `<tr>
+  <th colspan="3">Monday</th>
+  <th></th>
+  <th></th>
+</tr>`,
+            right: `<tr>
+  <th colspan="3">Monday</th>
+</tr>`,
+            why: 'One cell already covers three columns. The two empty cells push the row out to **five** columns, and the table grows an ugly tail on the right.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'A table has 4 rows and 3 columns, with no merged cells. How many `<tr>` and how many cells do you write?',
+            a: '**4** `<tr>` and 4 × 3 = **12** cells.',
+          },
+          {
+            level: 'try-it',
+            q: 'Write a table with this shape: the top row is one wide cell saying *Marks*, and under it are two cells, *ICT* and *78*.',
+            a: 'The top cell covers both columns, so its row holds one cell only.',
+            aCode: `<table border="1">
+  <tr>
+    <th colspan="2">Marks</th>
+  </tr>
+  <tr>
+    <td>ICT</td>
+    <td>78</td>
+  </tr>
+</table>`,
+          },
+          {
+            level: 'exam',
+            q: 'Write the HTML for this table. *Day* covers two rows, and *Periods* covers two columns. (6 marks)',
+            code: `Day      Periods  Periods
+Day      1        2
+Monday   ICT      Maths`,
+            lang: 'text',
+            a: 'Use the letters method. In the second row *Day* has already been written, so that row contains only two cells.',
+            aCode: `<table border="1">
+  <tr>
+    <th rowspan="2">Day</th>
+    <th colspan="2">Periods</th>
+  </tr>
+  <tr>
+    <th>1</th>
+    <th>2</th>
+  </tr>
+  <tr>
+    <td>Monday</td>
+    <td>ICT</td>
+    <td>Maths</td>
+  </tr>
+</table>`,
+            aLang: 'html',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {
@@ -702,6 +969,19 @@ export const m3LessonsB: Lesson[] = [
     minutes: 12,
     outcomes: ['Analyses the arrangement of contents of a web page'],
     blocks: [
+      {
+        b: 'plain',
+        text: '`<div>` and `<span>` are **plain wrappers**. A `<div>` wraps a whole section, and a `<span>` wraps a few words inside a sentence. Alone they change nothing; they give CSS something to style.',
+        like: 'a cardboard box and a rubber band. The box (`<div>`) holds many things and takes up a whole shelf. The rubber band (`<span>`) holds a few pencils together without moving them.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Block', m: 'Starts on a new line and fills the width, like a paragraph.' },
+          { w: 'Inline', m: 'Stays inside the line, like a single word.' },
+          { w: 'Tooltip', m: 'The little box of text that appears when you rest the mouse on something.' },
+        ],
+      },
       {
         b: 'lead',
         text: 'Two tags in HTML do nothing at all on their own. That is their job: they exist so that CSS and JavaScript have something to grab hold of.',
@@ -838,6 +1118,27 @@ export const m3LessonsB: Lesson[] = [
       },
 
       {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: '`<div>` or `<span>`? (a) Turn one word red in the middle of a sentence. (b) Put a border round a heading and two paragraphs.',
+            a: '(a) `<span>`: it stays in the line. (b) `<div>`: it wraps a whole section.',
+          },
+          {
+            level: 'try-it',
+            q: 'Sort into block and inline: `<p>`, `<b>`, `<h1>`, `<span>`, `<div>`, `<a>`.',
+            a: '**Block:** `<p>`, `<h1>`, `<div>`. **Inline:** `<b>`, `<span>`, `<a>`. To check any tag, put two of them side by side. If they stack, they are block.',
+          },
+          {
+            level: 'exam',
+            q: 'Write HTML to make the text **Admissions open** scroll from left to right. (2 marks)',
+            a: 'The default direction is left, so you must state `right`.',
+            aCode: `<marquee direction="right">Admissions open</marquee>`,
+          },
+        ],
+      },
+      {
         b: 'quiz',
         questions: [
           {
@@ -900,6 +1201,10 @@ export const m3LessonsB: Lesson[] = [
       'Organizes data using lists and tables in the web page',
     ],
     blocks: [
+      {
+        b: 'plain',
+        text: 'A long question is only a pile of small ones. Read it with a pencil, underline every *thing* it asks for, and build those things one at a time. Look at the page after each one.',
+      },
       {
         b: 'lead',
         text: 'Everything in Module 3 exists to be combined. This project is deliberately the shape of a practical exam question: a specification in prose, a page to build, and checks that either pass or do not.',
@@ -1026,6 +1331,12 @@ export const m3LessonsB: Lesson[] = [
         },
       },
 
+      {
+        b: 'note',
+        tone: 'tip',
+        title: 'Stuck on a blank page?',
+        text: 'Type the skeleton and nothing else. That is already worth marks, and it is much easier to add to something than to nothing.',
+      },
       { b: 'h2', text: 'Marking yourself honestly' },
       {
         b: 'p',

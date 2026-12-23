@@ -1,5 +1,6 @@
 import type { Lesson, Module } from '../types/content'
 import { modules } from '../data/course'
+import { quizId } from './progress'
 
 export interface LessonRef {
   module: Module
@@ -46,8 +47,8 @@ export function courseMinutes() {
 export function lessonTasks(lesson: Lesson) {
   const quizzes: string[] = []
   const challenges: string[] = []
-  lesson.blocks.forEach((b, i) => {
-    if (b.b === 'quiz') quizzes.push(`${lesson.id}:quiz:${i}`)
+  lesson.blocks.forEach((b) => {
+    if (b.b === 'quiz') quizzes.push(quizId(lesson.id))
     if (b.b === 'challenge') challenges.push(b.spec.id)
   })
   return { quizzes, challenges }

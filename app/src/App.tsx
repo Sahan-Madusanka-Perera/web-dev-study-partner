@@ -2,6 +2,7 @@ import { createHashRouter, RouterProvider } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import { Shell } from './components/layout/Shell'
 import { HomePage } from './pages/HomePage'
+import { StartPage } from './pages/StartPage'
 import { ModulePage } from './pages/ModulePage'
 import { LessonPage } from './pages/LessonPage'
 import { PlaygroundPage } from './pages/PlaygroundPage'
@@ -17,6 +18,7 @@ const router = createHashRouter([
     element: <Shell />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: 'start', element: <StartPage /> },
       { path: 'm/:moduleSlug', element: <ModulePage /> },
       { path: 'm/:moduleSlug/:lessonSlug', element: <LessonPage /> },
       { path: 'playground', element: <PlaygroundPage /> },

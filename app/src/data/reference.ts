@@ -118,6 +118,8 @@ export const sqlReference: RefEntry[] = [
   { name: 'INSERT INTO … VALUES', group: 'Data', what: 'Adds a row.', example: "INSERT INTO classics(author, year) VALUES('Mark Twain', 1876);" },
   { name: 'SELECT … FROM', group: 'Data', what: 'Extracts data. SELECT chooses the columns.', example: 'SELECT author, title FROM classics;' },
   { name: 'WHERE', group: 'Data', what: 'Chooses the rows. One = sign; strings in single quotes.', example: "WHERE author = 'Mark Twain'" },
+  { name: 'LIKE', group: 'Data', what: 'Matches part of a text. % stands for anything, or nothing.', example: "SELECT title FROM classics WHERE title LIKE '%The%';" },
+  { name: 'DISTINCT', group: 'Data', what: 'Removes repeated rows from the answer.', example: 'SELECT DISTINCT category FROM classics;' },
   { name: 'ORDER BY … [DESC]', group: 'Data', what: 'Sorts the results. Ascending by default.', example: 'ORDER BY year DESC' },
   { name: 'GROUP BY', group: 'Data', what: 'Collapses rows into groups; pair with COUNT().', example: 'SELECT category, COUNT(author) FROM classics GROUP BY category;' },
   { name: 'UPDATE … SET … WHERE', group: 'Data', what: 'Changes existing rows. WITHOUT a WHERE it changes every row.', example: "UPDATE users SET email='x' WHERE id=1;" },

@@ -12,6 +12,19 @@ export const m5LessonsC: Lesson[] = [
     outcomes: ['Applies various CSS formatting in HTML web pages to improve the appearance'],
     blocks: [
       {
+        b: 'plain',
+        text: 'A border needs three facts: **how thick, what kind of line, what colour**, in that order. For a tidy table, add one more line: `border-collapse: collapse;`.',
+        like: 'telling someone how to underline a title: “a *thick*, *dotted*, *red* line, please.” If you only say “thick and red”, they still have to ask what kind of line. CSS does not ask. It draws nothing.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'solid / dashed / dotted', m: 'An unbroken line / short strokes / dots.' },
+          { w: 'Collapse', m: 'Join two borders that touch into one line.' },
+          { w: 'Caption', m: 'The title of a table.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Borders define the boundary or outline around an element. They have three parts — **width**, **style** and **colour** — and each can be set separately or together.',
       },
@@ -212,10 +225,62 @@ tr:nth-child(even) td {
   background-color: #faf7f2;
 }`,
           height: 420,
-          note: 'Try `caption-side: top;` to move the caption back above the table. The `nth-child(even)` rule is beyond the syllabus, but it is how striped tables are made.',
+          note: 'Try `caption-side: top;` to move the caption back above the table. The `nth-child(even)` rule is **outside the syllabus**, but it is how striped tables are made.',
         },
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'css',
+            wrong: `div { border: 3px red; }`,
+            right: `div { border: 3px solid red; }`,
+            why: 'The **style** is missing, so it stays at `none` and no border is drawn at all.',
+          },
+          {
+            lang: 'css',
+            wrong: `table { border: 1px solid black; }`,
+            right: `table, th, td { border: 1px solid black; }`,
+            why: 'The left rule draws only the outer edge. Cells need a border of their own.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Write a border that is 1 pixel thick, dashed and green.',
+            a: '`border: 1px dashed green;`',
+          },
+          {
+            level: 'try-it',
+            q: 'Put a thick blue line only **under** every `h2`.',
+            a: 'Use the property for that one side.',
+            aCode: `h2 {
+  border-bottom: 4px solid blue;
+}`,
+            aLang: 'css',
+          },
+          {
+            level: 'exam',
+            q: 'Write CSS for a table with single (not double) black lines, 8px of space inside every cell, and header cells with a yellow background. (4 marks)',
+            a: 'Marks for the group selector with a full border, `border-collapse`, the padding, and the header rule.',
+            aCode: `table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 8px;
+}
+th {
+  background-color: yellow;
+}`,
+            aLang: 'css',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {
@@ -346,6 +411,21 @@ th {
     ],
     blocks: [
       {
+        b: 'plain',
+        text: 'CSS sizes come in two kinds. **Absolute** units never change: `200px` is 200px everywhere. **Relative** units depend on something else: `50%` is half of whatever it sits inside.',
+        like: 'cutting a cake. “A piece 5 cm wide” is absolute: it is the same whatever the cake. “Half the cake” is relative: a bigger cake gives you a bigger piece.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Viewport', m: 'The part of the page you can see: the browser window, or the phone screen.' },
+          { w: 'Parent', m: 'The element that contains this one.' },
+          { w: 'Root', m: 'The outermost element of the page, `<html>`.' },
+          { w: 'Responsive', m: 'A design that rearranges itself to fit a phone, a tablet or a big screen.' },
+          { w: 'Validator', m: 'A tool that checks your code for errors.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'CSS provides a variety of measuring units to define sizes, distances and positions. They divide cleanly into two families, and choosing the wrong family is what makes a layout break on a phone.',
       },
@@ -363,7 +443,7 @@ th {
         compact: true,
         rows: [
           ['`%`', 'A percentage of the parent’s value'],
-          ['`em`', 'The element’s **own** font size'],
+          ['`em`', 'The element’s **own** font size (used on `font-size` itself, the **parent’s** font size)'],
           ['`rem`', 'The **root** (`<html>`) font size'],
           ['`vw`', '1% of the viewport **width**'],
           ['`vh`', '1% of the viewport **height**'],
@@ -382,6 +462,21 @@ th {
         text: '`em` compounds. Nest three elements each set to `1.2em` and the innermost is 1.2 × 1.2 × 1.2 = 1.73 times the base — usually not what you wanted. `rem` always measures from the root, so it never compounds. Prefer `rem` for sizing and `em` only when you deliberately want something to scale with its own text.',
       },
 
+      { b: 'h3', text: 'Turn relative sizes into pixels' },
+      {
+        b: 'p',
+        text: 'Suppose the root font size is 16px (the usual default), the paragraph’s own font size is 20px, its parent is 600px wide, and the window is 1000px wide.',
+      },
+      {
+        b: 'table',
+        head: ['You write', 'Work it out', 'You get'],
+        rows: [
+          ['`width: 50%`', 'half of the **parent**: 600 ÷ 2', '300px'],
+          ['`width: 50vw`', 'half of the **window**: 1000 ÷ 2', '500px'],
+          ['`padding: 2em`', '2 × its **own** font size: 2 × 20', '40px'],
+          ['`padding: 2rem`', '2 × the **root** font size: 2 × 16', '32px'],
+        ],
+      },
       { b: 'h2', text: 'Absolute units' },
       {
         b: 'p',
@@ -527,6 +622,26 @@ p {
       },
 
       {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Sort into relative and absolute: `px`, `%`, `cm`, `rem`, `vw`, `pt`.',
+            a: '**Relative:** `%`, `rem`, `vw`. **Absolute:** `px`, `cm`, `pt`.',
+          },
+          {
+            level: 'try-it',
+            q: 'The root font size is 16px. How many pixels is `1.5rem`? And how many is `0.5in`?',
+            a: '1.5 × 16 = **24px**. One inch is 96px, so half an inch is **48px**.',
+          },
+          {
+            level: 'exam',
+            q: 'State why relative units are preferred for websites that will be viewed on phones as well as computers. (2 marks)',
+            a: 'Relative units **change with the screen or the parent element** (1), so the layout fits both small and large screens. A fixed width in pixels may be too wide for a phone (1).',
+          },
+        ],
+      },
+      {
         b: 'quiz',
         questions: [
           {
@@ -602,6 +717,10 @@ p {
       'Applies various CSS formatting in HTML web pages to improve the appearance',
     ],
     blocks: [
+      {
+        b: 'plain',
+        text: 'Style a page from **big to small**: first the whole page, then headings and paragraphs, then the special boxes. Change one thing, look, then change the next. If something breaks, you know which line did it.',
+      },
       {
         b: 'lead',
         text: 'This is the page you built in Module 3, unchanged. Everything that follows happens in the stylesheet — which is the point of the whole module.',

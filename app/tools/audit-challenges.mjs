@@ -2,6 +2,7 @@
    challenge's own checks, the checks are wrong — and a student following the
    hints correctly would be told they had failed. This catches that. */
 import puppeteer from 'puppeteer-core'
+import { chromePath } from './chrome.mjs'
 import { readFileSync, readdirSync } from 'node:fs'
 
 // Work out which lesson each challenge lives in, straight from the source.
@@ -37,7 +38,7 @@ const wanted = targets.filter(
 )
 
 const browser = await puppeteer.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath: chromePath,
   headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'],
 })
 const page = await browser.newPage()

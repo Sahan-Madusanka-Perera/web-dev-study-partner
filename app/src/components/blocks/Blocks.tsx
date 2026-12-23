@@ -1,10 +1,12 @@
 import { Fragment } from 'react'
-import { BookMarked, CircleAlert, Clock, Info, Lightbulb, ListChecks, ScrollText } from 'lucide-react'
+import { BookMarked, CircleAlert, Clock, Info, Telescope, Lightbulb, ListChecks, ScrollText } from 'lucide-react'
 import type { Block, Lang } from '../../types/content'
 import { rich } from '../../lib/rich'
+import { quizId } from '../../lib/progress'
 import { cn } from '../../lib/cn'
 import { CodePanel, CodeView, CopyButton } from './CodePanel'
 import { Preview } from './Preview'
+import { Mistakes, Plain, Practice, Walk, Words } from './Teaching'
 import { Quiz } from '../quiz/Quiz'
 import { Challenge } from '../quiz/Challenge'
 import { HtmlLab, CssLab } from '../labs/MarkupLab'
@@ -22,14 +24,14 @@ export function Blocks({ blocks, lessonId }: { blocks: Block[]; lessonId: string
            React reuse the instance, so a lab keeps the previous lesson's
            code. Including the lesson id remounts blocks on navigation. */
         <Fragment key={`${lessonId}:${i}`}>
-          <BlockView block={b} lessonId={lessonId} index={i} />
+          <BlockView block={b} lessonId={lessonId} />
         </Fragment>
       ))}
     </>
   )
 }
 
-function BlockView({ block: b, lessonId, index }: { block: Block; lessonId: string; index: number }) {
+function BlockView({ block: b, lessonId }: { block: Block; lessonId: string }) {
   switch (b.b) {
     case 'h2':
       return (
@@ -37,7 +39,7 @@ function BlockView({ block: b, lessonId, index }: { block: Block; lessonId: stri
           id={slug(b.text)}
           className="scroll-mt-24 pt-6 font-display text-[1.62rem] leading-[1.2] font-semibold text-ink first:pt-0 sm:text-[1.85rem]"
         >
-          {b.text}
+          {rich(b.text)}
         </h2>
       )
 
@@ -47,7 +49,7 @@ function BlockView({ block: b, lessonId, index }: { block: Block; lessonId: stri
           id={slug(b.text)}
           className="scroll-mt-24 pt-3 font-sans text-[1.06rem] font-semibold tracking-normal text-ink"
         >
-          {b.text}
+          {rich(b.text)}
         </h3>
       )
 
@@ -90,7 +92,7 @@ function BlockView({ block: b, lessonId, index }: { block: Block; lessonId: stri
         <dl className="divide-y divide-rule overflow-hidden rounded-xl border border-rule bg-surface">
           {b.items.map((item, i) => (
             <div key={i} className="grid gap-1 px-4 py-3 sm:grid-cols-[10.5rem_minmax(0,1fr)] sm:gap-4">
-              <dt className="font-semibold text-ink">{item.term}</dt>
+              <dt className="font-semibold text-ink">{rich(item.term)}</dt>
               <dd className="text-[0.95rem] leading-relaxed text-ink-2">{rich(item.desc)}</dd>
             </div>
           ))}
@@ -172,15 +174,23 @@ function BlockView({ block: b, lessonId, index }: { block: Block; lessonId: stri
       return (
         <figure className="bleed my-1">
           <div className="overflow-x-auto rounded-xl border border-rule bg-surface">
-            <table className="w-full min-w-max border-collapse text-left">
+            {/* Cells wrap, so nothing hides past the edge. Wide tables keep a
+                minimum width on a phone and scroll rather than crush. */}
+            <table
+              className={cn(
+                'w-full border-collapse text-left',
+                b.head.length === 3 && 'min-w-[26rem]',
+                b.head.length > 3 && 'min-w-[30rem]',
+              )}
+            >
               <thead>
                 <tr className="bg-surface-sunk">
                   {b.head.map((h, i) => (
                     <th
                       key={i}
-                      className="border-b border-rule px-3.5 py-2.5 font-mono text-[0.7rem] font-semibold tracking-[0.08em] text-ink-2 uppercase"
+                      className="border-b border-rule px-3.5 py-2.5 font-mono text-[0.7rem] font-semibold tracking-[0.08em] text-ink-2 uppercase [&_code]:tracking-normal [&_code]:normal-case"
                     >
-                      {h}
+                      {rich(h)}
                     </th>
                   ))}
                 </tr>
@@ -223,7 +233,7 @@ function BlockView({ block: b, lessonId, index }: { block: Block; lessonId: stri
                   className={cn('size-2 rounded-full', i === 0 ? 'bg-accent' : 'bg-[var(--lang-css)]')}
                   aria-hidden
                 />
-                {side.title}
+                {rich(side.title)}
               </p>
               <ul className="space-y-1.5">
                 {side.items.map((item, j) => (
@@ -252,7 +262,7 @@ function BlockView({ block: b, lessonId, index }: { block: Block; lessonId: stri
                   aria-hidden
                 />
               )}
-              <p className="font-semibold text-ink">{s.title}</p>
+              <p className="font-semibold text-ink">{rich(s.title)}</p>
               <p className="mt-0.5 leading-relaxed text-ink-2">{rich(s.text)}</p>
               {s.code && (
                 <div className="mt-2.5">
@@ -299,13 +309,13 @@ function BlockView({ block: b, lessonId, index }: { block: Block; lessonId: stri
         <div className="my-1 overflow-hidden rounded-xl border border-rule bg-surface">
           {b.title && (
             <p className="border-b border-rule bg-surface-sunk px-4 py-2 font-mono text-[0.7rem] tracking-[0.1em] text-ink-3 uppercase">
-              {b.title}
+              {rich(b.title)}
             </p>
           )}
           <dl className="divide-y divide-rule">
             {b.items.map((kv, i) => (
               <div key={i} className="grid gap-0.5 px-4 py-2.5 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-4">
-                <dt className="font-mono text-[0.84rem] text-ink">{kv.k}</dt>
+                <dt className="font-mono text-[0.84rem] text-ink">{rich(kv.k)}</dt>
                 <dd className="text-[0.9rem] leading-relaxed text-ink-2">{rich(kv.v)}</dd>
               </div>
             ))}
@@ -320,7 +330,7 @@ function BlockView({ block: b, lessonId, index }: { block: Block; lessonId: stri
       return <Widget spec={b.spec} />
 
     case 'quiz':
-      return <Quiz id={`${lessonId}:quiz:${index}`} title={b.title} questions={b.questions} />
+      return <Quiz id={quizId(lessonId)} title={b.title} questions={b.questions} />
 
     case 'challenge':
       return <Challenge spec={b.spec} />
@@ -342,6 +352,21 @@ function BlockView({ block: b, lessonId, index }: { block: Block; lessonId: stri
           </ul>
         </aside>
       )
+
+    case 'plain':
+      return <Plain text={b.text} like={b.like} />
+
+    case 'words':
+      return <Words items={b.items} />
+
+    case 'walk':
+      return <Walk title={b.title} lang={b.lang} code={b.code} steps={b.steps} />
+
+    case 'mistakes':
+      return <Mistakes items={b.items} />
+
+    case 'practice':
+      return <Practice items={b.items} />
 
     case 'divider':
       return <hr className="my-9 border-t border-rule" />
@@ -401,6 +426,7 @@ const TONES: Record<
   exam: { icon: ScrollText, ring: 'border-ok/40', bg: 'bg-ok-tint/70', ink: 'text-ink-2', label: 'In the exam' },
   syllabus: { icon: BookMarked, ring: 'border-rule-strong', bg: 'bg-surface-sunk', ink: 'text-ink-2', label: 'Syllabus' },
   history: { icon: Clock, ring: 'border-rule-strong', bg: 'bg-surface-sunk', ink: 'text-ink-2', label: 'History' },
+  beyond: { icon: Telescope, ring: 'border-dashed border-violet/50', bg: 'bg-violet-tint/50', ink: 'text-ink-2', label: 'Outside the syllabus' },
 }
 
 function Note({ tone, title, text }: { tone: string; title?: string; text: string }) {
@@ -410,7 +436,12 @@ function Note({ tone, title, text }: { tone: string; title?: string; text: strin
     <aside className={cn('my-1 flex gap-3 rounded-xl border px-4 py-3.5', t.ring, t.bg)}>
       <Icon className="mt-[3px] size-[18px] shrink-0 text-ink-2" strokeWidth={1.9} />
       <div className="min-w-0">
-        <p className="font-semibold text-ink">{title ?? t.label}</p>
+        {tone === 'beyond' && title && (
+          <p className="mb-0.5 font-mono text-[0.66rem] tracking-[0.1em] text-violet-ink uppercase">
+            Outside the syllabus — not examined
+          </p>
+        )}
+        <p className="font-semibold text-ink">{title ? rich(title) : t.label}</p>
         <p className={cn('mt-0.5 text-[0.93rem] leading-relaxed', t.ink)}>{rich(text)}</p>
       </div>
     </aside>

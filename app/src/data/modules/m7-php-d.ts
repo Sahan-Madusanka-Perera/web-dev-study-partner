@@ -12,6 +12,22 @@ export const m7LessonsD: Lesson[] = [
     outcomes: ['Creates data source and enters data', 'Develop simple web based information systems'],
     blocks: [
       {
+        b: 'plain',
+        text: 'A SELECT query is almost an English sentence: *“**show** me these columns, **from** this table, **where** this is true, **in this order**.”* Write it in that order every time.',
+        like: 'asking a librarian. “Show me the *titles and authors*, from the *fiction shelf*, where the *year is after 1850*, in *alphabetical order*.” You say what you want. How to find it is the librarian’s problem.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'SELECT', m: 'Which **columns** to show. `*` means all of them.' },
+          { w: 'FROM', m: 'Which table.' },
+          { w: 'WHERE', m: 'Which **rows**. Leave it out and you get every row.' },
+          { w: 'ORDER BY', m: 'How to sort the answer. `DESC` means from biggest to smallest, or Z to A.' },
+          { w: 'GROUP BY', m: 'Put equal rows together, usually to count them.' },
+          { w: 'Join', m: 'Combine two tables through a column they share.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Everything in this lesson runs against the `publications` database — the resource book’s own `classics` table, already loaded. Change any query and press Run; the engine is real, so a mistake produces a real error message.',
       },
@@ -72,6 +88,22 @@ WHERE author = 'Mark Twain';`,
         text: 'SQL uses a **single** `=` to compare, not the `==` of PHP. And string comparisons need **single quotes**: `WHERE author = \'Mark Twain\'`.',
       },
 
+      { b: 'h3', text: 'From English to SQL' },
+      {
+        b: 'table',
+        head: ['The question', 'The SQL'],
+        rows: [
+          ['Show everything about every book', '`SELECT * FROM classics;`'],
+          ['Show the titles of all plays', '`SELECT title FROM classics WHERE category = \'Play\';`'],
+          ['Which books came out after 1850?', '`SELECT title FROM classics WHERE year > 1850;`'],
+          ['Fiction written before 1850', '`SELECT title FROM classics WHERE category = \'Fiction\' AND year < 1850;`'],
+          ['How many books are there?', '`SELECT COUNT(*) FROM classics;`'],
+        ],
+      },
+      {
+        b: 'p',
+        text: 'Copy any of these into the lab above and run it. Then make up a question of your own and try to answer it.',
+      },
       { b: 'h2', text: 'ORDER BY' },
       {
         b: 'p',
@@ -124,6 +156,37 @@ GROUP BY category;`,
         caption: 'The expected output — three groups, because there are three distinct categories among the five books.',
       },
 
+      { b: 'h2', text: 'LIKE and DISTINCT' },
+      {
+        b: 'p',
+        text: 'Two small words that save a lot of work. **`LIKE`** finds text that *contains* something. **`DISTINCT`** removes repeats from the answer.',
+      },
+      {
+        b: 'table',
+        head: ['You write', 'It finds'],
+        rows: [
+          ['`WHERE author LIKE \'Charles%\'`', 'Authors that **start** with *Charles*. The `%` means “anything, or nothing, can go here”'],
+          ['`WHERE title LIKE \'%The%\'`', 'Titles with *The* **anywhere** in them'],
+          ['`WHERE title LIKE \'%Shop\'`', 'Titles that **end** with *Shop*'],
+          ['`SELECT DISTINCT category FROM classics;`', 'Each category **once**, however many books share it'],
+        ],
+      },
+      {
+        b: 'lab',
+        spec: {
+          lab: 'sql',
+          title: 'LIKE and DISTINCT',
+          seed: 'publications',
+          sql: `SELECT title, author
+FROM classics
+WHERE author LIKE 'Charles%';
+
+SELECT category FROM classics;
+
+SELECT DISTINCT category FROM classics;`,
+          note: 'Compare the last two results. The first lists a category for **every** book, so *Fiction* is repeated. `DISTINCT` shows each one only once.',
+        },
+      },
       { b: 'h2', text: 'Joining two tables' },
       {
         b: 'p',
@@ -153,6 +216,20 @@ WHERE customers.isbn = classics.isbn;`,
         text: 'Both tables have a column called `isbn`, so `WHERE isbn = isbn` would be ambiguous. Writing `customers.isbn = classics.isbn` says exactly which one you mean. The `table.column` form is needed whenever a name appears in more than one table.',
       },
 
+      { b: 'h3', text: 'What a join does, by hand' },
+      {
+        b: 'p',
+        text: 'A customer row has an ISBN but no title. A book row has the same ISBN **and** a title. Take one customer, find the book with the matching number, and put the two rows side by side. Repeat for every customer.',
+      },
+      {
+        b: 'code',
+        lang: 'text',
+        code: `customers                         classics
+Nimali Perera | 9781598184891  -->  9781598184891 | The Adventures of Tom Sawyer
+                       the same number
+
+result:  Nimali Perera | Mark Twain | The Adventures of Tom Sawyer`,
+      },
       { b: 'h2', text: 'Putting it together' },
       {
         b: 'lab',
@@ -178,6 +255,59 @@ ORDER BY year DESC;
         },
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'sql',
+            wrong: `SELECT title FROM classics
+WHERE category == "Play";`,
+            right: `SELECT title FROM classics
+WHERE category = 'Play';`,
+            why: 'SQL compares with **one** equals sign, and text goes in single quotes. The double `==` belongs to PHP.',
+          },
+          {
+            lang: 'sql',
+            wrong: `SELECT title FROM classics
+ORDER BY year
+WHERE year > 1800;`,
+            right: `SELECT title FROM classics
+WHERE year > 1800
+ORDER BY year;`,
+            why: 'The order of the parts is fixed: SELECT, FROM, WHERE, GROUP BY, ORDER BY. You choose the rows first and sort them last.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Say this in plain English: `SELECT name FROM students WHERE grade = \'13A\' ORDER BY name;`',
+            a: '“Show me the **names** of the students in **13A**, in **alphabetical order**.”',
+          },
+          {
+            level: 'try-it',
+            q: 'A table `players` has the columns `name`, `sport` and `age`. Write a query for the names and ages of cricket players under 18, with the youngest first.',
+            a: 'Two conditions joined with AND. Ascending is the default order, so you do not need to write it.',
+            aCode: `SELECT name, age
+FROM players
+WHERE sport = 'Cricket' AND age < 18
+ORDER BY age;`,
+            aLang: 'sql',
+          },
+          {
+            level: 'exam',
+            q: 'Tables: `student(index_no, name)` and `result(index_no, subject, grade)`. Write SQL to list the name and grade of every student for the subject ICT. (4 marks)',
+            a: 'Join on the shared column, then add the condition. Write `student.index_no`, because the column exists in both tables.',
+            aCode: `SELECT name, grade
+FROM student, result
+WHERE student.index_no = result.index_no
+  AND subject = 'ICT';`,
+            aLang: 'sql',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {
@@ -294,6 +424,22 @@ ORDER BY year;`,
     minutes: 17,
     outcomes: ['Creates PHP code to save/retrieve data to and from MySQL'],
     blocks: [
+      {
+        b: 'plain',
+        text: 'Before PHP can use a database it must **connect** to it, giving four things: *where* the database is, *who* you are, your *password*, and *which* database you want. Then always check that it worked.',
+        like: 'making a phone call. You dial the number (server), say who is calling (username), prove it (password), and ask for the right department (database). If nobody answers, there is no point in talking, so you put the phone down. That is `die()`.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Credentials', m: 'The details that prove who you are: the username and password.' },
+          { w: 'Object', m: 'A thing in a program that holds values and can do jobs. `$conn` is one.' },
+          { w: '->', m: 'Read it as “’s”. `$conn->connect_error` is “the connection’s connect error”.' },
+          { w: 'Property', m: 'A value that belongs to an object. No brackets: `$conn->error`.' },
+          { w: 'Method', m: 'A job that an object can do. It has brackets: `$conn->close()`.' },
+          { w: 'Procedural', m: 'The style that uses ordinary functions, such as `mysqli_connect()`.' },
+        ],
+      },
       {
         b: 'lead',
         text: 'PHP offers several extensions for database interaction, with **PDO (PHP Data Objects)** and **MySQLi (MySQL Improved)** the most commonly used. They let PHP connect to database management systems such as MySQL, PostgreSQL and SQLite. This course uses MySQLi, as the syllabus does.',
@@ -421,6 +567,33 @@ $conn->close();
         text: 'Even when the connection **fails**, `new mysqli` still creates an instance of the class. `$conn` is therefore always an object, so `if (!$conn)` would never be true. You must instead check the **`connect_error` property**: `if ($conn->connect_error)`. This is the single most examined difference between the two approaches.',
       },
 
+      {
+        b: 'walk',
+        title: 'The same four steps, every time',
+        lang: 'php',
+        code: `$conn = new mysqli("localhost", "root", "", "mydb");
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+$conn->query("DELETE FROM users WHERE id = 3");
+
+$conn->close();`,
+        steps: [
+          { at: 1, text: '**Connect.** Always in this order: server, username, password, database. `""` is an empty password.' },
+          { at: 3, text: '**Check.** “Does the connection have an error?” If everything is fine this is empty, and the block is skipped.' },
+          { at: 4, text: 'If there was an error, show it and stop. Nothing below would work anyway.' },
+          { at: 7, text: '**Work.** Send some SQL. The SQL is only text inside quotation marks; PHP passes it on without understanding it.' },
+          { at: 9, text: '**Close.** Hang up the phone.' },
+        ],
+      },
+      {
+        b: 'note',
+        tone: 'beyond',
+        title: 'If your own XAMPP shows “Uncaught mysqli_sql_exception”',
+        text: 'Since PHP 8.1 a failed connection **stops the script straight away** with that message, before the `if` is reached. Your code is still right for the exam, and nothing changes when the connection works. To see the older behaviour while you practise, put `mysqli_report(MYSQLI_REPORT_OFF);` on the line before you connect.',
+      },
       { b: 'h2', text: 'The two approaches side by side' },
       {
         b: 'table',
@@ -484,6 +657,59 @@ $conn->close();
         text: '`$conn->query()` returns **TRUE** for a successful INSERT, UPDATE, DELETE or CREATE, and a **result object** for a successful SELECT. Comparing with `=== TRUE` therefore only makes sense for statements that do not return rows.',
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'php',
+            wrong: `$conn = new mysqli("localhost", "mydb", "root", "");`,
+            right: `$conn = new mysqli("localhost", "root", "", "mydb");`,
+            why: 'The order matters: **server, user, password, database**. Remember it as *where, who, secret, which*.',
+          },
+          {
+            lang: 'php',
+            wrong: `$conn = new mysqli(…);
+if (!$conn) { die("Failed"); }`,
+            right: `$conn = new mysqli(…);
+if ($conn->connect_error) { die("Failed"); }`,
+            why: '`new` always makes an object, even when the connection fails, so `!$conn` is never true. `if (!$conn)` belongs with `mysqli_connect()`.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Procedural or object-oriented? (a) `mysqli_query($conn, $sql)` (b) `$conn->query($sql)`',
+            a: '(a) **Procedural**: a function that is given the connection. (b) **Object-oriented**: the connection itself does the job, through the arrow.',
+          },
+          {
+            level: 'try-it',
+            q: 'Write one line that connects to a database called `library` on this computer, as user `admin` with the password `abc123`.',
+            a: 'Where, who, secret, which.',
+            aCode: `$conn = new mysqli("localhost", "admin", "abc123", "library");`,
+            aLang: 'php',
+          },
+          {
+            level: 'exam',
+            q: 'Rewrite this using the procedural style. (3 marks)',
+            code: `$conn = new mysqli("localhost", "root", "", "shop");
+if ($conn->connect_error) {
+    die("Failed");
+}
+$conn->close();`,
+            lang: 'php',
+            a: 'Three changes: how you connect, how you check, and how you close.',
+            aCode: `$conn = mysqli_connect("localhost", "root", "", "shop");
+if (!$conn) {
+    die("Failed");
+}
+mysqli_close($conn);`,
+            aLang: 'php',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {
@@ -618,6 +844,21 @@ $conn->close();
     ],
     blocks: [
       {
+        b: 'plain',
+        text: 'There are only four things you ever do with stored data: **add** it, **read** it, **change** it and **remove** it. In SQL these are INSERT, SELECT, UPDATE and DELETE. The PHP round them is nearly the same each time.',
+        like: 'the contacts on your phone. Add a friend. Look one up. Change a number. Delete someone. Every information system in the world is those four buttons.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'CRUD', m: 'Create, Read, Update, Delete: the four jobs, in initials.' },
+          { w: 'Result', m: 'What a SELECT gives back: a pile of rows, waiting to be read.' },
+          { w: 'Fetch', m: 'Take the next row from the pile.' },
+          { w: 'Escape', m: 'Mark special characters so that they are treated as plain text.' },
+          { w: 'SQL injection', m: 'An attack: typing SQL into a form to trick the database.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Four operations cover almost everything a database-backed site does: **create, read, update, delete**. Everything below runs against the live `mydb` database — press Run and watch the schema panel change.',
       },
@@ -693,7 +934,7 @@ if ($result->num_rows > 0) {
 $conn->close();
 ?>`,
           height: 400,
-          note: 'The `while` loop is the pattern to memorise. `fetch_assoc()` returns the **next** row each time it is called, and **false** when there are none left — which is exactly what ends the loop.',
+          note: 'The `while` loop is the pattern to memorise. `fetch_assoc()` returns the **next** row each time it is called, and nothing (`NULL`) when there are none left. That counts as false, which is exactly what ends the loop.',
         },
       },
       {
@@ -709,7 +950,7 @@ $conn->close();
           },
           {
             term: '$result->fetch_assoc()',
-            desc: 'Retrieves the next row as an **associative array**, where the keys are the **column names** of the table. Returns **FALSE** when there are no more rows.',
+            desc: 'Retrieves the next row as an **associative array**, where the keys are the **column names** of the table. When there are no more rows it returns **NULL**, which counts as false. Many notes simply say it “returns false”.',
           },
         ],
       },
@@ -717,7 +958,7 @@ $conn->close();
         b: 'note',
         tone: 'exam',
         title: 'Why the while loop works',
-        text: '`while ($row = $result->fetch_assoc())` does two things at once: it **assigns** the next row to `$row`, and then **tests** whether that assignment produced something truthy. When the rows run out, `fetch_assoc()` returns false, the test fails and the loop stops. Being able to explain that line earns full marks.',
+        text: '`while ($row = $result->fetch_assoc())` does two things at once: it **assigns** the next row to `$row`, and then **tests** whether that assignment produced something truthy. When the rows run out, `fetch_assoc()` returns NULL, which counts as false, so the test fails and the loop stops. Being able to explain that line earns full marks.',
       },
       {
         b: 'p',
@@ -747,6 +988,23 @@ mysqli_close($conn);
 ?>`,
       },
 
+      {
+        b: 'walk',
+        title: 'The reading loop, slowly',
+        lang: 'php',
+        code: `$result = $conn->query("SELECT * FROM users");
+
+while ($row = $result->fetch_assoc()) {
+    echo $row["username"] . "<br>";
+}`,
+        steps: [
+          { at: 1, text: 'Ask for all the users. `$result` is not the names themselves. Think of it as a **pile of cards**, one for each user, face down.' },
+          { at: 3, text: '`fetch_assoc()` picks up the **top card** and puts it in `$row`.' },
+          { at: 3, text: 'Was there a card? Yes, so go into the loop.' },
+          { at: 4, text: '`$row` is an associative array. The **column names are the keys**, so `$row["username"]` is this person’s name.' },
+          { at: 3, text: 'Back to the top: pick up the next card. When the pile is empty there is no card, so the answer counts as *false* and the loop ends.' },
+        ],
+      },
       { b: 'h2', text: '3. Updating data' },
       {
         b: 'p',
@@ -890,8 +1148,8 @@ $conn->close();
       },
       {
         b: 'note',
-        tone: 'tip',
-        title: 'Beyond the syllabus: prepared statements',
+        tone: 'beyond',
+        title: 'Prepared statements',
         text: 'Escaping is what the syllabus teaches, and it works. Professionals now prefer **prepared statements**, which send the SQL and the data to the server separately so the data can never be read as code. You will meet `$conn->prepare()` and `bind_param()` if you continue with PHP.',
       },
 
@@ -902,6 +1160,7 @@ $conn->close();
           lab: 'form',
           title: 'A form that really writes to the database',
           formHtml: `<form method="post" action="process.php">
+  <fieldset>
   <legend>Data entry form</legend>
   <p>
     <label for="userName">Username: </label>
@@ -923,6 +1182,7 @@ $conn->close();
     <input type="checkbox" name="agree" value="yes" checked> I agree!
   </p>
   <input type="submit" value="Save to database">
+</fieldset>
 </form>`,
           handler: `<?php
 $conn = new mysqli("localhost", "root", "", "mydb");
@@ -1010,6 +1270,79 @@ $row    = $result->fetch_assoc();
       },
 
       {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'php',
+            wrong: `$sql = "INSERT INTO users (username, age)
+        VALUES ($name, $age)";`,
+            right: `$sql = "INSERT INTO users (username, age)
+        VALUES ('$name', $age)";`,
+            why: 'Text values need single quotes **inside** the SQL, even when they come from a variable. Numbers do not. To find the mistake, `echo $sql;` and look at what was really sent.',
+          },
+          {
+            lang: 'php',
+            wrong: `$row = $result->fetch_assoc();
+while ($row) {
+    echo $row["username"];
+}`,
+            right: `while ($row = $result->fetch_assoc()) {
+    echo $row["username"];
+}`,
+            why: 'The left one takes a single row and prints it for ever. The fetching must happen **in the condition**, so that every turn picks up a new row.',
+          },
+          {
+            lang: 'sql',
+            wrong: `DELETE FROM users;`,
+            right: `DELETE FROM users WHERE id = 3;`,
+            why: 'No WHERE means **everyone**. The table is emptied, without asking and without any undo.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Which SQL command does each button need: *Save new student*, *Show all students*, *Change phone number*, *Remove student*?',
+            a: '`INSERT`, `SELECT`, `UPDATE` and `DELETE`.',
+          },
+          {
+            level: 'try-it',
+            q: 'Write the SQL that changes the price of the item with code 7 to 450, in the table `items`.',
+            a: 'Write the WHERE first, so that you cannot forget it.',
+            aCode: `UPDATE items
+SET price = 450
+WHERE code = 7;`,
+            aLang: 'sql',
+          },
+          {
+            level: 'exam',
+            q: 'A form sends `title` and `year` by POST. Write PHP that saves them in the table `books` of the database `library`. (8 marks)',
+            a: 'Marks for connecting, checking, collecting the data, escaping it, correct SQL, running it, and closing.',
+            aCode: `<?php
+$conn = new mysqli("localhost", "root", "", "library");
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+$title = mysqli_real_escape_string($conn, $_POST['title']);
+$year  = (int) $_POST['year'];
+
+$sql = "INSERT INTO books (title, year) VALUES ('$title', $year)";
+
+if ($conn->query($sql) === TRUE) {
+    echo "Saved";
+} else {
+    echo "Error: " . $conn->error;
+}
+$conn->close();
+?>`,
+            aLang: 'php',
+          },
+        ],
+      },
+      {
         b: 'challenge',
         spec: {
           id: 'm7c13',
@@ -1078,10 +1411,15 @@ $conn->close();
           },
           {
             kind: 'mcq',
-            q: 'What does `fetch_assoc()` return when there are no more rows?',
-            options: ['0', 'An empty array', 'FALSE', 'NULL, then an error'],
+            q: 'What makes `while ($row = $result->fetch_assoc())` stop?',
+            options: [
+              'It counts to `num_rows` and then stops',
+              'PHP closes the connection after the last row',
+              'When no rows are left, `fetch_assoc()` gives a value that counts as false',
+              'A `break` is added automatically',
+            ],
             answer: 2,
-            why: 'It returns FALSE, which is what makes `while ($row = $result->fetch_assoc())` stop.',
+            why: 'Each turn assigns the next row and tests it. With no rows left there is nothing to assign (NULL), and that counts as false, so the loop ends.',
           },
           {
             kind: 'mcq',
@@ -1147,6 +1485,16 @@ $conn->close();
     outcomes: ['Develop simple web based information systems'],
     blocks: [
       {
+        b: 'plain',
+        text: 'Each of these looks big. It is not. Every one is the same four steps: **collect** the input, **check** it, **work** something out, **show** the answer. Find those four in each solution before you read the details.',
+      },
+      {
+        b: 'note',
+        tone: 'tip',
+        title: 'How to use this lesson',
+        text: 'Read the brief, close your eyes to the solution, and write down the four steps in plain English. Then compare. Planning in words first is how experienced programmers work as well.',
+      },
+      {
         b: 'lead',
         text: 'The resource book sets five PHP exercises. Each one combines several lessons from this module, and each is the shape of a practical question. Work through them in order — they get harder.',
       },
@@ -1200,8 +1548,66 @@ if ($tries >= 5) {
 }
 ?>`,
           height: 260,
-          note: 'Change the hidden `secret` value and play again. To make it genuinely random, replace the hidden field with `rand(1, 100)` stored in a session — which is beyond the syllabus but worth knowing exists.',
+          note: 'Change the hidden `secret` value and play again. This lab forgets everything between guesses, so it always says *Guess 1*. The complete version below remembers.',
         },
+      },
+
+      { b: 'h3', text: 'The complete game, with five chances' },
+      {
+        b: 'p',
+        text: 'A web page forgets everything once it has been sent. So how does it remember the secret number and count the guesses? It writes both into **hidden fields**, and the browser sends them back with the next guess. The whole game is one file that posts to itself. Try it on your own computer with XAMPP.',
+      },
+      {
+        b: 'code',
+        lang: 'php',
+        filename: 'guess.php',
+        code: `<?php
+// guess.php — save it in htdocs and open http://localhost/guess.php
+
+$secret  = (int) ($_POST['secret'] ?? rand(1, 100));  // first visit: think of a number
+$tries   = (int) ($_POST['tries'] ?? 0);              // guesses used so far
+$message = "I am thinking of a number from 1 to 100.";
+$over    = false;
+
+if (isset($_POST['guess'])) {
+    $guess = (int) $_POST['guess'];
+    $tries++;
+
+    if ($guess == $secret) {
+        $message = "Correct! You needed $tries guess(es).";
+        $over = true;
+    } elseif ($tries >= 5) {
+        $message = "No more chances. The number was $secret.";
+        $over = true;
+    } elseif ($guess < $secret) {
+        $message = "$guess is too low.";
+    } else {
+        $message = "$guess is too high.";
+    }
+}
+
+echo "<p>$message</p>";
+
+if ($over) {
+    echo "<a href='guess.php'>Play again</a>";
+} else {
+    $left = 5 - $tries;
+    echo "<form method='post' action='guess.php'>
+        <input type='hidden' name='secret' value='$secret'>
+        <input type='hidden' name='tries' value='$tries'>
+        <input type='number' name='guess' min='1' max='100' required>
+        <input type='submit' value='Guess'>
+        ($left left)
+    </form>";
+}
+?>`,
+        caption: '`??` means “use this if it exists, otherwise use that”. On the first visit nothing has been posted, so a new number is chosen.',
+      },
+      {
+        b: 'note',
+        tone: 'beyond',
+        title: 'Hidden is not secret',
+        text: 'A player can find the number with *View Source*. A real game would keep it on the server, in a **session** (`$_SESSION`), which the syllabus names but does not teach.',
       },
 
       { b: 'h2', text: 'Exercise 2 — the Amazon store selector' },
@@ -1377,7 +1783,7 @@ echo "<p>$desc</p>";
       },
       {
         b: 'note',
-        tone: 'tip',
+        tone: 'beyond',
         title: 'About real file uploads',
         text: 'A genuine upload needs `<form enctype="multipart/form-data">`, `<input type="file">`, and the `$_FILES` superglobal with `move_uploaded_file()`. That is beyond this syllabus, but knowing the three pieces exist is worth a mark in a discussion question.',
       },

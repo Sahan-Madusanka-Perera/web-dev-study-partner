@@ -1,11 +1,12 @@
 import puppeteer from 'puppeteer-core'
+import { chromePath } from './chrome.mjs'
 
 const url = process.argv[2] || 'http://localhost:5199/'
 const waitFor = process.argv[3] || 'ALL DONE'
 const timeout = Number(process.argv[4] || 180000)
 
 const browser = await puppeteer.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath: chromePath,
   headless: 'new',
   args: ['--no-sandbox', '--disable-dev-shm-usage'],
 })

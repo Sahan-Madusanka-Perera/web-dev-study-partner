@@ -26,9 +26,21 @@ npm run build      # static site in app/dist
 | **57 lessons** | across the eight competency levels, 10.1 to 10.8 |
 | **240 quiz questions** | six formats: multiple choice, multi-select, true/false, fill-in, ordering, matching |
 | **34 coding challenges** | auto-marked against the rendered page, the PHP output, or the SQL result set |
-| **12 structured questions** | Paper II style, with model answers and mark allocations |
-| **120 runnable labs** | HTML, CSS, PHP, forms, SQL and PHP + MySQL |
+| **24 structured questions** | Paper II style, with model answers and mark allocations |
+| **159 paper exercises** | "Your turn": a warm-up, a try-it and an exam-style question in each lesson, with answers |
+| **125 runnable labs** | HTML, CSS, PHP, forms, SQL and PHP + MySQL |
 | **17 explainers** | animated request/response, box model, colspan builder, cascade lab, GET vs POST, and more |
+
+### Written for a complete beginner
+
+A **Start here** page (`#/start`) assumes nothing: what the four languages do,
+which keys to press, how to use a lab, what to do when stuck. After that every
+lesson opens with the idea **in plain words** and an everyday comparison, then
+lists its **new words**. The coding lessons add line-by-line walkthroughs and
+the mistakes almost everyone makes, shown next to the version that works.
+
+Anything outside the syllabus is kept in a note marked as beyond it, so nobody
+revises it by accident.
 
 ### The eight modules
 
@@ -81,8 +93,9 @@ app/
 │   ├── data/
 │   │   ├── course.ts           the module registry
 │   │   ├── modules/            all 57 lessons, as typed data
+│   │   ├── start.ts            the Start here page
 │   │   ├── exam.ts             question pool + structured questions
-│   │   └── reference.ts        CSS, PHP, SQL and glossary reference
+│   │   └── reference.ts        CSS, PHP, SQL and glossary (lessons add their own words)
 │   ├── types/content.ts        the block model every lesson is built from
 │   ├── lib/
 │   │   ├── php.ts              the PHP runtime, queue and SQL bridge
@@ -95,7 +108,7 @@ app/
 │   │   ├── quiz/               quiz engine and challenge checker
 │   │   ├── widgets/            the 17 explainers
 │   │   └── layout/             shell, sidebar, wordmark
-│   └── pages/                  home, module, lesson, playground, practice, reference, progress
+│   └── pages/                  home, start, module, lesson, playground, practice, reference, progress
 ├── public/fonts/               self-hosted Newsreader, IBM Plex Sans, JetBrains Mono
 ├── public/media/               sample image, audio and video for the media lessons
 └── tools/                      screenshot, e2e and content-audit scripts
@@ -115,10 +128,14 @@ npx tsc --noEmit -p tsconfig.app.json
 npm run build
 
 npx vite preview --port 5200
-node tools/e2e.mjs http://localhost:5200        # 11 end-to-end checks
+node tools/e2e.mjs http://localhost:5200        # 15 end-to-end checks
 node tools/audit-challenges.mjs                 # every challenge solution vs its own checks
 node tools/shot.mjs "name|url|width|height|theme|full"   # screenshots
 ```
+
+The browser scripts look for Chrome in the usual places; set `CHROME_PATH` if
+yours is somewhere else. The audit takes a module, and optionally lessons, to
+check only part of the course: `node tools/audit-challenges.mjs css`.
 
 `audit-challenges.mjs` is the one worth running after editing content: it opens
 every challenge, reveals its model solution, and confirms that solution passes

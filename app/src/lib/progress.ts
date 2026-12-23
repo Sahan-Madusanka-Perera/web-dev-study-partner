@@ -19,6 +19,23 @@ export interface ProgressState {
   lastLesson?: string
 }
 
+/** Each lesson has one quiz, so its score is filed under the lesson. */
+export function quizId(lessonId: string) {
+  return `${lessonId}:quiz`
+}
+
+/* Scores used to be filed under the quiz's position in the lesson
+   (`m1l1:quiz:14`), so adding a paragraph above it lost them. Fold any
+   old key into the new one, keeping the better score. */
+function tidyQuiz(quiz: ProgressState['quiz'] = {}): ProgressState['quiz'] {
+  const out: ProgressState['quiz'] = {}
+  for (const [key, value] of Object.entries(quiz)) {
+    const id = key.replace(/^(m\d+l\d+:quiz):\d+$/, '$1')
+    if (!out[id] || value.score > out[id].score) out[id] = value
+  }
+  return out
+}
+
 const empty: ProgressState = { done: {}, quiz: {}, solved: {}, seen: {}, days: [] }
 
 let state: ProgressState = load()
@@ -29,7 +46,7 @@ function load(): ProgressState {
     const raw = localStorage.getItem(KEY)
     if (!raw) return empty
     const parsed = JSON.parse(raw) as Partial<ProgressState>
-    return { ...empty, ...parsed }
+    return { ...empty, ...parsed, quiz: tidyQuiz(parsed.quiz) }
   } catch {
     return empty
   }
@@ -85,7 +102,7 @@ export const progress = {
   },
   importJSON(text: string) {
     const parsed = JSON.parse(text) as Partial<ProgressState>
-    commit({ ...empty, ...parsed })
+    commit({ ...empty, ...parsed, quiz: tidyQuiz(parsed.quiz) })
   },
 }
 

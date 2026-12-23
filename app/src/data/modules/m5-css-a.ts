@@ -12,6 +12,20 @@ export const m5LessonsA: Lesson[] = [
     outcomes: ['Briefly explains style sheet and its usage'],
     blocks: [
       {
+        b: 'plain',
+        text: 'HTML says **what things are**. CSS says **how they look**. With CSS you write a rule once, such as “all headings are navy”, and every heading obeys.',
+        like: 'a school uniform. HTML is the students. CSS is the uniform rule on the notice board. Change that one notice and everybody dresses differently tomorrow; nobody has to be told one by one.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'CSS', m: 'Cascading Style Sheets: the language for how pages look.' },
+          { w: 'Style', m: 'One choice about looks: a colour, a size, a gap.' },
+          { w: 'Stylesheet', m: 'A list of style rules.' },
+          { w: 'Presentation', m: 'How something looks, as opposed to what it says.' },
+        ],
+      },
+      {
         b: 'lead',
         text: '**CSS — Cascading Style Sheets** — is a stylesheet language used to control the visual presentation of web pages. It defines how HTML elements are displayed across different devices and media. **CSS focuses on presentation, while HTML is responsible for structure and content.**',
       },
@@ -116,6 +130,26 @@ li {
       },
 
       {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'HTML or CSS? (a) This line is a heading. (b) Headings are green. (c) There is a gap under each photo.',
+            a: '(a) **HTML**: it says what the thing is. (b) and (c) **CSS**: they say how it looks.',
+          },
+          {
+            level: 'try-it',
+            q: 'A site has 30 pages with 6 headings on each, all coloured with `<font>`. How many places must you edit to change the colour? How many with one CSS file?',
+            a: '30 × 6 = **180** places with `<font>`. **One** with CSS. That difference is why CSS was invented.',
+          },
+          {
+            level: 'exam',
+            q: 'State **three** advantages of using CSS. (3 marks)',
+            a: '**Structure is kept apart from appearance**, so the HTML is easier to read. **One change updates the whole website.** Every page has a **consistent look**. You could also give smaller files, or different styles for different devices.',
+          },
+        ],
+      },
+      {
         b: 'quiz',
         questions: [
           {
@@ -180,6 +214,20 @@ li {
     minutes: 14,
     outcomes: ['Inserts CSS in HTML web pages to improve the appearance'],
     blocks: [
+      {
+        b: 'plain',
+        text: 'You can write CSS in three places: **on the tag itself** (inline), **at the top of the page** (internal), or **in a separate file** (external). The language is the same. Only the reach is different.',
+        like: 'telling people something. Whisper it to one person (inline). Announce it to one class (internal). Put it on the main notice board for the whole school (external).',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Inline', m: 'CSS inside a tag: `style="color: red;"`.' },
+          { w: 'Internal', m: 'CSS inside `<style>` tags in the head. Also called **embedded**.' },
+          { w: 'External', m: 'CSS in its own file, ending in `.css`.' },
+          { w: 'Property', m: 'The thing you want to change, such as `color`.' },
+        ],
+      },
       {
         b: 'lead',
         text: 'CSS rules can be integrated into an HTML page in three ways. All three do the same job; they differ in **how much they cover** and **how easy they are to maintain**.',
@@ -261,6 +309,23 @@ li {
         text: 'External style sheets have the tremendous advantage of being able to **affect multiple HTML pages simultaneously**. Change any rule, save the file, publish it, and every visitor to every associated page sees the modification at once. That is why they are widely used across the industry.',
       },
 
+      {
+        b: 'walk',
+        title: 'What the link line says',
+        lang: 'html',
+        code: `<head>
+  <title>Vidya College</title>
+  <link rel="stylesheet"
+        type="text/css"
+        href="styles/main.css">
+</head>`,
+        steps: [
+          { at: [1, 6], text: 'It always goes in the **head**, so that the styles are ready before the page is drawn.' },
+          { at: 3, text: '`rel` means *relationship*. It says “this file is my stylesheet”. Leave it out and the styles are ignored.' },
+          { at: 4, text: '`type` says the file contains CSS text.' },
+          { at: 5, text: '`href` is the path to the file. Here: go into the `styles` folder and take `main.css`. `<link>` is an empty tag, so nothing closes it.' },
+        ],
+      },
       { b: 'h3', text: 'The @import alternative' },
       {
         b: 'p',
@@ -321,6 +386,57 @@ li {
         },
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'html',
+            wrong: `<p style="color=red">Hello</p>`,
+            right: `<p style="color: red;">Hello</p>`,
+            why: 'Inside `style` you are writing **CSS**, and CSS uses a **colon**. The equals sign belongs to HTML attributes.',
+          },
+          {
+            lang: 'text',
+            wrong: `/* main.css */
+<style>
+  p { color: navy; }
+</style>`,
+            right: `/* main.css */
+p { color: navy; }`,
+            why: 'A `.css` file already holds CSS, so there are **no HTML tags** in it. `<style>` is only for CSS written inside an HTML page.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Which of the three ways changes many pages at once?',
+            a: '**External.** All the pages link to the same file.',
+          },
+          {
+            level: 'try-it',
+            q: 'Rewrite this inline style as internal CSS that applies to every `h1`.',
+            code: `<h1 style="color: green;">Hello</h1>`,
+            a: 'The declaration stays the same. It gains a selector and curly brackets, and it moves to the head.',
+            aCode: `<head>
+  <style>
+    h1 { color: green; }
+  </style>
+</head>
+<body>
+  <h1>Hello</h1>
+</body>`,
+          },
+          {
+            level: 'exam',
+            q: 'Write the line that links the file `design.css`, in the folder `css`, to an HTML page. (3 marks)',
+            a: 'One mark each for `rel`, `type` and `href`.',
+            aCode: `<link rel="stylesheet" type="text/css" href="css/design.css">`,
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {
@@ -433,6 +549,20 @@ li {
     outcomes: ['Briefly explains style sheet and its usage'],
     blocks: [
       {
+        b: 'plain',
+        text: 'Sometimes two rules disagree: one says *blue* and another says *red*. The browser does not guess. It has a fixed order for deciding which rule wins, and that order is the **cascade**.',
+        like: 'instructions at school. The principal says “white shoes”. Your class teacher tells *your class* “black shoes on Friday”. Then the teacher tells *you* “sports shoes today, you have a match”. You follow the one aimed most closely at you.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Cascade', m: 'The order that decides which rule wins.' },
+          { w: 'Conflict', m: 'Two rules that set the same thing on the same element.' },
+          { w: 'Specific', m: 'Aimed at fewer things. An id is aimed at one element, so it is very specific.' },
+          { w: 'Default', m: 'What you get when nobody chose anything.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'The **cascading** part of Cascading Style Sheets describes how elements on a page are affected when more than one rule targets them. CSS follows a **priority system** to decide which style is applied.',
       },
@@ -480,6 +610,24 @@ li {
         },
       },
 
+      { b: 'h3', text: 'Work one out by hand' },
+      {
+        b: 'code',
+        lang: 'css',
+        code: `#main  { color: red; }
+.intro { color: green; }
+p      { color: blue; }
+
+/* The page has: <p id="main" class="intro">Hello</p> */`,
+      },
+      {
+        b: 'steps',
+        items: [
+          { title: 'Which rules match?', text: 'All three. It is a `p`, it has the class `intro`, and it has the id `main`.' },
+          { title: 'Are they equally specific?', text: 'No. An id beats a class, and a class beats a tag name.' },
+          { title: 'So who wins?', text: '`#main` wins, and the text is **red**. The `p` rule comes last, but coming last only matters when the rules are **equally** specific.' },
+        ],
+      },
       { b: 'h2', text: '!important' },
       {
         b: 'p',
@@ -524,6 +672,32 @@ p {
         ],
       },
 
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'What colour is every paragraph?',
+            code: `p { color: blue; }
+p { color: orange; }`,
+            lang: 'css',
+            a: '**Orange.** The two rules are equally specific, so the later one wins.',
+          },
+          {
+            level: 'try-it',
+            q: 'The page has `<p class="big" style="color: green;">Hi</p>`, and the stylesheet says the following. What colour is the text?',
+            code: `.big { color: red; }
+p { color: blue !important; }`,
+            lang: 'css',
+            a: '**Blue.** Normally the inline green would win, but `!important` jumps over everything, inline styles included.',
+          },
+          {
+            level: 'exam',
+            q: 'A page has an internal style `h1 {color: navy;}` and, on the line after it, a link to an external file containing `h1 {color: maroon;}`. What colour are the headings? Give a reason. (2 marks)',
+            a: '**Maroon** (1). Internal and external styles have equal priority, so the one declared **last** in the document applies (1).',
+          },
+        ],
+      },
       {
         b: 'quiz',
         questions: [
@@ -592,6 +766,21 @@ p {
     ],
     blocks: [
       {
+        b: 'plain',
+        text: 'Every CSS rule answers two questions. **Which things?** is the *selector*. **What should change?** is the list inside the curly brackets.',
+        like: 'a teacher’s instruction: “*Everyone in the back row*: *stand up, and be quiet*.” The first part chooses the people. The rest says what they must do.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Rule', m: 'A selector and its curly brackets, together.' },
+          { w: 'Selector', m: 'Chooses which elements the rule applies to.' },
+          { w: 'Declaration', m: 'One instruction, such as `color: red;`.' },
+          { w: 'Class', m: 'A label you can put on **many** elements. In CSS it starts with a dot.' },
+          { w: 'id', m: 'A label for **one** element only. In CSS it starts with a hash.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Every CSS rule has the same three parts: a **selector**, a **property**, and a **value**. Once you can name those three in any rule, the language stops looking like punctuation soup.',
       },
@@ -628,6 +817,27 @@ p {
         text: 'The `selector { … }` form belongs to internal and external CSS only. Inline CSS has no selector — the element *is* the selector — so you write just the declarations: `style="color: blue; font-size: 16px;"`.',
       },
 
+      {
+        b: 'walk',
+        title: 'The punctuation, one mark at a time',
+        lang: 'css',
+        code: `.notice {
+  color: maroon;
+  font-size: 18px;
+}`,
+        steps: [
+          { at: 1, text: 'The **dot** means “a class called”. Then the name, then an opening curly bracket.' },
+          { at: 2, text: 'Property, **colon**, value, **semicolon**. Read it as “color *is* maroon, *end*.”' },
+          { at: 3, text: 'A second declaration. A number needs its unit straight after it, with **no space**: `18px`.' },
+          { at: 4, text: 'Close the bracket. If this one is missing, the browser cannot tell where the rule stops and ignores what comes next.' },
+        ],
+      },
+      {
+        b: 'note',
+        tone: 'tip',
+        title: 'Dot or hash?',
+        text: 'A **class** is shared by many, like a class of students: use a dot, `.name`. An **id** is yours alone, like the number on your identity card: use the number sign, `#name`. Neither sign is ever written in the HTML itself.',
+      },
       { b: 'h2', text: 'CSS comments' },
       {
         b: 'p',
@@ -783,11 +993,71 @@ p.highlight {
       },
       {
         b: 'note',
-        tone: 'syllabus',
-        title: 'Beyond the syllabus: attribute selectors',
+        tone: 'beyond',
+        title: 'Attribute selectors',
         text: 'CSS can also target elements by their attributes — `[title]` selects anything with a title attribute, `[href^="https"]` selects links whose href *starts with* https, and `[src$=".png"]` selects images whose src *ends with* .png. Useful to recognise, not required for the paper.',
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'html',
+            wrong: `<p class=".notice">Exam on Monday</p>`,
+            right: `<p class="notice">Exam on Monday</p>`,
+            why: 'The dot is used in the **CSS** only. In the HTML you write just the name.',
+          },
+          {
+            lang: 'css',
+            wrong: `p {
+  color: navy
+  font-size: 18px;
+}`,
+            right: `p {
+  color: navy;
+  font-size: 18px;
+}`,
+            why: 'One missing semicolon joins two lines into nonsense, so **both** are ignored. If a style is not working, look at the end of the line *above* it.',
+          },
+          {
+            lang: 'css',
+            wrong: `p .notice { color: red; }`,
+            right: `p.notice { color: red; }`,
+            why: 'That space changes the meaning. With it, the rule looks for something with the class *inside* a paragraph. Without it, the rule looks for a paragraph that *has* the class.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'In `h2 { color: green; }`, name the selector, the property and the value.',
+            a: 'Selector: `h2`. Property: `color`. Value: `green`.',
+          },
+          {
+            level: 'try-it',
+            q: 'Write one rule that makes all `h1`, `h2` and `h3` headings navy.',
+            a: 'Separate them with commas: a group selector.',
+            aCode: `h1, h2, h3 {
+  color: navy;
+}`,
+            aLang: 'css',
+          },
+          {
+            level: 'exam',
+            q: 'Given this HTML, write CSS to make **only** the second line red. The first line must not change. (3 marks)',
+            code: `<h2 class="new">Notices</h2>
+<p class="new">Library closed today</p>
+<p>Sports meet on Friday</p>`,
+            a: '`.new` alone would also turn the heading red, and `p` alone would also change the third line. You need “a paragraph that has the class”.',
+            aCode: `p.new {
+  color: red;
+}`,
+            aLang: 'css',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {

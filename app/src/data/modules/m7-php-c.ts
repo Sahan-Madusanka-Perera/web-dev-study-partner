@@ -12,6 +12,21 @@ export const m7LessonsC: Lesson[] = [
     outcomes: ['Creates PHP code to save/retrieve data to and from MySQL'],
     blocks: [
       {
+        b: 'plain',
+        text: 'PHP comes with ready-made functions for common jobs: measuring text, changing capitals, rounding numbers. You do not write them; you only **call** them. Learn each one as a pair: *what goes in, what comes out*.',
+        like: 'the tools on a pocket knife. The scissors and the bottle opener are already there. Your only job is to know which one to pull out.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Built-in', m: 'Already part of PHP. Nothing to install or write.' },
+          { w: 'Substring', m: 'A piece cut out of a longer piece of text.' },
+          { w: 'Trim', m: 'Cut the spare spaces off both ends.' },
+          { w: 'Random', m: 'Chosen by chance, so nobody can guess it.' },
+          { w: 'Terminate', m: 'Stop completely.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'PHP ships with thousands of functions. The syllabus names a specific set, and they are worth knowing cold — a question asking you to reverse a string or round a number expects the function name, not a hand-written loop.',
       },
@@ -24,6 +39,7 @@ export const m7LessonsC: Lesson[] = [
           { k: 'str_replace($find, $replace, $subject)', v: 'Replaces all occurrences of a search string with a replacement.' },
           { k: 'substr($s, $start, $length)', v: 'Returns a **portion** of a string. `substr("Hello world!", 6, 5)` → `world`' },
           { k: 'strtoupper / strtolower', v: 'Converts a string to upper or lower case.' },
+          { k: 'ucwords($s)', v: 'Makes the **first letter of each word** a capital. `ucwords("nimali perera")` → Nimali Perera' },
           { k: 'trim($s)', v: 'Removes whitespace from both ends of a string — essential when handling form input.' },
         ],
       },
@@ -55,6 +71,22 @@ echo "[" . trim("   spaces around me   ") . "]";
         },
       },
 
+      { b: 'h3', text: 'Counting for substr()' },
+      {
+        b: 'p',
+        text: 'Write the letters in a row and number them from **0**. Then `substr($word, start, how many)` is easy: put your finger on the start number and count the letters.',
+      },
+      {
+        b: 'code',
+        lang: 'text',
+        code: `letter    S  R  I     L  A  N  K  A
+number    0  1  2  3  4  5  6  7  8
+
+substr("SRI LANKA", 0, 3)   start at 0, take 3   ->  SRI
+substr("SRI LANKA", 4, 3)   start at 4, take 3   ->  LAN
+substr("SRI LANKA", 4)      start at 4, take all ->  LANKA`,
+        caption: 'The space has a number too, so do not forget to count it.',
+      },
       { b: 'h2', text: 'The string operators' },
       {
         b: 'p',
@@ -210,6 +242,26 @@ echo "This line will never run.";
       },
 
       {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'What do these return: `strlen("ICT")`, `strtoupper("ict")`, `round(7.46, 1)`?',
+            a: '**3**, **ICT** and **7.5**.',
+          },
+          {
+            level: 'try-it',
+            q: 'Work out each one: `strlen("A/L ICT")` and `substr("COMPUTER", 3, 3)`.',
+            a: '**7**: the slash and the space both count. **PUT**: C 0, O 1, M 2, P 3, so start at P and take three.',
+          },
+          {
+            level: 'exam',
+            q: 'Explain the difference between `isset()` and `empty()`, using a variable that holds `""`. (3 marks)',
+            a: '`isset()` checks whether the variable **exists and is not NULL** (1). `empty()` checks whether it has **no useful value** (1). For `""`, `isset()` is true and `empty()` is also true, because the variable exists but holds nothing (1).',
+          },
+        ],
+      },
+      {
         b: 'challenge',
         spec: {
           id: 'm7c9',
@@ -300,7 +352,7 @@ echo strlen($clean);
       {
         b: 'recap',
         items: [
-          'Strings: `strlen`, `str_replace`, `substr`, `strtoupper`, `strtolower`, `trim`; `.` joins and `.=` appends.',
+          'Strings: `strlen`, `str_replace`, `substr`, `strtoupper`, `strtolower`, `ucwords`, `trim`; `.` joins and `.=` appends.',
           'Maths: `abs`, `round`, `sqrt`, `rand`.',
           '`isset()` — does it exist and is it not NULL? `empty()` — is it "" , 0, null or false?',
           '`print_r` for arrays, `die()`/`exit()` to stop, `htmlspecialchars()` to make user text safe.',
@@ -319,6 +371,22 @@ echo strlen($clean);
     minutes: 18,
     outcomes: ['Creates data source and enters data', 'Develop simple web based information systems'],
     blocks: [
+      {
+        b: 'plain',
+        text: 'A **form** collects answers from the visitor and sends them to the server. Each box needs a **`name`**, because the server uses the name to know which answer is which.',
+        like: 'a paper form at the bank. *Name: ____  NIC: ____*. The words printed before each line are the names, and what you write on the line is the value. Without the printed words, the clerk would have a page of answers and no idea what they mean.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Input', m: 'A box, tick or button where the visitor enters something.' },
+          { w: 'Submit', m: 'Send the form.' },
+          { w: 'action', m: 'Where the form is sent: the PHP file that will read it.' },
+          { w: 'method', m: 'How it is sent: `get` or `post`.' },
+          { w: 'Label', m: 'The words that tell the visitor what to type.' },
+          { w: 'Placeholder', m: 'Grey hint text inside an empty box. It is **not** a value and is never sent.' },
+        ],
+      },
       {
         b: 'lead',
         text: 'HTML forms collect user input and submit it to a server for processing. They are the main way a website user interacts with PHP and MySQL, and they are essential for login pages, search boxes and any data entry.',
@@ -368,6 +436,23 @@ echo strlen($clean);
         ],
       },
 
+      {
+        b: 'walk',
+        title: 'The smallest useful form',
+        lang: 'html',
+        code: `<form action="hello.php" method="post">
+  <label for="city">Your city:</label>
+  <input type="text" name="city" id="city">
+  <input type="submit" value="Send">
+</form>`,
+        steps: [
+          { at: 1, text: 'When the visitor presses Send, take the answers to `hello.php`, using POST.' },
+          { at: 2, text: 'The question. `for="city"` ties it to the box whose **id** is `city`.' },
+          { at: 3, text: 'The box. `name="city"` is the word the **server** will use. `id="city"` is the word the **label** uses. They may be the same, but they do different jobs.' },
+          { at: 4, text: 'The button. `value` is the writing on it.' },
+          { at: 5, text: 'If the visitor types *Matara*, the server receives `city` = `Matara`.' },
+        ],
+      },
       { b: 'h2', text: 'The name attribute' },
       {
         b: 'p',
@@ -641,6 +726,57 @@ echo "<p>Selected gender: " . htmlspecialchars($gender) . "</p>";
       },
 
       {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'html',
+            wrong: `<input type="radio" name="yes"> Yes
+<input type="radio" name="no"> No`,
+            right: `<input type="radio" name="answer" value="yes"> Yes
+<input type="radio" name="answer" value="no"> No`,
+            why: 'Radio buttons form one group only when they **share a name**. On the left you could choose both. Each one also needs its own `value`, or the server just receives *on*.',
+          },
+          {
+            lang: 'html',
+            wrong: `<textarea name="msg" value="Hello"></textarea>`,
+            right: `<textarea name="msg">Hello</textarea>`,
+            why: 'A `<textarea>` has no `value`. Starting text goes **between** the tags.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Which input type would you use for: a password, a date of birth, choosing one of three sizes, ticking several hobbies?',
+            a: '`password`, `date`, `radio` and `checkbox`.',
+          },
+          {
+            level: 'try-it',
+            q: 'Write a drop-down list named `district` with Colombo, Kandy and Galle, where Kandy is already chosen.',
+            a: '`selected` marks the starting choice.',
+            aCode: `<select name="district">
+  <option value="colombo">Colombo</option>
+  <option value="kandy" selected>Kandy</option>
+  <option value="galle">Galle</option>
+</select>`,
+          },
+          {
+            level: 'exam',
+            q: 'Write the HTML for a form that sends a username and a password to `login.php`, with a button labelled **Log in**. (6 marks)',
+            a: 'Marks for `<form>` with `action` and `method`, two correct inputs with names, and the button. Use `post`, because a password must never appear in the address.',
+            aCode: `<form action="login.php" method="post">
+  <label for="u">Username:</label>
+  <input type="text" name="username" id="u"><br>
+  <label for="p">Password:</label>
+  <input type="password" name="password" id="p"><br>
+  <input type="submit" value="Log in">
+</form>`,
+          },
+        ],
+      },
+      {
         b: 'challenge',
         spec: {
           id: 'm7c10',
@@ -773,6 +909,21 @@ echo "<p>Selected gender: " . htmlspecialchars($gender) . "</p>";
     outcomes: ['Creates PHP code to save/retrieve data', 'Develop simple web based information systems'],
     blocks: [
       {
+        b: 'plain',
+        text: 'There are two ways to send a form. **GET** writes the answers in the web address, where anyone can read them. **POST** packs them inside the request. PHP then finds them in an array called `$_GET` or `$_POST`.',
+        like: 'sending a message through the post. GET is a **postcard**: the postman can read it. POST is a letter in an **envelope**: not seen at a glance, though it can still be opened. HTTPS is a locked box.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Query string', m: 'The part of an address after `?`, such as `?city=Matara&age=17`.' },
+          { w: 'Superglobal', m: 'An array PHP makes for you, which can be used anywhere. The names start with `$_`.' },
+          { w: 'Validate', m: 'Check that the data is sensible: filled in, a number, not 200 years old.' },
+          { w: 'Sanitise', m: 'Clean the data so that it can do no harm.' },
+          { w: 'Bookmark', m: 'Save an address to use again. It works for GET pages.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'When a form is submitted, the data can be sent using either the **GET** or the **POST** method. Each has its own characteristics and its own use cases — and the difference is examined every year.',
       },
@@ -851,6 +1002,29 @@ echo "<p>Selected gender: " . htmlspecialchars($gender) . "</p>";
         text: '`$_GET` and `$_POST` are **associative arrays**. The **keys** are the values of the `name` attributes on your form fields, and the **values** are the data the user entered. That single sentence is the whole mechanism.',
       },
 
+      {
+        b: 'walk',
+        title: 'Match the name in the form to the key in PHP',
+        lang: 'php',
+        code: `<!-- the form -->
+<form action="hello.php" method="post">
+  <input type="text" name="city">
+  <input type="submit">
+</form>
+
+<?php
+// hello.php
+$place = $_POST['city'];
+echo "You live in $place";
+?>`,
+        steps: [
+          { at: 2, text: 'The method is **post**. Remember that word.' },
+          { at: 3, text: 'The box is called **city**. Remember that one too.' },
+          { at: 9, text: 'Method *post*, so look in `$_POST`. Name *city*, so the key is `\'city\'`. **Both must match the form exactly**, capitals included.' },
+          { at: 9, text: 'The answer is copied into an ordinary variable. You can call it anything; here it is `$place`.' },
+          { at: 10, text: 'From here on it is a normal variable, like any other.' },
+        ],
+      },
       { b: 'h2', text: 'Seeing it happen' },
       {
         b: 'lab',
@@ -861,6 +1035,7 @@ echo "<p>Selected gender: " . htmlspecialchars($gender) . "</p>";
      Watch the request line above the result. -->
 
 <form method="get" action="process.php">
+  <fieldset>
   <legend>Data entry form</legend>
 
   <p>
@@ -883,6 +1058,7 @@ echo "<p>Selected gender: " . htmlspecialchars($gender) . "</p>";
     <input type="checkbox" name="agree" value="yes"> I agree!
   </p>
   <input type="submit" value="Show data">
+</fieldset>
 </form>`,
           handler: `<?php
 // The form uses GET, so the data arrives in $_GET.
@@ -999,6 +1175,54 @@ if ($errors) {
       },
 
       {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'php',
+            wrong: `// <form method="post">
+$name = $_GET['name'];`,
+            right: `// <form method="post">
+$name = $_POST['name'];`,
+            why: 'The array must match the form’s method. Looking in the wrong one gives *Undefined array key "name"*.',
+          },
+          {
+            lang: 'php',
+            wrong: `// <input name="userName">
+echo $_POST['username'];`,
+            right: `// <input name="userName">
+echo $_POST['userName'];`,
+            why: 'Keys are case sensitive. `userName` and `username` are two different keys. Use small letters everywhere and this never happens.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'GET or POST? (a) A search box. (b) A login form. (c) Uploading a photo.',
+            a: '(a) **GET**, so the results page can be bookmarked and shared. (b) **POST**, so the password is not in the address. (c) **POST**, because files cannot go in an address.',
+          },
+          {
+            level: 'try-it',
+            q: 'After sending a form the address is `find.php?item=book&max=500`. What was the method, what were the fields called, and how does PHP read the second one?',
+            a: 'The answers are in the address, so it was **GET**. The fields were `item` and `max`. PHP reads the second with `$_GET[\'max\']`, which gives `500`.',
+          },
+          {
+            level: 'exam',
+            q: 'A form sends two numbers, named `a` and `b`, by POST. Write the PHP that displays their sum. (4 marks)',
+            a: 'Collect both values, add them and print the result.',
+            aCode: `<?php
+$a = $_POST['a'];
+$b = $_POST['b'];
+$sum = $a + $b;
+echo "The sum is $sum";
+?>`,
+            aLang: 'php',
+          },
+        ],
+      },
+      {
         b: 'quiz',
         questions: [
           {
@@ -1079,6 +1303,22 @@ if ($errors) {
     outcomes: ['Creates data source and enters data'],
     blocks: [
       {
+        b: 'plain',
+        text: 'A **database** stores information in **tables**. A table has rows and columns, exactly like the ones you drew in HTML. Each row is one thing, such as one book. Each column is one fact about it, such as its title.',
+        like: 'the register your class teacher keeps. The register is the table. Each student is one **row**. *Name*, *index number* and *phone* are the **columns**. The index number is the primary key: no two students have the same one.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'SQL', m: 'The language for talking to a database.' },
+          { w: 'Query', m: 'One request written in SQL.' },
+          { w: 'Record', m: 'One row: everything about one thing.' },
+          { w: 'Field', m: 'One column: one fact about every thing.' },
+          { w: 'Primary key', m: 'The column that is different for every row, so it can point to exactly one.' },
+          { w: 'Index', m: 'Like the index of a book: it helps the database find things without reading every page.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'A **database** is a structured collection of records or data, stored in a computer system and organised so it can be quickly searched and rapidly retrieved. **MySQL** is probably the most popular database management system for web servers, and the combination of PHP and MySQL works well on any operating system.',
       },
@@ -1109,7 +1349,7 @@ if ($errors) {
           ['William Shakespeare', 'Romeo and Juliet', 'Play', '1594'],
         ],
         caption:
-          'The `classics` table, inside the `publications` database. Four field names across the top; five records down the side. This exact table is loaded and ready in every SQL lab in this course.',
+          'The `classics` table, inside the `publications` database. Four field names across the top; five records down the side. The SQL labs have this table ready to use, with two differences: the *Type* column is called `category` there, and there is an extra `isbn` column.',
       },
 
       { b: 'h2', text: 'Creating a database and a table' },
@@ -1149,6 +1389,25 @@ DESCRIBE classics;`,
         },
       },
 
+      {
+        b: 'walk',
+        title: 'CREATE TABLE in plain words',
+        lang: 'sql',
+        code: `CREATE TABLE members (
+    id      INT AUTO_INCREMENT PRIMARY KEY,
+    name    VARCHAR(50) NOT NULL,
+    joined  DATE,
+    fee     DECIMAL(8,2)
+);`,
+        steps: [
+          { at: 1, text: '“Make a table called `members`.” The list of columns goes inside round brackets.' },
+          { at: 2, text: 'Column 1: a whole number. MySQL fills it in by itself (1, 2, 3 …), and it identifies the row.' },
+          { at: 3, text: 'Column 2: text of up to 50 letters. `NOT NULL` means it may not be left empty.' },
+          { at: 4, text: 'Column 3: a date, written `2026-01-31`: year, then month, then day.' },
+          { at: 5, text: 'Column 4: an amount of money, up to 8 digits with 2 after the point. There is **no comma** after the last column.' },
+          { at: 6, text: 'Close the bracket and end with a semicolon.' },
+        ],
+      },
       { b: 'h2', text: 'DESCRIBE' },
       {
         b: 'p',
@@ -1297,6 +1556,57 @@ DESCRIBE students;`,
         },
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'sql',
+            wrong: `CREATE TABLE pets (
+    name VARCHAR(30),
+    age INT,
+);`,
+            right: `CREATE TABLE pets (
+    name VARCHAR(30),
+    age INT
+);`,
+            why: 'Commas go **between** columns, so the last one has none. This is the most common CREATE TABLE error.',
+          },
+          {
+            lang: 'sql',
+            wrong: `INSERT INTO pets (name, age)
+VALUES (Tommy, 3);`,
+            right: `INSERT INTO pets (name, age)
+VALUES ('Tommy', 3);`,
+            why: 'Text needs single quotes and numbers do not. Without quotes, SQL thinks *Tommy* is the name of a column.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'A table of students has 40 students, each with a name, a grade and a phone number. How many rows and how many columns?',
+            a: '**40 rows**, one for each student, and **3 columns**, one for each fact.',
+          },
+          {
+            level: 'try-it',
+            q: 'Which column would make a good primary key for a table of vehicles: colour, number plate or owner’s name?',
+            a: 'The **number plate**. Many vehicles share a colour, and one person can own several, but no two vehicles have the same plate.',
+          },
+          {
+            level: 'exam',
+            q: 'Write SQL to create a table `items` with an automatically numbered `code` as the primary key, a `name` of up to 40 characters, and a `price` with two decimal places. (5 marks)',
+            a: 'Marks for CREATE TABLE, each column with a suitable type, AUTO_INCREMENT and PRIMARY KEY.',
+            aCode: `CREATE TABLE items (
+    code  INT AUTO_INCREMENT PRIMARY KEY,
+    name  VARCHAR(40),
+    price DECIMAL(10,2)
+);`,
+            aLang: 'sql',
+          },
+        ],
+      },
       {
         b: 'quiz',
         questions: [

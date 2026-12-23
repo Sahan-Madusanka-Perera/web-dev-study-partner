@@ -16,6 +16,21 @@ export const m3LessonsA: Lesson[] = [
     ],
     blocks: [
       {
+        b: 'plain',
+        text: 'HTML is how you tell a browser **what each piece of a page is**. You put labels around your words: *this is a heading*, *this is a paragraph*. The browser reads the labels and draws the page. The labels are called **tags**.',
+        like: 'labelling boxes when you move house. You write KITCHEN on one box and BOOKS on another. The label is not the thing inside; it tells the helper what to do with it.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Tag', m: 'A label in angle brackets, such as `<p>`.' },
+          { w: 'Opening / closing tag', m: '`<p>` starts something and `</p>` ends it. The slash means “end”.' },
+          { w: 'File extension', m: 'The letters after the dot in a file name. A web page ends in `.html`.' },
+          { w: 'Text editor', m: 'A program for typing plain text, such as Notepad.' },
+          { w: 'Nesting', m: 'Putting one tag inside another.' },
+        ],
+      },
+      {
         b: 'lead',
         text: '**HTML — HyperText Markup Language** — is a markup language used to write instructions for web browsers about how to display a website’s content, including its structure, text and media. It is not a programming language: it has no variables, no loops and no decisions. It describes, and the browser draws.',
       },
@@ -119,6 +134,29 @@ export const m3LessonsA: Lesson[] = [
         text: 'The resource book makes a point of this: a document with the skeleton but no content **produces no output**, because there is nothing to display. If your page is blank, check that your content is inside `<body>`.',
       },
 
+      {
+        b: 'walk',
+        title: 'The skeleton, one line at a time',
+        lang: 'html',
+        code: `<!DOCTYPE html>
+<html>
+<head>
+  <title>My First HTML Page</title>
+</head>
+<body>
+  <h1>Ayubowan!</h1>
+  <p>This is my page.</p>
+</body>
+</html>`,
+        steps: [
+          { at: 1, text: 'Tells the browser “this is a modern HTML5 page”. It is always the first line, and it is always the same.' },
+          { at: [2, 10], text: 'The whole page sits inside `<html>`. It opens at the top and closes on the very last line.' },
+          { at: [3, 5], text: 'The **head** holds information *about* the page. Visitors do not see it on the page itself.' },
+          { at: 4, text: 'The **title** is the name on the browser tab. Look at the top of your screen now: every tab has one.' },
+          { at: [6, 9], text: 'The **body** holds everything the visitor sees. Nearly all your work happens here.' },
+          { at: [7, 8], text: 'A heading and a paragraph. Each one opens, holds its words, then closes.' },
+        ],
+      },
       { b: 'h2', text: 'The rules the browser plays by' },
       {
         b: 'p',
@@ -145,7 +183,7 @@ export const m3LessonsA: Lesson[] = [
           },
           {
             term: 'Files end in .html or .htm',
-            desc: 'Anything else and the browser will offer to download the file instead of displaying it.',
+            desc: 'With any other ending the browser does not know it is a web page. It may show your code as plain text, or offer to download the file.',
           },
         ],
       },
@@ -190,6 +228,85 @@ line breaks          are all collapsed.</p>
         },
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'html',
+            wrong: `<h1>Welcome<h1>`,
+            right: `<h1>Welcome</h1>`,
+            why: 'The closing tag needs a **slash**. Without it you have opened a second heading and closed nothing, so everything after it turns into heading text too.',
+          },
+          {
+            lang: 'html',
+            wrong: `<head>
+  <title>My page</title>
+  <p>Hello everyone</p>
+</head>`,
+            right: `<head>
+  <title>My page</title>
+</head>
+<body>
+  <p>Hello everyone</p>
+</body>`,
+            why: 'Anything the visitor should see belongs in the **body**. A browser often rescues this mistake, but a marker will not.',
+          },
+          {
+            lang: 'text',
+            wrong: `index.html.txt`,
+            right: `index.html`,
+            why: 'Notepad likes to add `.txt` to the end, and then the browser shows your code as text. When you save, set **Save as type** to **All files** and type the whole name, `index.html`.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Which part of the skeleton does each belong in: the words on the browser tab, and a photo of your school?',
+            a: 'The words on the tab go in `<title>`, inside the **head**. The photo goes in the **body**, because visitors see it.',
+          },
+          {
+            level: 'try-it',
+            q: 'There are three mistakes here. Find them all.',
+            code: `<html>
+<head>
+  <title>My Village
+</head>
+<body>
+  <h1>Galle</h2>
+  <p>A city by the sea.</p>
+</html>`,
+            a: '**1.** `<title>` is never closed. **2.** The heading opens as `<h1>` but closes as `</h2>`. **3.** `</body>` is missing. The first line should also be `<!DOCTYPE html>`.',
+            aCode: `<!DOCTYPE html>
+<html>
+<head>
+  <title>My Village</title>
+</head>
+<body>
+  <h1>Galle</h1>
+  <p>A city by the sea.</p>
+</body>
+</html>`,
+          },
+          {
+            level: 'exam',
+            q: 'Write a complete HTML page with the title **School Notice** which displays the heading **Sports Day** and the sentence *All students must attend.* (5 marks)',
+            a: 'The marks are usually shared between the `html`, `head` with `title`, `body`, heading and paragraph tags, all correctly closed and nested.',
+            aCode: `<!DOCTYPE html>
+<html>
+<head>
+  <title>School Notice</title>
+</head>
+<body>
+  <h1>Sports Day</h1>
+  <p>All students must attend.</p>
+</body>
+</html>`,
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {
@@ -305,6 +422,22 @@ line breaks          are all collapsed.</p>
     ],
     blocks: [
       {
+        b: 'plain',
+        text: 'A **tag** is the label. An **element** is the label together with what is inside it. An **attribute** is an extra detail written inside the opening tag, always as `name="value"`.',
+        like: 'ordering a cup of tea. *Tea* is the tag. *Sugar: two spoons* and *milk: yes* are attributes. It is still tea; the details only change how it comes.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Element', m: 'Opening tag + content + closing tag, all together.' },
+          { w: 'Attribute', m: 'A detail about a tag, such as `width="200"`.' },
+          { w: 'Value', m: 'The part of the attribute inside the quotation marks.' },
+          { w: 'Empty tag', m: 'A tag with nothing inside, so it never closes: `<br>`, `<hr>`, `<img>`.' },
+          { w: 'Entity', m: 'A code for a character you cannot type directly, such as `&lt;` for <.' },
+          { w: 'Comment', m: 'A note to yourself in the code. The browser skips it.' },
+        ],
+      },
+      {
         b: 'lead',
         text: '**Tags** are the building blocks of an HTML document. They are enclosed in angle brackets — `<tagname>` — and they define the structure and content of a page. The combination of a tag and the content it encapsulates is called an **element**.',
       },
@@ -377,7 +510,7 @@ line breaks          are all collapsed.</p>
           ['`&gt;`', '`&#62;`', '>', 'A literal >'],
           ['`&amp;`', '`&#38;`', '&', 'An ampersand — & starts every entity, so it needs escaping itself'],
           ['`&quot;`', '`&#34;`', '"', 'A double quotation mark inside an attribute value'],
-          ['`&apos;`', '`&#39;`', '’', 'An apostrophe. Not supported in older HTML versions'],
+          ['`&apos;`', '`&#39;`', '\'', 'An apostrophe. Not supported in older HTML versions'],
           ['`&copy;`', '`&#169;`', '©', 'The copyright symbol, for footers'],
           ['`&reg;`', '`&#174;`', '®', 'The registered trademark symbol'],
           ['`&nbsp;`', '`&#160;`', '(space)', 'A non-breaking space — prevents a line break between words and creates extra space where normal spaces would shrink'],
@@ -439,6 +572,23 @@ line breaks          are all collapsed.</p>
         },
       },
 
+      {
+        b: 'walk',
+        title: 'Reading a tag that has attributes',
+        lang: 'html',
+        code: `<img
+  src="bird.jpg"
+  alt="A blue bird"
+  width="200"
+>`,
+        steps: [
+          { at: 1, text: 'The tag name comes first: this is an **image**.' },
+          { at: 2, text: 'First attribute. The name is `src`, short for *source*. The value is the file to show.' },
+          { at: 3, text: 'Second attribute. `alt` holds words to use if the picture cannot be shown.' },
+          { at: 4, text: 'Third attribute. Make it 200 pixels wide. There is a **space** between one attribute and the next, and never a comma.' },
+          { at: 5, text: 'The bracket closes. An image wraps nothing, so there is no `</img>`. People normally write all of this on one line; it is spread out here so you can see the parts.' },
+        ],
+      },
       { b: 'h2', text: 'The two attributes on almost every tag' },
       {
         b: 'p',
@@ -507,6 +657,50 @@ line breaks          are all collapsed.</p>
       { b: 'widget', spec: { widget: 'tag-explorer' } },
 
       {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'html',
+            wrong: `<img src=“bird.jpg” alt=“A bird”>`,
+            right: `<img src="bird.jpg" alt="A bird">`,
+            why: 'Look closely at the quotation marks. Word processors and some phones change straight quotes into **curly** ones, and HTML only understands the straight kind. This happens when you copy code from a document or a chat message.',
+          },
+          {
+            lang: 'html',
+            wrong: `<p align="center>Hello</p>`,
+            right: `<p align="center">Hello</p>`,
+            why: 'One missing quotation mark. The browser thinks the value is still going, swallows the rest of the line, and your text disappears.',
+          },
+          {
+            lang: 'html',
+            wrong: `<p>Hello</p align="center">`,
+            right: `<p align="center">Hello</p>`,
+            why: 'Attributes go in the **opening** tag. A closing tag is only a slash and the name.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'In `<a href="about.html">About us</a>`, name the tag, the attribute, the value and the content.',
+            a: 'Tag: `a`. Attribute: `href`. Value: `about.html`. Content: *About us*.',
+          },
+          {
+            level: 'try-it',
+            q: 'You want the page to show exactly this: `Use <b> for bold`. What do you type?',
+            a: 'Replace each angle bracket with its entity, or the browser will treat `<b>` as a real tag.',
+            aCode: `<p>Use &lt;b&gt; for bold</p>`,
+          },
+          {
+            level: 'exam',
+            q: 'Distinguish between a container tag and an empty tag, giving one example of each. (4 marks)',
+            a: 'A **container tag** wraps content and needs an opening and a closing tag, for example `<p>…</p>`. An **empty tag** wraps nothing and has no closing tag, for example `<br>`. One mark for each explanation and one for each example.',
+          },
+        ],
+      },
+      {
         b: 'quiz',
         questions: [
           {
@@ -574,6 +768,20 @@ line breaks          are all collapsed.</p>
     minutes: 15,
     outcomes: ['Identifies appropriate HTML tags to design a single web page'],
     blocks: [
+      {
+        b: 'plain',
+        text: 'These tags change how **a few words** look or what they mean. Put the opening tag just before the words and the closing tag just after them.',
+        like: 'using a highlighter pen. You put the pen down where the important words begin and lift it where they end. Forget to lift it and the whole page turns yellow.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Superscript', m: 'Small and raised, like the 2 in x². Tag: `<sup>`.' },
+          { w: 'Subscript', m: 'Small and lowered, like the 2 in H₂O. Tag: `<sub>`.' },
+          { w: 'Semantic', m: 'Having meaning. `<strong>` says “this matters”; `<b>` only says “make it thick”.' },
+          { w: 'Deprecated', m: 'Old and replaced. It still works and is still examined, but new pages should not use it.' },
+        ],
+      },
       {
         b: 'lead',
         text: 'The text formatting tags are the easiest marks in the paper and the fastest way to make a page look intentional. There are fifteen of them, and they fall into three groups: **weight and slant**, **size and position**, and **edits and highlights**.',
@@ -654,6 +862,12 @@ line breaks          are all collapsed.</p>
         },
       },
 
+      {
+        b: 'note',
+        tone: 'tip',
+        title: 'Never mix up sup and sub again',
+        text: 'Su**b**marines go **b**elow: `<sub>` is **b**elow the line. S**up** goes **up**: `<sup>` is above it.',
+      },
       { b: 'h2', text: 'Line breaks and preformatted text' },
       {
         b: 'p',
@@ -712,7 +926,7 @@ Line 3
         b: 'keyvals',
         title: 'Attributes of <font>',
         items: [
-          { k: 'color', v: 'The colour of the text. A predefined name (`red`), a hex code (`#FF0000`) or an RGB value (`rgb(255,0,0)`).' },
+          { k: 'color', v: 'The colour of the text. A predefined name (`red`), a hex code (`#FF0000`) or an RGB value (`rgb(255,0,0)`). In practice use a name or a hex code here; the next lesson explains why.' },
           { k: 'face', v: 'The font family, such as `Arial` or `Verdana`. Multiple fonts can be listed, separated by commas, in case the first is unavailable: `face="Arial, Helvetica, sans-serif"`.' },
           { k: 'size', v: 'A number from **1 to 7**, where 3 is the normal size. Similar in effect to how `<h1>`–`<h6>` set heading sizes.' },
         ],
@@ -738,6 +952,47 @@ Line 3
         text: 'The resource book is explicit: *this facility for setting background colour is available in previous versions of HTML and, in HTML5, these will come under CSS.* The same is true of `<font>`, `<center>` and `align`. Learn them for the paper; use CSS for real work.',
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'html',
+            wrong: `<p>H<sup>2</sup>O and x<sub>2</sub></p>`,
+            right: `<p>H<sub>2</sub>O and x<sup>2</sup></p>`,
+            why: 'Chemistry numbers sit **below** the line and powers sit **above** it. Say the word aloud as you type: s**up** is up.',
+          },
+          {
+            lang: 'html',
+            wrong: `<p>Roses are red
+Violets are blue</p>`,
+            right: `<p>Roses are red<br>
+Violets are blue</p>`,
+            why: 'Pressing Enter in your code does **not** make a new line on the page. Only `<br>` does.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Which tag would you use for the *th* in 12ᵗʰ? And for the 2 in CO₂?',
+            a: '`<sup>` for *th*, because it is raised. `<sub>` for the 2, because it is lowered.',
+          },
+          {
+            level: 'try-it',
+            q: 'Write the HTML for: (a + b)² = a² + 2ab + b², with the word **Identity:** in bold in front of it.',
+            a: 'Each power gets its own `<sup>`. The 2 in 2ab is an ordinary number, so leave it alone.',
+            aCode: `<p><b>Identity:</b> (a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></p>`,
+          },
+          {
+            level: 'exam',
+            q: 'Write one HTML paragraph that displays: Sulphuric acid is H₂SO₄, with *Sulphuric acid* in italics. (3 marks)',
+            a: 'There are two separate subscripts, so there are two separate `<sub>` pairs.',
+            aCode: `<p><i>Sulphuric acid</i> is H<sub>2</sub>SO<sub>4</sub></p>`,
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {
@@ -838,6 +1093,20 @@ Line 3
     outcomes: ['Identifies appropriate HTML tags to design a single web page'],
     blocks: [
       {
+        b: 'plain',
+        text: 'Every colour on a screen is made by mixing three lights: **red, green and blue**. You can ask for a colour by name (`red`), or say exactly how much of each light to use.',
+        like: 'three torches with dimmer knobs. All off is black. All fully on is white. Turn up only the red one and you get red. A colour code is just where the three knobs are set.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Hexadecimal', m: 'A way of counting with 16 digits: 0–9, then A–F. `FF` is the biggest two-digit number, 255.' },
+          { w: 'Channel', m: 'One of the three lights: red, green or blue.' },
+          { w: 'RGB', m: 'Red, Green, Blue, always in that order.' },
+          { w: 'Contrast', m: 'How different the text colour is from the background. More contrast is easier to read.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Anywhere HTML or CSS asks for a colour, it will accept three different notations. They are interchangeable — `red`, `#FF0000` and `rgb(255,0,0)` are the same colour written three ways.',
       },
@@ -873,6 +1142,22 @@ Line 3
         text: 'Each channel has 256 possible values, so **256 × 256 × 256 = 16,777,216** colours can be written this way. That is the "16.7 million colours" figure the notes quote.',
       },
 
+      { b: 'h3', text: 'Read a hex code in three bites' },
+      {
+        b: 'steps',
+        items: [
+          { title: 'Drop the # and split it into pairs', text: '`#FF8000` becomes `FF`, `80` and `00`.' },
+          { title: 'Name the pairs in order', text: 'Red = `FF`, green = `80`, blue = `00`.' },
+          {
+            title: 'Judge each one',
+            text: '`FF` is full, `80` is about half and `00` is none. Full red with half green and no blue is **orange**.',
+          },
+        ],
+      },
+      {
+        b: 'p',
+        text: 'To turn a pair into a decimal number, multiply the first digit by 16 and add the second. `80` is 8 × 16 + 0 = **128**. `FF` is 15 × 16 + 15 = **255**. So `#FF8000` is the same colour as `rgb(255,128,0)`.',
+      },
       { b: 'h2', text: 'RGB values' },
       {
         b: 'p',
@@ -906,8 +1191,8 @@ Line 3
   </font>
 
   <p>
-    <font color="rgb(120,40,40)">
-      This paragraph is a dark red, written in rgb().
+    <font color="#782828">
+      This paragraph is a dark red, written as a hex code.
     </font>
   </p>
 
@@ -923,6 +1208,12 @@ Line 3
       {
         b: 'note',
         tone: 'warn',
+        title: 'rgb() belongs in CSS',
+        text: 'The notes list RGB values for `<font color>` and `bgcolor`, so accept that in a theory answer. Real browsers do **not** understand `rgb(…)` in those two old attributes: they guess, and usually show something nearly black. In HTML attributes use a **name or a hex code**. In CSS all three work.',
+      },
+      {
+        b: 'note',
+        tone: 'warn',
         title: 'Contrast matters more than colour',
         text: 'A page whose text nearly matches its background is unreadable for everyone and impossible for a visitor with low vision. Keep dark text on light backgrounds, or light text on dark ones — never mid-grey on mid-grey.',
       },
@@ -933,6 +1224,26 @@ Line 3
         text: 'The resource book notes that setting the background colour this way *is available in previous versions of HTML and, in HTML5, these will come under CSS.* From Module 5 onward you will write `background-color:` and `color:` instead — but the three notations for colour stay exactly the same.',
       },
 
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'What colour is each: `#000000`, `#FFFFFF`, `#0000FF`?',
+            a: '**Black** (no light), **white** (all lights full), **blue** (only the last pair is on).',
+          },
+          {
+            level: 'try-it',
+            q: 'Write yellow as a hex code. Hint: yellow light is red and green together.',
+            a: '`#FFFF00`. Red full, green full, no blue.',
+          },
+          {
+            level: 'exam',
+            q: 'Convert `rgb(255, 160, 16)` to hexadecimal. Show your working. (3 marks)',
+            a: '255 = 15 × 16 + 15 → `FF`. 160 = 10 × 16 + 0 → `A0`. 16 = 1 × 16 + 0 → `10`. The answer is **`#FFA010`**.',
+          },
+        ],
+      },
       {
         b: 'quiz',
         questions: [
@@ -998,6 +1309,20 @@ Line 3
       'Identifies appropriate HTML tags to design a single web page',
     ],
     blocks: [
+      {
+        b: 'plain',
+        text: 'Headings name the parts of a page, paragraphs hold the writing, and a rule draws a line between sections. There are six sizes of heading: `<h1>` is the most important and `<h6>` the least.',
+        like: 'a newspaper. `<h1>` is the main headline, and a page has one. `<h2>` is the title of each story. `<h3>` is a small heading inside a story.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Heading', m: 'The title of a page or of one part of it.' },
+          { w: 'Horizontal rule', m: 'A straight line across the page. Tag: `<hr>`.' },
+          { w: 'SEO', m: 'Search Engine Optimization: making a page easy for Google to understand and find.' },
+          { w: 'Index', m: 'A search engine’s list of the pages it knows about.' },
+        ],
+      },
       {
         b: 'lead',
         text: 'Headings are how a reader — and a search engine — works out the shape of a page without reading every word. Getting them right is half of good structure.',
@@ -1156,6 +1481,54 @@ to wrap onto several lines before you can see the effect at all.</p>`,
           'One `<h1>` for the page, `<h2>` for each section, `<h3>` for subsections. A crawler can rebuild the whole outline from that.',
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'html',
+            wrong: `<h1>Our School</h1>
+<h4>Sports</h4>
+<h4>Clubs</h4>`,
+            right: `<h1>Our School</h1>
+<h2>Sports</h2>
+<h2>Clubs</h2>`,
+            why: 'Go down **one level at a time**. If `<h2>` looks too big, that is a job for CSS. Changing the level changes the meaning.',
+          },
+          {
+            lang: 'html',
+            wrong: `<p>First.<br><br>
+Second.</p>`,
+            right: `<p>First.</p>
+<p>Second.</p>`,
+            why: 'Two ideas are two paragraphs. `<p>` adds the gap by itself, so you do not need `<br>` to push things apart.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'How many `<h1>` headings should a page have?',
+            a: '**One.** It names the whole page.',
+          },
+          {
+            level: 'try-it',
+            q: 'A page about Sri Lankan food has two parts, *Rice dishes* and *Sweets*. Under Sweets there are *Kavum* and *Kokis*. Write only the headings.',
+            a: 'Work out the family tree first, then number the levels from the top.',
+            aCode: `<h1>Sri Lankan Food</h1>
+  <h2>Rice dishes</h2>
+  <h2>Sweets</h2>
+    <h3>Kavum</h3>
+    <h3>Kokis</h3>`,
+          },
+          {
+            level: 'exam',
+            q: 'Explain **two** ways in which heading tags help search engines. (2 marks)',
+            a: 'They show the **main topic** of the page and how it is organised (1). Crawlers use the **keywords in headings** to index the page and rank it in results (1).',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {

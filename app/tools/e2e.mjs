@@ -1,8 +1,9 @@
 import puppeteer from 'puppeteer-core'
+import { chromePath } from './chrome.mjs'
 
 const BASE = process.argv[2] || 'http://localhost:5200'
 const browser = await puppeteer.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath: chromePath,
   headless: 'new',
   args: ['--no-sandbox', '--disable-dev-shm-usage'],
 })
@@ -26,7 +27,7 @@ async function go(hash) {
 // 1. Home renders and counts content
 await go('/')
 const homeText = await page.evaluate(() => document.body.innerText)
-check('home renders', homeText.includes('Learn web development'))
+check('home renders', homeText.includes('Learn web dev by running it'))
 check('home lists 8 modules', (homeText.match(/10\.\d/g) || []).length >= 8)
 
 // 2. HTML lab renders markup in a real iframe (no PHP needed)
@@ -159,6 +160,64 @@ const marked = await page.evaluate(async () => {
   return raw && JSON.parse(raw).done?.m1l1 ? 'saved' : 'not saved'
 })
 check('progress is saved to localStorage', marked === 'saved', marked)
+
+// 11. "On this page" scrolls; it must not leave the lesson
+await go('/m/html/tables')
+const rail = await page.evaluate(async () => {
+  const link = [...document.querySelectorAll('main a')].find((a) => a.textContent.trim() === 'Merging cells')
+  if (!link) return 'no link'
+  link.click()
+  await new Promise((r) => setTimeout(r, 1200))
+  const top = document.getElementById(link.getAttribute('href').slice(1))?.getBoundingClientRect().top
+  return location.hash === '#/m/html/tables' && top > 0 && top < 400 ? 'scrolled' : `${location.hash} top ${top}`
+})
+check('page contents links stay in the lesson', rail === 'scrolled', rail)
+
+// 12. A loop that never ends is stopped, and says so
+await go('/playground')
+const phpTab = await page.evaluate(() => {
+  const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'PHP')
+  b?.click()
+  return !!b
+})
+await sleep(1500)
+await page.click('.cm-content')
+await page.keyboard.down('Control')
+await page.keyboard.press('a')
+await page.keyboard.up('Control')
+await page.keyboard.press('Backspace')
+await page.keyboard.type('<?php $x = 1; while ($x < 5) { $y = 1; }', { delay: 5 })
+await sleep(300)
+await page.evaluate(() => {
+  const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Run')
+  setTimeout(() => b?.click(), 0)
+})
+let stopped = false
+for (let i = 0; i < 30 && !stopped; i++) {
+  await sleep(1000)
+  stopped = await page.evaluate(() =>
+    [document, ...[...document.querySelectorAll('iframe')].map((f) => f.contentDocument)].some((d) =>
+      d?.body?.innerText.includes('never finished'),
+    ),
+  )
+}
+check('an endless loop is stopped with an explanation', phpTab && stopped)
+
+// 13. The beginner's page renders its blocks
+await go('/start')
+const startText = await page.evaluate(() => document.body.innerText)
+check('start page renders', /in plain words/i.test(startText) && startText.includes('Finding the strange keys'))
+
+// 14. A quiz score saved under the old numbered key is still counted
+await page.evaluate(() => {
+  const s = JSON.parse(localStorage.getItem('wdsp.progress.v1'))
+  s.quiz = { 'm1l1:quiz:13': { score: 3, total: 5 } }
+  localStorage.setItem('wdsp.progress.v1', JSON.stringify(s))
+})
+await page.reload({ waitUntil: 'networkidle2' })
+await go('/')
+const kept = await page.evaluate(() => /3\s*(\/|of|out of)\s*5|60%/.test(document.body.innerText))
+check('old quiz scores survive a lesson being rewritten', kept)
 
 console.log(results.join('\n'))
 console.log('\n' + results.filter((r) => r.startsWith('PASS')).length + '/' + results.length + ' passed')

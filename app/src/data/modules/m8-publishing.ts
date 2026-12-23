@@ -23,6 +23,22 @@ export const m8: Module = {
       outcomes: ['Publishes the developed website locally'],
       blocks: [
         {
+          b: 'plain',
+          text: 'Before the world sees your website, **test it on your own computer**. A program like XAMPP makes your computer behave like a web server, so the site works just as it will later. Only you can see it.',
+          like: 'the rehearsal before a school concert. Same stage, same songs, but no audience. Mistakes made now cost nothing.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Publish', m: 'To put a website where others can visit it.' },
+            { w: 'Local', m: 'On your own computer.' },
+            { w: 'localhost', m: 'The name a computer uses for **itself**. Opening `http://localhost` means “ask this very computer”.' },
+            { w: 'Static IP address', m: 'A number for your connection that never changes, so visitors can always find it.' },
+            { w: 'Port', m: 'A numbered door into a computer. Web pages use door number 80.' },
+            { w: 'Firewall', m: 'A guard that decides which connections are allowed in.' },
+          ],
+        },
+        {
           b: 'lead',
           text: '**Local publishing** is the process of creating and viewing a website on your own computer before making it available on the internet. Web developers build and test locally, and only then upload.',
         },
@@ -119,6 +135,26 @@ export const m8: Module = {
         },
 
         {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'Your project folder is `C:\\xampp\\htdocs\\myschool` and it contains `index.html`. What do you type in the browser?',
+              a: '`http://localhost/myschool`. The part up to `htdocs` is replaced by `http://localhost`, and `index.html` is found automatically.',
+            },
+            {
+              level: 'try-it',
+              q: 'Your friend sits at another house and types `http://localhost/myschool`. Will they see your site?',
+              a: 'No. `localhost` means **their own** computer, and your site is not on it. To share it you have to publish it to the Internet.',
+            },
+            {
+              level: 'exam',
+              q: 'State **two** reasons for testing a website locally before publishing it. (2 marks)',
+              a: '**Errors are found and fixed** before visitors see them, such as broken links and missing images (1). It can be done **without an Internet connection or hosting costs** (1).',
+            },
+          ],
+        },
+        {
           b: 'quiz',
           questions: [
             {
@@ -187,6 +223,22 @@ export const m8: Module = {
         'Publishes the developed website through a free web hosting site',
       ],
       blocks: [
+        {
+          b: 'plain',
+          text: 'To put a site on the Internet you need two things: a **name** (the domain) and a **place to keep the files** (the hosting). You rent both. Then you copy your files across.',
+          like: 'opening a shop. The hosting is the building you rent. The domain name is the sign over the door. Uploading your files is carrying the goods in. Without the sign nobody finds you, and without the building there is nothing to find.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Hosting', m: 'Renting space on a server that never switches off.' },
+            { w: 'Upload', m: 'Copy files **from** your computer **to** the server. Downloading is the other direction.' },
+            { w: 'cPanel', m: 'The control page many hosting companies give you to manage your site.' },
+            { w: 'FTP', m: 'File Transfer Protocol: a way of sending files to a server.' },
+            { w: 'Uptime', m: 'How much of the time a server is working. 99.9% is good.' },
+            { w: 'Virtual', m: 'Made by software. A virtual server behaves like a whole computer but shares a real one.' },
+          ],
+        },
         {
           b: 'lead',
           text: '**Web hosting** is a service that provides the infrastructure to store, manage and deliver a website’s data over the internet, making the website accessible to users via a web browser.',
@@ -268,6 +320,18 @@ export const m8: Module = {
           text: 'Match the type to the **scale and budget** in the scenario. A school notice board or a small shop → **shared**. A growing business site → **VPS**. A bank or a national exam results site → **dedicated** or **cloud**. Say *why*, not just *which*.',
         },
 
+        { b: 'h3', text: 'Think of places to live' },
+        {
+          b: 'table',
+          firstColHead: true,
+          head: ['Hosting', 'It is like…', 'What that means'],
+          rows: [
+            ['Shared', 'A room in a boarding house', 'Cheapest. You share the kitchen, and noisy neighbours affect you'],
+            ['VPS', 'A flat in a block', 'You share the building, but your own rooms are yours'],
+            ['Dedicated', 'Your own house', 'Everything is yours, and you pay for all of it'],
+            ['Cloud', 'A hotel chain with rooms everywhere', 'If one is full or closed you get another. Pay for what you use'],
+          ],
+        },
         { b: 'h2', text: 'Advantages of using a hosting service' },
         {
           b: 'ul',
@@ -331,9 +395,29 @@ export const m8: Module = {
           b: 'note',
           tone: 'tip',
           title: 'Free hosting for a school project',
-          text: 'Providers such as InfinityFree, 000webhost and GitHub Pages cost nothing. GitHub Pages serves **static** sites only — perfect for Modules 3 to 5, useless for Module 7, because it will not run PHP. Read what a free plan actually supports before you commit your project to it.',
+          text: 'Providers such as InfinityFree and GitHub Pages cost nothing. GitHub Pages serves **static** sites only — perfect for Modules 3 to 5, useless for Module 7, because it will not run PHP. Read what a free plan actually supports before you commit your project to it.',
         },
 
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'What are the two things you must rent before a website can go live?',
+              a: 'A **domain name** and **web hosting**.',
+            },
+            {
+              level: 'try-it',
+              q: 'Choose a hosting type for each: (a) your personal portfolio, (b) a national bank, (c) a ticket site that is quiet all month and very busy on one day.',
+              a: '(a) **Shared**: cheap, with few visitors. (b) **Dedicated**: security and full control. (c) **Cloud**: it can grow for the busy day and shrink again afterwards.',
+            },
+            {
+              level: 'exam',
+              q: 'Distinguish between shared hosting and dedicated hosting under cost and performance. (4 marks)',
+              a: '**Cost:** shared is low, because many sites split it; dedicated is high, because one site pays for a whole server. **Performance:** shared is limited and affected by other sites; dedicated is high, because all the resources belong to one site.',
+            },
+          ],
+        },
         {
           b: 'quiz',
           questions: [
@@ -410,13 +494,29 @@ export const m8: Module = {
       slug: 'maintenance-and-performance',
       title: 'Maintenance and performance',
       summary:
-        'A website is not finished when it launches — and fourteen things decide how fast it feels.',
+        'A website is not finished when it launches — and fifteen things decide how fast it feels.',
       minutes: 14,
       outcomes: [
         'Investigates factors affecting performance of website',
         'Publishes and maintains web sites',
       ],
       blocks: [
+        {
+          b: 'plain',
+          text: 'A website is never finished. Someone must **keep it fresh, fix what breaks, and make copies in case of disaster**. It must also stay **fast**, because visitors leave a slow page.',
+          like: 'a garden. Planting it is only the start. Stop watering and weeding, and in a few months nobody wants to visit.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Maintenance', m: 'The regular work of keeping something in good order.' },
+            { w: 'Backup', m: 'A spare copy, kept somewhere else.' },
+            { w: 'Latency', m: 'Waiting time caused by distance. A server in America takes longer to answer you than one in Singapore.' },
+            { w: 'Bandwidth', m: 'How much can be sent at once. A wide road carries more cars than a narrow one.' },
+            { w: 'Caching', m: 'Keeping a copy nearby so it need not be fetched again.' },
+            { w: 'Compress', m: 'Make a file smaller.' },
+          ],
+        },
         {
           b: 'lead',
           text: 'Websites **must be maintained regularly** if you want yours to be a successful one. Launch day is the beginning of the work, not the end of it.',
@@ -444,7 +544,7 @@ export const m8: Module = {
         { b: 'h2', text: 'Factors affecting website performance' },
         {
           b: 'p',
-          text: 'The syllabus lists fourteen factors. They group naturally into three families, which makes them far easier to recall under exam pressure: things about the **server**, things about the **site itself**, and things about the **connection**.',
+          text: 'The notes list fifteen factors. They group naturally into three families, which makes them far easier to recall under exam pressure: things about the **server**, things about the **site itself**, and things about the **connection**.',
         },
 
         { b: 'h3', text: 'The server' },
@@ -518,6 +618,19 @@ export const m8: Module = {
           text: 'The practical consequence is a design rule: because you cannot fix the visitor’s connection, **make the page small enough that a poor connection still works**. A page that loads quickly in Colombo on fibre and never loads in Anuradhapura on mobile data has failed the audience it was built for.',
         },
 
+        { b: 'h3', text: 'A worked example: why is it slow?' },
+        {
+          b: 'p',
+          text: 'A school’s photo page has 20 pictures straight from a phone, about 4 MB each. A parent opens it on a connection that brings in 1 MB every second.',
+        },
+        {
+          b: 'steps',
+          items: [
+            { title: 'How much must be downloaded?', text: '20 pictures × 4 MB = **80 MB**.' },
+            { title: 'How long does that take?', text: '80 MB ÷ 1 MB per second = 80 seconds, well over **a minute**. Most people leave long before that.' },
+            { title: 'Compress each picture to 0.2 MB', text: '20 × 0.2 = 4 MB, which takes **4 seconds**. The connection is the same and the pictures look the same on a phone. Only the page changed.' },
+          ],
+        },
         { b: 'h2', text: 'You have finished the competency' },
         {
           b: 'p',
@@ -530,6 +643,26 @@ export const m8: Module = {
           text: 'Rebuild the four-page site from Module 4, with the stylesheet from Module 5 and a working enquiry form from Module 7 that writes to a database. One project touching every competency level is worth more revision than rereading any of them.',
         },
 
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'Which of these can the web developer control? (a) The size of the pictures. (b) The visitor’s Internet speed.',
+              a: 'Only **(a)**. That is why you make pages small: it helps everyone, whatever their connection.',
+            },
+            {
+              level: 'try-it',
+              q: 'Sort into server, site and connection: large video files, slow CPU, network latency, too many plug-ins.',
+              a: '**Server:** slow CPU. **Site:** large video files, too many plug-ins. **Connection:** network latency.',
+            },
+            {
+              level: 'exam',
+              q: 'A shop’s website loads slowly. State **three** possible causes and one way to correct each. (6 marks)',
+              a: '**Large images:** compress them before uploading. **Too many HTTP requests:** remove or combine files. **Poor hosting:** move from shared hosting to a VPS or cloud plan. One mark for each cause and one for each remedy, so never write a cause on its own.',
+            },
+          ],
+        },
         {
           b: 'quiz',
           questions: [

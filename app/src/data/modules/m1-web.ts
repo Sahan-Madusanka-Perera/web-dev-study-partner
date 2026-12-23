@@ -22,6 +22,27 @@ export const m1: Module = {
       outcomes: ['Describes a computer network', 'Describes the Internet and how it is organised'],
       blocks: [
         {
+          b: 'note',
+          tone: 'tip',
+          title: 'Never done any of this before?',
+          text: 'Good, this course starts from nothing. Read [Start here](#/start) first: it takes ten minutes and shows how to use this site, where the odd keys like `<` and `;` are, and how files and folders work.',
+        },
+        {
+          b: 'plain',
+          text: 'When two devices can send things to each other, you have a **network**. Your phone and the Wi-Fi box at home are a small one. Join millions of small networks together and you have the **Internet**.',
+          like: 'roads. Your lane joins a village road, the village road joins a main road, and so on across the country. No one person owns every road, yet a letter can still get from your gate to Jaffna, because every driver follows the same road rules.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Device', m: 'Anything that can connect: a phone, laptop, printer, smart TV or lab computer.' },
+            { w: 'Data', m: 'Whatever is being sent: a message, a photo, a web page.' },
+            { w: 'Protocol', m: 'Agreed rules for communicating. Two devices that follow the same rules can understand each other.' },
+            { w: 'Router', m: 'The box that joins one network to another. Your home Wi-Fi box is a router: it joins your house to the Internet.' },
+            { w: 'ISP', m: 'Internet Service Provider: the company you pay for a connection, such as SLT-Mobitel or Dialog.' },
+          ],
+        },
+        {
           b: 'lead',
           text: 'Everything in this course sits on top of one simple idea: **two computers that can send each other data**. Get that idea firmly in place and the rest of Competency 10 stops feeling like vocabulary and starts feeling like plumbing you can see.',
         },
@@ -42,6 +63,20 @@ export const m1: Module = {
           text: 'Network = **devices + communication media + networking devices**. Examiners like the three-part answer, not just "computers connected together".',
         },
 
+        {
+          b: 'p',
+          text: 'Hub, switch and router sound alike, so picture a school instead. All three pass messages on. They differ in **who receives them**.',
+        },
+        {
+          b: 'table',
+          firstColHead: true,
+          head: ['Device', 'In a school, it is like…', 'What it really does'],
+          rows: [
+            ['Hub', 'A teacher shouting one student’s message to the whole class', 'Sends every message to **every** connected device'],
+            ['Switch', 'A teacher handing the note to the one student it is for', 'Sends the message only to the **device it is addressed to**'],
+            ['Router', 'The school office posting a letter to a **different** school', 'Passes messages **between** networks'],
+          ],
+        },
         { b: 'h2', text: 'The Internet' },
         {
           b: 'p',
@@ -100,6 +135,26 @@ export const m1: Module = {
 
         { b: 'widget', spec: { widget: 'client-server' } },
 
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'Which of these is a network? (a) A laptop with no connection. (b) Two phones sharing photos over Bluetooth. (c) A printer in its box.',
+              a: 'Only **(b)**. Two devices are connected and share data. The other two are single devices joined to nothing.',
+            },
+            {
+              level: 'try-it',
+              q: 'Your home has one Wi-Fi box, two phones and a laptop. Name the communication medium and the networking device.',
+              a: 'The medium is **Wi-Fi** (radio waves through the air). The networking device is the **router**, which is the Wi-Fi box. The phones and laptop are the connected devices.',
+            },
+            {
+              level: 'exam',
+              q: 'State the difference between a hub and a switch. (2 marks)',
+              a: 'A **hub** sends each message to every device on the network. A **switch** sends it only to the device it is addressed to. One mark for each half, so write both.',
+            },
+          ],
+        },
         {
           b: 'quiz',
           title: 'Check yourself',
@@ -161,6 +216,21 @@ export const m1: Module = {
       minutes: 14,
       outcomes: ['Describes www', 'Explains the features of the WWW', 'Distinguishes the WWW from the Internet'],
       blocks: [
+        {
+          b: 'plain',
+          text: 'The **World Wide Web** is all the pages you can open in a browser, joined to each other by links. The Internet is the network those pages travel over.',
+          like: 'the Internet is the road and the Web is one bus company using it. Email and WhatsApp are other vehicles on the same road. If every bus stopped, the road would still be there.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Web page', m: 'One document you see in a browser.' },
+            { w: 'Website', m: 'A set of web pages that belong together, such as all the pages of your school’s site.' },
+            { w: 'Hyperlink', m: 'A word or picture you can click to go somewhere else. Usually just called a link.' },
+            { w: 'Hypertext', m: 'Text with links in it.' },
+            { w: 'Cross-platform', m: 'Works on any kind of device: Windows, Mac, Android or iPhone.' },
+          ],
+        },
         {
           b: 'lead',
           text: 'The World Wide Web is an **information system in which documents and other web resources are identified by URLs, may be interlinked by hypertext, and are accessible over the Internet.** That definition is worth learning word for word — but it makes far more sense once you know why it was built.',
@@ -254,6 +324,40 @@ export const m1: Module = {
         },
 
         {
+          b: 'p',
+          text: 'Test yourself with ordinary examples. Ask one question each time: **did I open a page in a browser?** If yes, you used the Web. If you only sent data another way, you used the Internet without the Web.',
+        },
+        {
+          b: 'table',
+          head: ['What you did', 'Internet?', 'Web?', 'Why'],
+          rows: [
+            ['Read a page on `doenets.lk` in Chrome', 'Yes', 'Yes', 'A page, opened in a browser'],
+            ['Made a WhatsApp call', 'Yes', 'No', 'An app sent the data. No web page was involved'],
+            ['Watched YouTube in a browser', 'Yes', 'Yes', 'The video sits inside a web page'],
+            ['Printed to the printer in your school lab', 'No', 'No', 'It stayed inside the school’s own network'],
+          ],
+        },
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'Fill the gaps: the Internet began around ____ and the World Wide Web was invented in ____.',
+              a: '**1960** and **1989**. The Web is the younger one, because it was built on top of the Internet.',
+            },
+            {
+              level: 'try-it',
+              q: 'A friend says “The Internet was down, but I could still use the Web.” Can that be true?',
+              a: 'No. The Web **travels over** the Internet, so without the Internet no page can reach you. The other way round is possible: the Internet can work while a website is down.',
+            },
+            {
+              level: 'exam',
+              q: 'State **two** differences between the Internet and the World Wide Web. (4 marks)',
+              a: 'Pick two complete pairs. **What it is:** the Internet is a global network of connected computers; the Web is a collection of linked documents reached through it. **Protocols:** the Internet uses TCP/IP; the Web uses HTTP or HTTPS. **Basis:** the Internet is based on hardware; the Web is based on software. Always write both sides, because half a comparison earns half the marks.',
+            },
+          ],
+        },
+        {
           b: 'quiz',
           questions: [
             {
@@ -328,6 +432,21 @@ export const m1: Module = {
       ],
       blocks: [
         {
+          b: 'plain',
+          text: 'A web page is not stored on your phone. It lives on another computer called a **server**. Your browser asks for it, the server sends it, and the browser draws it on your screen.',
+          like: 'ordering in a restaurant. You (the **client**) ask the waiter for a dish. The kitchen (the **server**) prepares it and sends it out. The kitchen never sends food nobody ordered.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Client', m: 'The computer that asks. When you browse, that is your phone or laptop.' },
+            { w: 'Server', m: 'The computer that answers. It stays switched on day and night, waiting for requests.' },
+            { w: 'Request', m: 'The message that asks for something: “please send me this page”.' },
+            { w: 'Response', m: 'The message that comes back, carrying the page or an error such as *404 Not Found*.' },
+            { w: 'Object', m: 'One file that a page needs, such as a picture or a video.' },
+          ],
+        },
+        {
           b: 'lead',
           text: 'Press Enter on a web address and a great deal happens in under a second. Most of it is one pattern repeated: **ask, receive, ask again**.',
         },
@@ -362,6 +481,24 @@ export const m1: Module = {
 
         { b: 'widget', spec: { widget: 'web-objects' } },
 
+        { b: 'h3', text: 'Two worked examples' },
+        {
+          b: 'steps',
+          items: [
+            {
+              title: 'A page with 4 photos',
+              text: 'Count the extra files: 4 photos, so n = 4. Add the page itself: 4 + 1 = **5 objects**.',
+            },
+            {
+              title: 'A page with 10 photos, 2 videos and 1 stylesheet',
+              text: 'Extra files: 10 + 2 + 1 = 13. Add the page itself: 13 + 1 = **14 objects**.',
+            },
+            {
+              title: 'Now backwards: the browser fetched 8 objects',
+              text: 'One of them was the page itself, so 8 − 1 = **7 embedded objects**.',
+            },
+          ],
+        },
         { b: 'h2', text: 'What can be inside a page' },
         {
           b: 'p',
@@ -386,6 +523,26 @@ export const m1: Module = {
           text: 'Formatted text, multimedia, graphics, forms and applets are all part of the WWW and all reachable by client computers — and every one of them is a separate object with its own address.',
         },
 
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'You open Daraz on your phone. Which is the client and which is the server?',
+              a: 'Your **phone** is the client, because it asks. The Daraz computer that sends the page is the **server**.',
+            },
+            {
+              level: 'try-it',
+              q: 'A page shows a logo, 6 product photos and one audio clip. How many objects are fetched?',
+              a: '1 + 6 + 1 = 8 embedded objects. Add the base HTML file: **9 objects**.',
+            },
+            {
+              level: 'exam',
+              q: 'A browser fetched 12 objects to display a page. How many objects were embedded in it? Show your working. (2 marks)',
+              a: 'n + 1 = 12, so n = 12 − 1 = **11 embedded objects**. Write the working: it carries a mark of its own.',
+            },
+          ],
+        },
         {
           b: 'quiz',
           questions: [
@@ -446,6 +603,21 @@ export const m1: Module = {
       outcomes: ['Describes the components of a URL', 'Explains how a resource is addressed on the web'],
       blocks: [
         {
+          b: 'plain',
+          text: 'A **URL** is a web address. It answers three questions in order: *how* should we talk, *which* website, and *which page* on that website?',
+          like: 'a postal address. The domain name is the building, and the path is the floor and room inside it. The protocol is how the letter is sent: ordinary post, or registered post in a sealed envelope.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'http / https', m: 'The two protocols of the Web. The **s** stands for *secure*: what you send is scrambled so nobody on the way can read it.' },
+            { w: 'Domain name', m: 'The readable name of a website, such as `nie.lk`.' },
+            { w: 'IP address', m: 'The number computers use to find each other, such as `192.0.2.10`.' },
+            { w: 'DNS', m: 'The Web’s phone book. You give it a name and it gives back the number.' },
+            { w: 'Path', m: 'Where the page sits inside the website: which folder, then which file.' },
+          ],
+        },
+        {
           b: 'lead',
           text: 'A **URL — Uniform Resource Locator** — is the address of a web page on the Internet. It is what lets a browser find and open a particular resource among billions. Every embedded object on a page has one too.',
         },
@@ -485,6 +657,21 @@ export const m1: Module = {
           text: 'Servers are found by **IP address** — a number. Domain names are the human-readable stand-in, so you can type `nie.lk` instead of memorising digits. Translating one to the other is the job of the **DNS**, which you will meet again in Module 8.',
         },
 
+        { b: 'h3', text: 'Take four addresses apart' },
+        {
+          b: 'p',
+          text: 'Find the `://` first: everything before it is the protocol. Then find the **next** slash. What is between them is the domain name, and everything from that slash onwards is the path.',
+        },
+        {
+          b: 'table',
+          head: ['URL', 'Protocol', 'Domain name', 'Path'],
+          rows: [
+            ['`https://www.doenets.lk/exams/al.html`', '`https`', '`www.doenets.lk`', '`/exams/al.html`'],
+            ['`http://nie.lk/index.htm`', '`http`', '`nie.lk`', '`/index.htm`'],
+            ['`https://shop.lk/books/ict/grade13.html`', '`https`', '`shop.lk`', '`/books/ict/grade13.html`'],
+            ['`https://www.google.com`', '`https`', '`www.google.com`', 'none written, so the server sends its home page'],
+          ],
+        },
         { b: 'h2', text: 'Where you will use this' },
         {
           b: 'p',
@@ -501,6 +688,26 @@ export const m1: Module = {
           },
         },
 
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'In `https://www.school.lk/news/sports.html`, what is the domain name?',
+              a: '`www.school.lk`: everything between `://` and the next `/`.',
+            },
+            {
+              level: 'try-it',
+              q: 'Your school’s site is `www.vidya.lk`. It has a folder `results` containing `term1.html`, and it uses the secure protocol. Write the full URL.',
+              a: '`https://www.vidya.lk/results/term1.html`. Check three things: `://` after the protocol, single slashes after that, and no spaces.',
+            },
+            {
+              level: 'exam',
+              q: 'Name the three parts of a URL and give the purpose of each. (3 marks)',
+              a: '**Protocol**: the rules used to communicate with the server. **Domain name**: identifies the website, in place of its IP address. **Path**: the location of the particular page or file on that server.',
+            },
+          ],
+        },
         {
           b: 'quiz',
           questions: [
@@ -565,6 +772,21 @@ export const m1: Module = {
       ],
       blocks: [
         {
+          b: 'plain',
+          text: 'A **browser** is the app that opens web pages, like Chrome. A **search engine** is a *website* that helps you find pages, like Google. You use a browser to visit a search engine.',
+          like: 'a library. The browser is your eyes and hands: it opens books and reads them. The search engine is the library catalogue: it tells you which book to open.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Browser', m: 'The program that fetches and shows web pages: Chrome, Firefox, Edge, Safari, Opera.' },
+            { w: 'Search engine', m: 'A website that finds other pages from your keywords: Google, Bing, DuckDuckGo.' },
+            { w: 'Render', m: 'To turn code into the picture you see. Browsers *render* HTML.' },
+            { w: 'Crawler', m: 'A program that visits pages one after another and notes what is on them, for a search engine.' },
+            { w: 'Plain text', m: 'Letters only: no fonts, sizes or colours stored in the file. All code is plain text.' },
+          ],
+        },
+        {
           b: 'lead',
           text: 'A browser is the only piece of software that ever reads your HTML in anger. It is worth knowing what it does with it — and why two browsers can disagree about the same file.',
         },
@@ -619,6 +841,11 @@ export const m1: Module = {
           text: 'The category is decided by **why the site exists**, not by what it contains. YouTube shows educational videos, but its purpose is entertainment and sharing — so it is filed under entertainment.',
         },
 
+        { b: 'h3', text: 'Sri Lankan examples you already know' },
+        {
+          b: 'p',
+          text: 'You may use local sites in your answer. Ask **“why was this site made?”** and the category follows: `doenets.lk` gives official exam information, Daraz sells things, Ada Derana reports news, and e-thaksalawa teaches.',
+        },
         { b: 'h2', text: 'The tools you will write with' },
         {
           b: 'p',
@@ -646,6 +873,32 @@ export const m1: Module = {
           text: 'The **viewing software** is the browser. Write in one, view in the other — that is the entire workflow, and it is the workflow this platform gives you on a single screen.',
         },
 
+        {
+          b: 'note',
+          tone: 'note',
+          title: 'Some of these tools have retired',
+          text: 'The notes name **Atom** and **Brackets** as code editors, and they are still correct answers in the exam. Their makers have stopped working on them, though. To install one today, choose **Visual Studio Code** or **Notepad++**. Both are free.',
+        },
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'Sort these into browsers and search engines: Chrome, Google, Bing, Firefox, Safari, DuckDuckGo.',
+              a: '**Browsers:** Chrome, Firefox, Safari. **Search engines:** Google, Bing, DuckDuckGo. Google makes both, and the browser is called Chrome.',
+            },
+            {
+              level: 'try-it',
+              q: 'Classify these by purpose: (a) your cousin’s travel blog, (b) a site selling saris, (c) an online A/L maths course, (d) Netflix.',
+              a: '(a) **Personal**. (b) **E-commerce**. (c) **Educational**. (d) **Entertainment**.',
+            },
+            {
+              level: 'exam',
+              q: 'Explain why a web page should be tested in more than one browser. (2 marks)',
+              a: 'Different browsers may **render the same HTML slightly differently**, for example in default margins and font sizes (1). Testing in several makes sure the page appears **complete and consistent** for every visitor (1).',
+            },
+          ],
+        },
         {
           b: 'quiz',
           questions: [

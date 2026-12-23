@@ -12,6 +12,21 @@ export const m7LessonsB: Lesson[] = [
     outcomes: ['Creates PHP code to save/retrieve data to and from MySQL', 'Develop simple web based information systems'],
     blocks: [
       {
+        b: 'plain',
+        text: '`if` lets a program **choose**. It asks a question. When the answer is true it does one thing, and when the answer is false it does another, or nothing.',
+        like: 'what you do before leaving home. *If* it is raining, take an umbrella. *Else if* it is sunny, take a hat. *Else*, just go. You do exactly one of the three.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Condition', m: 'The question inside the round brackets.' },
+          { w: 'Block', m: 'The lines between `{` and `}`. They belong together.' },
+          { w: 'else', m: '“Otherwise”: when the answer was false.' },
+          { w: 'elseif', m: '“Otherwise, if…”: ask another question.' },
+          { w: 'Boundary', m: 'The number where the answer changes, such as 75 for an A.' },
+        ],
+      },
+      {
         b: 'lead',
         text: '**If** conditions let you execute specific blocks of code depending on whether a given condition evaluates to true or false. This control structure is fundamental to creating dynamic and responsive applications — it is the moment a page stops being a document and starts being a program.',
       },
@@ -111,6 +126,31 @@ if ($marks >= 75) {
         text: 'A mark of 80 satisfies `>= 75`, `>= 65`, `>= 55` **and** `>= 35`. Only the first match runs, so the conditions must be written from the **most demanding downwards**. Getting this backwards is the classic mistake in grade-calculation questions.',
       },
 
+      {
+        b: 'walk',
+        title: 'What happens when $marks is 60',
+        lang: 'php',
+        code: `$marks = 60;
+
+if ($marks >= 75) {
+    echo "A";
+} elseif ($marks >= 65) {
+    echo "B";
+} elseif ($marks >= 55) {
+    echo "C";
+} else {
+    echo "Keep trying";
+}
+echo " - done";`,
+        steps: [
+          { at: 1, text: 'Put 60 in `$marks`.' },
+          { at: 3, text: 'Is 60 at least 75? **No.** Skip that block and go to the next question.' },
+          { at: 5, text: 'Is 60 at least 65? **No.** Move on again.' },
+          { at: [7, 8], text: 'Is 60 at least 55? **Yes.** Print *C*.' },
+          { at: [9, 11], text: 'One block has run, so everything that is left in the chain is **skipped** without even being asked.' },
+          { at: 12, text: 'After the chain the program carries on as usual. The output is *C - done*.' },
+        ],
+      },
       { b: 'h2', text: 'Nested if' },
       {
         b: 'p',
@@ -196,6 +236,89 @@ echo "Grade: $grade";
         },
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'php',
+            wrong: `if ($marks >= 50); {
+    echo "Pass";
+}`,
+            right: `if ($marks >= 50) {
+    echo "Pass";
+}`,
+            why: 'That semicolon ends the `if` before it has done anything, and then *Pass* is printed for **everyone**. There is no semicolon after the round brackets.',
+          },
+          {
+            lang: 'php',
+            wrong: `if ($marks >= 35) {
+    echo "S";
+} elseif ($marks >= 75) {
+    echo "A";
+}`,
+            right: `if ($marks >= 75) {
+    echo "A";
+} elseif ($marks >= 35) {
+    echo "S";
+}`,
+            why: 'A mark of 90 is also at least 35, so on the left it gets an S and the A is never reached. Start with the **highest** boundary.',
+          },
+          {
+            lang: 'php',
+            wrong: `} else ($marks < 35) {`,
+            right: `} else {`,
+            why: '`else` never has a condition, because it means “everything that is left”. If you need another question, use `elseif`.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'What is printed if `$temp` is 30? And if it is 31?',
+            code: `if ($temp > 30) {
+    echo "Hot";
+} else {
+    echo "Fine";
+}`,
+            lang: 'php',
+            a: '30 prints **Fine**, because 30 is not *more than* 30. 31 prints **Hot**. Always test the boundary number itself.',
+          },
+          {
+            level: 'try-it',
+            q: 'Bus fare: under 5 is free, 5 to 12 pays half (50), everyone else pays 100. Write the PHP, starting from `$age`.',
+            a: 'Go in order along the number line. By the time you ask the second question, you already know the age is 5 or more.',
+            aCode: `<?php
+$age = 10;
+
+if ($age < 5) {
+    $fare = 0;
+} elseif ($age <= 12) {
+    $fare = 50;
+} else {
+    $fare = 100;
+}
+echo "Fare: Rs. $fare";
+?>`,
+            aLang: 'php',
+          },
+          {
+            level: 'exam',
+            q: 'Write a PHP script that prints **Even** or **Odd** for the number in `$n`. (4 marks)',
+            a: 'An even number leaves no remainder when it is divided by 2.',
+            aCode: `<?php
+$n = 14;
+if ($n % 2 == 0) {
+    echo "Even";
+} else {
+    echo "Odd";
+}
+?>`,
+            aLang: 'php',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {
@@ -313,6 +436,20 @@ if ($bmi < 18.5) {
     minutes: 12,
     outcomes: ['Creates PHP code to save/retrieve data to and from MySQL'],
     blocks: [
+      {
+        b: 'plain',
+        text: '`switch` compares **one** thing with a list of possible values and jumps to the one that matches. `break` means “I am finished, leave the switch”.',
+        like: 'the buttons in a lift. Press 3 and you go to floor 3. You do not visit the others, because the lift **stops** there. `break` is what makes it stop; without it, the lift keeps going through every floor after yours.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'case', m: 'One possible value, and what to do for it.' },
+          { w: 'break', m: 'Stop here and leave.' },
+          { w: 'default', m: 'What to do when nothing matched.' },
+          { w: 'Fall-through', m: 'Running on into the next case because there was no `break`.' },
+        ],
+      },
       {
         b: 'lead',
         text: 'The `switch` statement performs different actions based on different conditions. It is a **cleaner and more readable** way to compare one variable against multiple fixed values than a long chain of `elseif`s.',
@@ -455,6 +592,72 @@ switch ($number) {
       },
 
       {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'php',
+            wrong: `case "Monday";
+    echo "Start of the week";
+    break;`,
+            right: `case "Monday":
+    echo "Start of the week";
+    break;`,
+            why: 'A **colon** follows the case value. Some versions of PHP put up with a semicolon here, but the examiner does not.',
+          },
+          {
+            lang: 'php',
+            wrong: `switch ($marks) {
+    case >= 75:
+        echo "A";
+}`,
+            right: `if ($marks >= 75) {
+    echo "A";
+}`,
+            why: '`switch` only asks “is it **equal** to this?”. For *more than* or *less than*, use `if`.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: '`if` or `switch`? (a) Choosing a message for each of the seven days. (b) Giving a grade for a mark.',
+            a: '(a) `switch`: one value compared with fixed choices. (b) `if`: grades are ranges.',
+          },
+          {
+            level: 'try-it',
+            q: 'What is printed?',
+            code: `<?php
+$c = "b";
+switch ($c) {
+    case "a": echo "Apple ";
+    case "b": echo "Banana ";
+    case "c": echo "Cherry ";
+              break;
+    default:  echo "None";
+}
+?>`,
+            lang: 'php',
+            a: '**Banana Cherry**. It starts at `"b"`, has no `break`, falls into `"c"`, and stops at the `break` there.',
+          },
+          {
+            level: 'exam',
+            q: 'Write a `switch` that prints *Weekend* for Saturday or Sunday and *School day* for anything else. (4 marks)',
+            a: 'Two cases can share one block. This is fall-through used on purpose.',
+            aCode: `switch ($day) {
+    case "Saturday":
+    case "Sunday":
+        echo "Weekend";
+        break;
+    default:
+        echo "School day";
+}`,
+            aLang: 'php',
+          },
+        ],
+      },
+      {
         b: 'challenge',
         spec: {
           id: 'm7c5',
@@ -570,6 +773,21 @@ switch ($colour) {
     outcomes: ['Creates PHP code to save/retrieve data to and from MySQL'],
     blocks: [
       {
+        b: 'plain',
+        text: 'A **loop** repeats some lines so that you do not have to write them again and again. Every loop needs three things: **where to start, when to stop, and how to move on**.',
+        like: 'climbing stairs. Start at step 1. While there are more steps, go up one. When there are none left, stop. Forget to lift your foot (*move on*) and you stand on the same step for ever.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Loop', m: 'A block of code that repeats.' },
+          { w: 'Iteration', m: 'One time round the loop.' },
+          { w: 'Counter', m: 'The variable that keeps track of where you are, often `$i`.' },
+          { w: 'Infinite loop', m: 'A loop that never stops, because its condition never becomes false.' },
+          { w: 'Nested', m: 'One loop inside another.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Loops execute the same block of code repeatedly as long as a certain condition is met. There are **four** main types in PHP: `for`, `foreach`, `while` and `do-while`.',
       },
@@ -601,6 +819,51 @@ for ($count = 1; $count <= 12; ++$count) {
         },
       },
 
+      {
+        b: 'walk',
+        title: 'The three parts of a for loop',
+        lang: 'php',
+        code: `for ($i = 1; $i <= 3; $i++) {
+    echo "Line $i<br>";
+}
+echo "Finished";`,
+        steps: [
+          { at: 1, text: '**Start:** `$i = 1`. This happens once only, at the very beginning.' },
+          { at: 1, text: '**Question:** `$i <= 3`. It is asked before every turn. While the answer is yes, go in.' },
+          { at: 2, text: 'Do the work: print *Line 1*.' },
+          { at: 1, text: '**Move on:** `$i++`. Now `$i` is 2. Go back and ask the question again.' },
+          { at: 4, text: 'When `$i` becomes 4 the answer is **no**. Leave the loop and carry on underneath.' },
+        ],
+      },
+      { b: 'h3', text: 'Trace it on paper' },
+      {
+        b: 'table',
+        head: ['Turn', '`$i`', '`$i <= 3`?', 'Prints'],
+        rows: [
+          ['1st', '1', 'yes', 'Line 1'],
+          ['2nd', '2', 'yes', 'Line 2'],
+          ['3rd', '3', 'yes', 'Line 3'],
+          ['—', '4', '**no**, so stop', 'Finished'],
+        ],
+      },
+      {
+        b: 'lab',
+        spec: {
+          lab: 'php',
+          title: 'Adding up in a loop',
+          code: `<?php
+$total = 0;                  // start with nothing
+
+for ($i = 1; $i <= 5; $i++) {
+    $total = $total + $i;    // add this number to the total
+    echo "Added $i, total is now $total<br>";
+}
+
+echo "<b>1 + 2 + 3 + 4 + 5 = $total</b>";
+?>`,
+          note: 'This **running total** appears in many exam questions. `$total` is set to 0 **before** the loop. Move that line inside the loop and see what goes wrong.',
+        },
+      },
       { b: 'h2', text: 'The while loop' },
       {
         b: 'p',
@@ -624,7 +887,7 @@ while ($x <= 5) {
 }
 ?>`,
           height: 240,
-          note: 'Delete the `$x++;` line and press Run. The condition never becomes false — an **infinite loop**. The engine will stop it, but on a real server it would hang the page.',
+          note: 'Delete the `$x++;` line and press Run. The condition never becomes false — an **infinite loop**. After a few seconds this page stops it for you and tells you which line it was on. On your own computer the page would just hang.',
         },
       },
       {
@@ -737,6 +1000,24 @@ for ($i = 1; $i <= 3; $i++) {
         },
       },
 
+      {
+        b: 'lab',
+        spec: {
+          lab: 'php',
+          title: 'Draw a triangle of stars',
+          code: `<?php
+for ($row = 1; $row <= 4; $row++) {
+
+    for ($star = 1; $star <= $row; $star++) {
+        echo "* ";
+    }
+
+    echo "<br>";      // finish the line, then start the next row
+}
+?>`,
+          note: 'The outer loop chooses the **row**. The inner loop prints as many stars as the row number: 1, then 2, then 3, then 4. Change it so that the triangle is upside down. (Hint: start `$row` at 4 and use `$row--`.)',
+        },
+      },
       { b: 'h2', text: 'break and continue' },
       {
         b: 'compare',
@@ -776,6 +1057,73 @@ for ($x = 0; $x < 7; $x++) {
         },
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'php',
+            wrong: `$x = 1;
+while ($x <= 5) {
+    echo $x;
+}`,
+            right: `$x = 1;
+while ($x <= 5) {
+    echo $x;
+    $x++;
+}`,
+            why: 'Nothing changes `$x`, so it is 1 for ever and the loop never ends. Before you run a `while`, check that something inside it moves towards the finish.',
+          },
+          {
+            lang: 'php',
+            wrong: `for ($i = 0; $i <= count($list); $i++)`,
+            right: `for ($i = 0; $i < count($list); $i++)`,
+            why: 'Three items have positions 0, 1 and 2. Using `<=` also asks for position 3, which does not exist, and you get a warning.',
+          },
+          {
+            lang: 'php',
+            wrong: `for ($i = 1, $i <= 5, $i++)`,
+            right: `for ($i = 1; $i <= 5; $i++)`,
+            why: 'The three parts are separated by **semicolons**, not commas.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'How many times does each loop run? (a) `for ($i = 0; $i < 5; $i++)` (b) `for ($i = 1; $i <= 5; $i++)`',
+            a: 'Both run **5** times: (a) with 0, 1, 2, 3, 4 and (b) with 1, 2, 3, 4, 5.',
+          },
+          {
+            level: 'try-it',
+            q: 'Trace this. What is printed?',
+            code: `<?php
+$n = 10;
+while ($n > 0) {
+    echo "$n ";
+    $n = $n - 3;
+}
+?>`,
+            lang: 'php',
+            a: '10, then 7, then 4, then 1. Then `$n` is −2, which is not more than 0, so it stops. Output: **10 7 4 1**.',
+          },
+          {
+            level: 'exam',
+            q: 'Write a PHP script that prints the even numbers from 2 to 20 and then their total. (5 marks)',
+            a: 'Start at 2 and move on by 2. Keep a running total that begins at 0. The total is 110.',
+            aCode: `<?php
+$total = 0;
+for ($i = 2; $i <= 20; $i += 2) {
+    echo "$i<br>";
+    $total += $i;
+}
+echo "Total: $total";
+?>`,
+            aLang: 'php',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {
@@ -891,6 +1239,22 @@ do {
     outcomes: ['Creates PHP code to save/retrieve data to and from MySQL'],
     blocks: [
       {
+        b: 'plain',
+        text: 'An **array** is one variable that holds many values. Each value has a **key**, which you use to find it. The key is either a number, counted from 0, or a name that you choose.',
+        like: 'a row of school lockers. The whole row is the array. The number on the door is the key, and what is inside is the value. In an *associative* array the doors have names instead: “ICT”, “Maths”.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Element', m: 'One value in the array.' },
+          { w: 'Index', m: 'A number key. The first one is **0**.' },
+          { w: 'Key', m: 'The label used to find a value.' },
+          { w: 'Associative array', m: 'An array whose keys are names, not numbers.' },
+          { w: '=>', m: 'Read it as “goes with” or “points to”: `"ICT" => 78`.' },
+          { w: 'Ascending / descending', m: 'Going up (1, 2, 3) / going down (3, 2, 1).' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Arrays in PHP are a collection of **key/value pairs** — they map values to keys. Keys (or indexes) may be integers or strings; values can be of any type. An array is declared with the `array()` language construct, or with square brackets.',
       },
@@ -990,6 +1354,46 @@ echo "Total: " . array_sum($marks);
         },
       },
 
+      {
+        b: 'walk',
+        title: 'foreach with a key and a value',
+        lang: 'php',
+        code: `$marks = array("ICT" => 78, "Maths" => 65);
+
+foreach ($marks as $subject => $mark) {
+    echo "$subject: $mark<br>";
+}`,
+        steps: [
+          { at: 1, text: 'Two pairs. *ICT* goes with 78 and *Maths* goes with 65.' },
+          { at: 3, text: 'Read it aloud: “for each pair in `$marks`, call the key `$subject` and the value `$mark`”. You choose those two names.' },
+          { at: 4, text: 'First turn: `$subject` is *ICT* and `$mark` is 78. Prints *ICT: 78*.' },
+          { at: 4, text: 'Second turn: `$subject` is *Maths* and `$mark` is 65. Prints *Maths: 65*.' },
+          { at: 5, text: 'No pairs are left, so the loop ends by itself. You never have to count.' },
+        ],
+      },
+      {
+        b: 'lab',
+        spec: {
+          lab: 'php',
+          title: 'Find the highest mark',
+          code: `<?php
+$marks = array("Nimali" => 78, "Kasun" => 91, "Dilki" => 85);
+
+$best = 0;            // the best mark seen so far
+$who  = "";           // and whose it was
+
+foreach ($marks as $name => $mark) {
+    if ($mark > $best) {
+        $best = $mark;
+        $who  = $name;
+    }
+}
+
+echo "The highest mark is $best, by $who.";
+?>`,
+          note: 'It works the way you would: look at each mark once and remember the best so far. Add a student with 95 and run it again. Then change it to find the **lowest** mark. What must `$best` start as?',
+        },
+      },
       { b: 'h2', text: 'Multidimensional arrays' },
       {
         b: 'p',
@@ -1125,6 +1529,68 @@ $x = $fruits; krsort($x); print_r($x);
       },
 
       {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'php',
+            wrong: `$fruit = array("Mango", "Papaya");
+echo $fruit[1];   // I want Mango`,
+            right: `$fruit = array("Mango", "Papaya");
+echo $fruit[0];   // Mango`,
+            why: 'Counting starts at **0**. `[1]` is the second item.',
+          },
+          {
+            lang: 'php',
+            wrong: `$marks = array("ICT" = 78);`,
+            right: `$marks = array("ICT" => 78);`,
+            why: 'A key and its value are joined with the arrow `=>`, not with `=`.',
+          },
+          {
+            lang: 'php',
+            wrong: `echo $fruit;`,
+            right: `echo implode(", ", $fruit);`,
+            why: '`echo` cannot print a whole array. You only get the word *Array* and a warning. Use a loop, `implode()` or `print_r()`.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Given `$days = array("Mon", "Tue", "Wed", "Thu");`, what are `$days[2]` and `count($days)`?',
+            a: '`$days[2]` is **Wed** (0 Mon, 1 Tue, 2 Wed). `count($days)` is **4**.',
+          },
+          {
+            level: 'try-it',
+            q: 'Put the numbers 12, 7 and 20 in an array and print their average using a loop.',
+            a: 'Add them up in the loop, then divide by how many there are. The average is 13.',
+            aCode: `<?php
+$numbers = array(12, 7, 20);
+$total = 0;
+foreach ($numbers as $n) {
+    $total += $n;
+}
+echo "Average: " . $total / count($numbers);
+?>`,
+            aLang: 'php',
+          },
+          {
+            level: 'exam',
+            q: 'Create an associative array holding three districts and their distances from Colombo: Kandy 115, Galle 120, Jaffna 395. Display them from the nearest to the farthest. (5 marks)',
+            a: 'Sort by **value**, going up, and keep the names attached: that is `asort()`. Plain `sort()` would throw the district names away.',
+            aCode: `<?php
+$km = array("Kandy" => 115, "Galle" => 120, "Jaffna" => 395);
+asort($km);
+foreach ($km as $district => $distance) {
+    echo "$district: $distance km<br>";
+}
+?>`,
+            aLang: 'php',
+          },
+        ],
+      },
+      {
         b: 'challenge',
         spec: {
           id: 'm7c7',
@@ -1239,6 +1705,22 @@ foreach ($pop as $country => $people) {
     outcomes: ['Creates PHP code to save/retrieve data to and from MySQL'],
     blocks: [
       {
+        b: 'plain',
+        text: 'A **function** is a small job with a name. You write it once, then *call* it by name whenever you want the job done. You can hand it some values to work with, and it can hand an answer back.',
+        like: 'a juice machine. You put fruit in (the **parameters**), it does its work, and juice comes out (the **return value**). You do not need to open the machine to use it, and tomorrow you can put in different fruit.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Define', m: 'Write the function. Nothing happens yet.' },
+          { w: 'Call', m: 'Use the function: write its name with round brackets.' },
+          { w: 'Parameter', m: 'A name for something the function will be given.' },
+          { w: 'Argument', m: 'The real value you give it when you call it.' },
+          { w: 'Return', m: 'Hand an answer back to whoever called.' },
+          { w: 'Scope', m: 'The part of the program where a variable can be seen.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Functions are blocks of code that perform specific tasks and can be called whenever they are needed. They organise code, make it reusable, and improve readability — and they mean a fix happens in **one place** instead of five.',
       },
@@ -1269,6 +1751,27 @@ writeWelcomeMessage();
         },
       },
 
+      {
+        b: 'walk',
+        title: 'Follow the values in and out',
+        lang: 'php',
+        code: `function area($length, $width) {
+    $answer = $length * $width;
+    return $answer;
+}
+
+$room = area(5, 4);
+echo "The room is $room square metres.";`,
+        steps: [
+          { at: [1, 4], text: 'PHP reads this and **remembers** it. Nothing is worked out and nothing is printed.' },
+          { at: 6, text: 'The program really starts here. `area(5, 4)` **calls** the function.' },
+          { at: 1, text: 'The 5 goes into `$length` and the 4 goes into `$width`. They are matched by **order**, not by name.' },
+          { at: 2, text: '5 × 4 = 20 is stored in `$answer`.' },
+          { at: 3, text: '`return` hands 20 back and the function is over.' },
+          { at: 6, text: 'Back where we were. `area(5, 4)` has turned into **20**, which goes into `$room`.' },
+          { at: 7, text: 'Prints *The room is 20 square metres.*' },
+        ],
+      },
       { b: 'h2', text: 'The four kinds of function' },
       {
         b: 'p',
@@ -1497,6 +2000,76 @@ noMemory();  // 1
         },
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'php',
+            wrong: `function add($a, $b) {
+    $sum = $a + $b;
+}
+echo add(2, 3);`,
+            right: `function add($a, $b) {
+    $sum = $a + $b;
+    return $sum;
+}
+echo add(2, 3);`,
+            why: 'The answer was worked out and then forgotten. Without `return`, the function gives back nothing, so nothing is printed.',
+          },
+          {
+            lang: 'php',
+            wrong: `$tax = 10;
+function price($p) {
+    return $p + $tax;
+}`,
+            right: `$tax = 10;
+function price($p, $tax) {
+    return $p + $tax;
+}
+echo price(100, $tax);`,
+            why: 'A function cannot see variables from outside. The cleanest answer is to **pass them in** as parameters. (`global $tax;` also works, and you must know it for the exam.)',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'In `function greet($name) { … }` and `greet("Amal");`, which is the parameter and which is the argument?',
+            a: '`$name` is the **parameter**, the empty place. `"Amal"` is the **argument**, the real value put in it.',
+          },
+          {
+            level: 'try-it',
+            q: 'What is printed?',
+            code: `<?php
+$x = 10;
+function change() {
+    $x = 99;
+}
+change();
+echo $x;
+?>`,
+            lang: 'php',
+            a: '**10.** The `$x` inside the function is a separate, local variable. It disappears when the function ends, and the outside `$x` was never touched.',
+          },
+          {
+            level: 'exam',
+            q: 'Write a function `isPass` that takes a mark and returns `"Pass"` for 35 or more and `"Fail"` otherwise. Show one call to it. (5 marks)',
+            a: 'Marks for `function` with a parameter, the condition, both returns, and a correct call.',
+            aCode: `<?php
+function isPass($mark) {
+    if ($mark >= 35) {
+        return "Pass";
+    }
+    return "Fail";
+}
+echo isPass(62);
+?>`,
+            aLang: 'php',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {
