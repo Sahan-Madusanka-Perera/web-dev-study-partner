@@ -1,4 +1,4 @@
-import type { Question } from '../types/content'
+import type { Lang, Question } from '../types/content'
 import { modules } from './course'
 
 export interface PoolQuestion {
@@ -84,8 +84,12 @@ export interface Structured {
   competency: string
   marks: number
   question: string
+  /** Code the question refers to. */
+  code?: { lang: Lang; text: string }
   /** Bullet points a marker would be looking for. */
   answer: string[]
+  /** The finished code, where the question asks for some. */
+  answerCode?: { lang: Lang; text: string }
 }
 
 export const structuredQuestions: Structured[] = [
@@ -254,6 +258,292 @@ export const structuredQuestions: Structured[] = [
       '**Server location** far from users increases latency → choose a server geographically closer to the audience.',
       '**No caching**, so everything reloads on every visit → enable caching.',
       'A full answer names causes from more than one family: the **server**, the **site** and the **connection**.',
+    ],
+  },
+  {
+    id: 's13',
+    competency: '10.1',
+    marks: 4,
+    question:
+      'Consider the URL `https://www.vidya.lk/results/term1.html`. Name its three parts, and state what the letter **s** in the first part tells you.',
+    answer: [
+      '**Protocol:** `https`.',
+      '**Domain name:** `www.vidya.lk`.',
+      '**Path:** `/results/term1.html`.',
+      'The **s** means *secure*: the data is encrypted while it travels between the browser and the server.',
+    ],
+  },
+  {
+    id: 's14',
+    competency: '10.2',
+    marks: 6,
+    question:
+      'A veterinary clinic wants a website where pet owners can book visits. Identify two audiences in order of priority, and state four user requirements, each under a different heading.',
+    answer: [
+      'Audiences: **1. existing pet owners** who want to book; **2. new pet owners** looking for a clinic.',
+      '**Content:** opening hours, services, prices and an emergency number.',
+      '**Layout and navigation:** a *Book a visit* link on every page.',
+      '**Usability:** readable on a phone, in Sinhala, Tamil and English.',
+      '**Security:** owners’ names, addresses and phone numbers must be protected.',
+      '**Loading times** and **legal** requirements also earn marks if they fit the clinic.',
+    ],
+  },
+  {
+    id: 's15',
+    competency: '10.3',
+    marks: 6,
+    question:
+      'Write HTML to produce this table with a visible border. *Term 1* covers the two columns below it, and *Subject* covers two rows.',
+    code: {
+      lang: 'text',
+      text: `Subject   Term 1   Term 1
+Subject   Theory   Practical
+ICT       72       81`,
+    },
+    answer: [
+      '`<table border="1">` with three `<tr>` rows.',
+      '*Subject* uses `rowspan="2"`, so the second row has **only two** cells.',
+      '*Term 1* uses `colspan="2"`, so the first row also has **only two** cells.',
+      'Header cells use `<th>` and data cells use `<td>`.',
+    ],
+    answerCode: {
+      lang: 'html',
+      text: `<table border="1">
+  <tr>
+    <th rowspan="2">Subject</th>
+    <th colspan="2">Term 1</th>
+  </tr>
+  <tr>
+    <th>Theory</th>
+    <th>Practical</th>
+  </tr>
+  <tr>
+    <td>ICT</td>
+    <td>72</td>
+    <td>81</td>
+  </tr>
+</table>`,
+    },
+  },
+  {
+    id: 's16',
+    competency: '10.3',
+    marks: 5,
+    question:
+      'Write HTML to display the following: a numbered list that starts at **C** and has three items, *Input*, *Process* and *Output*. *Process* contains a bulleted list with *Add* and *Compare*.',
+    answer: [
+      'Letters come from `type="A"`, and C is the third letter, so `start="3"`.',
+      'The inner `<ul>` sits **inside** the *Process* `<li>`, before that `</li>`.',
+      'Every tag is closed in the correct order.',
+    ],
+    answerCode: {
+      lang: 'html',
+      text: `<ol type="A" start="3">
+  <li>Input</li>
+  <li>Process
+    <ul>
+      <li>Add</li>
+      <li>Compare</li>
+    </ul>
+  </li>
+  <li>Output</li>
+</ol>`,
+    },
+  },
+  {
+    id: 's17',
+    competency: '10.4',
+    marks: 4,
+    question:
+      'A site has `index.html` in its main folder, `about.html` in the folder `pages`, and `logo.png` in the folder `images`. Write (a) the tag that shows the logo in `about.html`, and (b) the link from `about.html` back to `index.html`.',
+    answer: [
+      '`about.html` is inside `pages`, so both paths first go **up one level** with `../`.',
+      'The image needs `src` and should have `alt` text.',
+      'The link needs `href` and words to click.',
+    ],
+    answerCode: {
+      lang: 'html',
+      text: `<img src="../images/logo.png" alt="School logo">
+
+<a href="../index.html">Home</a>`,
+    },
+  },
+  {
+    id: 's18',
+    competency: '10.5',
+    marks: 6,
+    question:
+      'Write CSS for these requirements: every paragraph is 16 pixels in Verdana; elements of the class `alert` have white text on a red background; links have no underline until the mouse is over them.',
+    answer: [
+      'An **element** selector for paragraphs, with a fallback font.',
+      'A **class** selector beginning with a dot.',
+      '`text-decoration: none` on the link, and `underline` on `a:hover`.',
+      'Colons, semicolons and curly brackets are marked too, so check each line.',
+    ],
+    answerCode: {
+      lang: 'css',
+      text: `p {
+  font-family: Verdana, sans-serif;
+  font-size: 16px;
+}
+
+.alert {
+  color: white;
+  background-color: red;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}`,
+    },
+  },
+  {
+    id: 's19',
+    competency: '10.6',
+    marks: 4,
+    question:
+      'A small travel agency has no technical staff and wants to update its tour prices every week. Recommend a category of web authoring tool, giving two reasons and one limitation.',
+    answer: [
+      'A **content management system**, for example WordPress.',
+      'Staff can update content **without knowing HTML**.',
+      'Templates make it **quick** to set up, with a consistent design.',
+      'Limitation: **less control** over the design and code; or it needs regular software updates to stay secure.',
+    ],
+  },
+  {
+    id: 's20',
+    competency: '10.7',
+    marks: 4,
+    question: 'Write down the exact output of this script, and explain how you found it.',
+    code: {
+      lang: 'php',
+      text: `<?php
+$total = 0;
+for ($i = 1; $i <= 10; $i++) {
+    if ($i % 3 == 0) {
+        continue;
+    }
+    if ($i > 7) {
+        break;
+    }
+    $total += $i;
+}
+echo $total;
+?>`,
+    },
+    answer: [
+      'The output is **19**.',
+      '`continue` skips the multiples of 3, so 3 and 6 are not added.',
+      '`break` ends the loop when `$i` reaches 8.',
+      'The values added are 1 + 2 + 4 + 5 + 7 = **19**.',
+    ],
+  },
+  {
+    id: 's21',
+    competency: '10.7',
+    marks: 6,
+    question:
+      'Write a PHP function `ticketPrice` that takes an age and returns the price: free under 5, Rs. 200 from 5 to 15, Rs. 500 from 16 to 59, and Rs. 250 from 60. Show how to print the price for a person aged 67.',
+    answer: [
+      'The function has **one parameter** and uses `return`, not `echo`.',
+      'The conditions are in order, so each one needs to check only its upper limit.',
+      'The call passes 67 and prints what comes back, which is **250**.',
+    ],
+    answerCode: {
+      lang: 'php',
+      text: `<?php
+function ticketPrice($age) {
+    if ($age < 5) {
+        return 0;
+    } elseif ($age <= 15) {
+        return 200;
+    } elseif ($age <= 59) {
+        return 500;
+    } else {
+        return 250;
+    }
+}
+
+echo "Rs. " . ticketPrice(67);
+?>`,
+    },
+  },
+  {
+    id: 's22',
+    competency: '10.7',
+    marks: 6,
+    question:
+      'The table `member(mem_no, name, town, fee)` stores the members of a sports club. Write SQL to (a) list the names of the members from Matara in alphabetical order, (b) count the members in each town, (c) change the fee of member 12 to 1500.',
+    answer: [
+      '(a) `WHERE` chooses the rows and `ORDER BY` sorts them.',
+      '(b) `COUNT(*)` with `GROUP BY` gives one row for each town.',
+      '(c) `UPDATE` needs a `WHERE`, or **every** member’s fee is changed.',
+      'Text values are in single quotes; numbers are not.',
+    ],
+    answerCode: {
+      lang: 'sql',
+      text: `SELECT name FROM member
+WHERE town = 'Matara'
+ORDER BY name;
+
+SELECT town, COUNT(*) FROM member
+GROUP BY town;
+
+UPDATE member
+SET fee = 1500
+WHERE mem_no = 12;`,
+    },
+  },
+  {
+    id: 's23',
+    competency: '10.7',
+    marks: 7,
+    question:
+      'An HTML form sends a field called `mark` by POST to `check.php`. Write (a) the form and (b) `check.php`, which displays *Pass* for 35 or more, *Fail* for less, and *Please enter a mark* if the field was left empty.',
+    answer: [
+      'The form has `action="check.php"`, `method="post"`, an input with **`name="mark"`** and a submit button.',
+      'PHP reads `$_POST[\'mark\']`, because the method is post.',
+      'The empty case is tested **first**.',
+    ],
+    answerCode: {
+      lang: 'php',
+      text: `<!-- (a) the form -->
+<form action="check.php" method="post">
+  <label for="m">Mark:</label>
+  <input type="number" name="mark" id="m">
+  <input type="submit" value="Check">
+</form>
+
+<?php
+// (b) check.php
+$mark = $_POST['mark'];
+
+if ($mark === "") {
+    echo "Please enter a mark";
+} elseif ($mark >= 35) {
+    echo "Pass";
+} else {
+    echo "Fail";
+}
+?>`,
+    },
+  },
+  {
+    id: 's24',
+    competency: '10.8',
+    marks: 5,
+    question:
+      'A student has finished a PHP and MySQL website on their own computer. List, in order, five steps needed to make it available on the Internet.',
+    answer: [
+      '**Test** every page, link and form locally.',
+      '**Register a domain name.**',
+      '**Buy a hosting plan** that supports PHP and MySQL.',
+      '**Upload** the files to `public_html` and **import the database**.',
+      '**Update the connection details** in the PHP files, then test the live site.',
     ],
   },
 ]

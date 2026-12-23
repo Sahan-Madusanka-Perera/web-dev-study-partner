@@ -17,6 +17,20 @@ if (!defined('WDSP_DB_DIR')) {
     define('WDSP_DB_DIR', '/wdsp-db');
 }
 
+/* Runs after every statement in a student's script. A loop that never ends
+   would otherwise freeze the browser tab with no way out. */
+function __wdsp_tick() {
+    static $count = 0, $since = null;
+    if ($since === null) { $since = microtime(true); }
+    $count++;
+    if ($count < 200000 && ($count % 500 !== 0 || microtime(true) - $since < 4)) { return; }
+    $where = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1);
+    $line  = $where[0]['line'] ?? 0;
+    echo "\nFatal error: This script never finished, so it was stopped for you. "
+       . "Look for a loop whose condition never becomes false. It was stopped on line $line\n";
+    exit(1);
+}
+
 function wdsp_db_path($name) {
     return WDSP_DB_DIR . '/' . preg_replace('/[^A-Za-z0-9_\-]/', '_', $name) . '.sqlite';
 }

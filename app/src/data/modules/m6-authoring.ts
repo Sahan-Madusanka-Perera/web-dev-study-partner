@@ -23,6 +23,20 @@ export const m6: Module = {
       outcomes: ['Briefly explains web authoring tools'],
       blocks: [
         {
+          b: 'plain',
+          text: 'An **authoring tool** is any program that helps you make a web page. Some let you type the code yourself. Others let you drag pictures and text into place, and write the code for you.',
+          like: 'making a dress. You can cut and sew every piece by hand, which takes skill but fits perfectly. Or you can buy a ready-made pattern and only choose the colours: quicker and easier, but it will look a bit like everyone else’s.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Authoring', m: 'Creating content. An *author* writes a book; a web author makes web pages.' },
+            { w: 'Drag and drop', m: 'Pick something up with the mouse and put it where you want it.' },
+            { w: 'Template', m: 'A ready-made design. You only fill in your own words and pictures.' },
+            { w: 'Hand-coding', m: 'Typing the HTML and CSS yourself, as you have been doing.' },
+          ],
+        },
+        {
           b: 'lead',
           text: '**Any software, or collection of software components, that authors can use to create or modify web content for use by other people is called an authoring tool.** That definition is broader than most students expect — it includes the plain text editor you have been using all along.',
         },
@@ -105,6 +119,36 @@ export const m6: Module = {
           text: 'Every authoring tool eventually produces something you did not ask for, and then somebody has to open the HTML and fix it. That person needs everything in Modules 3, 4 and 5 — which is exactly why the syllabus teaches the code first and the tools afterwards.',
         },
 
+        { b: 'h3', text: 'Tool or hand-coding? Three cases' },
+        {
+          b: 'table',
+          head: ['Who needs a site', 'Better choice', 'Reason'],
+          rows: [
+            ['A small bakery. The owner cannot code and needs it by Friday', 'Authoring tool', 'Fast, no coding, and the owner can change prices without help'],
+            ['A bank’s online banking', 'Hand-coding, by a team', 'Every part must be controlled, tested and secure'],
+            ['A student learning HTML for the exam', 'Hand-coding', 'The exam asks you to **write** code. A tool would do the learning for you'],
+          ],
+        },
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'Is Microsoft Word an authoring tool?',
+              a: 'Yes, by the syllabus definition. It can save a document as a web page, so it can **create web content**. It is listed under *converters*.',
+            },
+            {
+              level: 'try-it',
+              q: 'Give one good point and one bad point of making a school website with an authoring tool.',
+              a: 'Good: it is **quick**, and teachers with no coding knowledge can update it. Bad: there is **less control**, because the design is limited to what the tool allows and the code it writes can be long and untidy.',
+            },
+            {
+              level: 'exam',
+              q: 'Define a web authoring tool and state **two** advantages of using one. (3 marks)',
+              a: 'Software used to **create or modify web content for use by other people** (1). Any two: no need to know HTML or CSS; faster development with templates; fewer coding errors; easier for a team to work together (2).',
+            },
+          ],
+        },
         {
           b: 'quiz',
           questions: [
@@ -164,6 +208,22 @@ export const m6: Module = {
       minutes: 11,
       outcomes: ['Briefly explains web authoring tools', 'Creates web pages using a web authoring tool'],
       blocks: [
+        {
+          b: 'plain',
+          text: 'There are twelve kinds of tool in the list. Do not learn it as twelve strange names. Ask **“what does this one help me do?”** and most of them explain themselves.',
+          like: 'the tools in a kitchen. A knife, a pot and an oven all help you cook, but for different jobs. Nobody memorises them as a list; you know each one by what it is for.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'WYSIWYG', m: '*What You See Is What You Get*. The page looks finished while you are still editing it. Say “wizzy-wig”.' },
+            { w: 'CMS', m: 'Content Management System: log in, type a news item, press Publish. WordPress is one.' },
+            { w: 'IDE', m: 'Integrated Development Environment: an editor, a debugger and other tools in one program.' },
+            { w: 'Library', m: 'Ready-written code that you can use in your own page.' },
+            { w: 'Framework', m: 'A ready-made skeleton for a whole application. You fill in the parts.' },
+            { w: 'Debugging', m: 'Finding and fixing mistakes.' },
+          ],
+        },
         {
           b: 'lead',
           text: 'The syllabus lists the kinds of software that count as authoring tools. Learn the category names first — an example each is easy to attach once the category is in your head.',
@@ -243,6 +303,18 @@ export const m6: Module = {
           text: '**What You See Is What You Get** — the screen shows the page as it will appear, rather than showing you code. Being asked to expand the abbreviation is a standard one-mark question.',
         },
 
+        { b: 'h3', text: 'Learn them as four small groups' },
+        {
+          b: 'table',
+          firstColHead: true,
+          head: ['Group', 'Categories'],
+          rows: [
+            ['**Write** the page yourself', 'Source-code editors · IDEs'],
+            ['Let a tool **make** the page', 'WYSIWYG editors · Converters · Template and wizard generators · Content management systems'],
+            ['Make things that go **in or around** it', 'Multimedia tools · Email clients · Mobile web application software'],
+            ['**Help** the person who codes', 'Debugging tools · Scripting libraries · Frameworks and SDKs'],
+          ],
+        },
         { b: 'h2', text: 'Popular tools' },
         {
           b: 'ul',
@@ -277,6 +349,32 @@ export const m6: Module = {
           ],
         },
 
+        {
+          b: 'note',
+          tone: 'note',
+          title: 'Two of these have retired',
+          text: '**Atom** and **Postbox** are in the notes, so they are correct in the exam. Both have been discontinued, so do not look for them to install. VS Code has taken Atom’s place for most people.',
+        },
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'Which category does each belong to: WordPress, VS Code, Adobe Dreamweaver?',
+              a: 'WordPress: **content management system**. VS Code: **source-code editor**. Dreamweaver: **WYSIWYG HTML editor**.',
+            },
+            {
+              level: 'try-it',
+              q: 'A sports club’s secretary must add match results every weekend. The secretary cannot code. Which category would you suggest, and why?',
+              a: 'A **content management system**. The secretary logs in, types the results into a form and presses Publish. The design stays the same and nobody touches any code.',
+            },
+            {
+              level: 'exam',
+              q: 'State the difference between a source-code editor and a WYSIWYG editor, with an example of each. (4 marks)',
+              a: 'In a **source-code editor** you type and see the **code itself**, for example Notepad++ (2). In a **WYSIWYG editor** you arrange the page **as it will look** and the software writes the code, for example Google Web Designer (2).',
+            },
+          ],
+        },
         {
           b: 'quiz',
           questions: [

@@ -12,6 +12,27 @@ export const m7LessonsA: Lesson[] = [
     outcomes: ['Defines dynamic web pages'],
     blocks: [
       {
+        b: 'plain',
+        text: 'A **static** page is the same for everybody, every time. A **dynamic** page is put together at the moment you ask for it, so it can be different for each person. **PHP** is a language for building dynamic pages.',
+        like: 'a printed exam timetable is static: everybody reads the same sheet. Your exam **results** page is dynamic: you type your index number and the page is made just for you.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Program', m: 'A list of instructions for a computer to follow, in order.' },
+          { w: 'Script', m: 'A small program that is read and run line by line. PHP files are scripts.' },
+          { w: 'Server-side', m: 'Happens on the server, before the page is sent to you.' },
+          { w: 'Client-side', m: 'Happens on your own computer, in the browser.' },
+          { w: 'Database', m: 'An organised store of information that can be searched quickly.' },
+        ],
+      },
+      {
+        b: 'note',
+        tone: 'tip',
+        title: 'Never written a program before?',
+        text: 'That is expected. HTML *describes* a page, while PHP gives *instructions*, and this module introduces them one at a time. In every lab, read the code aloud line by line and **guess the output before you press Run**. Guessing wrong and finding out why is how programming is learned.',
+      },
+      {
         b: 'lead',
         text: 'Everything you have built so far is **static**: the file on the server is exactly what arrives in the browser. That is fine for a page about the school, and useless for a page that shows *your* marks.',
       },
@@ -52,6 +73,22 @@ export const m7LessonsA: Lesson[] = [
         text: 'A **static** page is *stored* and sent. A **dynamic** page is *generated* and sent. Everything else in the table follows from that difference.',
       },
 
+      { b: 'h3', text: 'Static or dynamic? Ask one question' },
+      {
+        b: 'p',
+        text: 'Would two people opening it at the same moment ever see something different? If yes, the page is dynamic.',
+      },
+      {
+        b: 'table',
+        head: ['Page', 'Type', 'Why'],
+        rows: [
+          ['A school’s *Our History* page', 'Static', 'The same words for everyone'],
+          ['Your Facebook feed', 'Dynamic', 'Built from **your** friends’ posts'],
+          ['Search results', 'Dynamic', 'Depends on what you typed'],
+          ['A restaurant’s menu, as a plain page', 'Static', 'Changes only when somebody edits the file'],
+          ['A bus booking page showing free seats', 'Dynamic', 'The seats change every minute'],
+        ],
+      },
       { b: 'h2', text: 'What PHP is' },
       {
         b: 'p',
@@ -106,6 +143,31 @@ echo "<p>Next year will be " . ($year + 1) . ".</p>";
         },
       },
 
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Static or dynamic? (a) An online shop’s basket. (b) A page with your school’s address and map.',
+            a: '(a) **Dynamic**: every shopper’s basket is different. (b) **Static**: it is the same for everybody.',
+          },
+          {
+            level: 'try-it',
+            q: 'Read this without running it. What appears on the page?',
+            code: `<?php
+$city = "Galle";
+echo "<p>I live in $city.</p>";
+?>`,
+            lang: 'php',
+            a: '**I live in Galle.** The first instruction stores the word *Galle*. The second prints a sentence with the stored word in the gap.',
+          },
+          {
+            level: 'exam',
+            q: 'State **three** differences between static and dynamic web pages. (3 marks)',
+            a: '**Content:** static is fixed; dynamic changes with the user or the data. **Technology:** static uses HTML and CSS; dynamic also uses a server-side language such as PHP, often with a database. **Speed:** static is faster, because the file is simply sent; dynamic must be processed first.',
+          },
+        ],
+      },
       {
         b: 'quiz',
         questions: [
@@ -172,6 +234,22 @@ echo "<p>Next year will be " . ($year + 1) . ".</p>";
     minutes: 15,
     outcomes: ['Defines dynamic web pages', 'Creates PHP code to save/retrieve data'],
     blocks: [
+      {
+        b: 'plain',
+        text: 'A browser **cannot read PHP**. The server runs the PHP first, and only the result, which is ordinary HTML, travels to you. To run PHP at home you therefore need a server on your own computer. XAMPP gives you one.',
+        like: 'a restaurant kitchen. The recipe is the PHP and the cooked dish is the HTML. The waiter brings you the dish and never the recipe. That is also why you cannot see the PHP with *View Source*.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Interpreter', m: 'The program that reads PHP and carries it out.' },
+          { w: 'Apache', m: 'A web server program. It receives requests and sends back pages.' },
+          { w: 'MySQL', m: 'The database program.' },
+          { w: 'XAMPP', m: 'One download that contains Apache, MySQL and PHP, ready to use.' },
+          { w: 'htdocs', m: 'The folder XAMPP serves pages from. Your project must go inside it.' },
+          { w: 'localhost', m: '“This computer, the one I am sitting at.”' },
+        ],
+      },
       {
         b: 'lead',
         text: 'HTML and CSS are executed on the **client’s** computer — the browser parses and renders them, using the client’s CPU and memory. PHP scripts are executed on the **server**, before any content is sent to the client. Nearly everything confusing about PHP follows from that one difference.',
@@ -299,6 +377,59 @@ echo "<p>Next year will be " . ($year + 1) . ".</p>";
         text: 'Nothing to install. A complete PHP 8 interpreter and a SQL engine are running inside this browser tab, so `http://localhost` and `htdocs` are things you need to know for the exam and for your own machine — but not in order to practise here.',
       },
 
+      { b: 'h3', text: 'From folder to web address' },
+      {
+        b: 'p',
+        text: 'Take the path, throw away everything up to and including `htdocs`, and put `http://localhost` in its place. Turn every `\\` into `/`.',
+      },
+      {
+        b: 'table',
+        head: ['The file is at…', 'So you type…'],
+        rows: [
+          ['`C:\\xampp\\htdocs\\test.php`', '`http://localhost/test.php`'],
+          ['`C:\\xampp\\htdocs\\shop\\index.php`', '`http://localhost/shop/` (index is found by itself)'],
+          ['`C:\\xampp\\htdocs\\shop\\admin\\list.php`', '`http://localhost/shop/admin/list.php`'],
+          ['`C:\\Users\\Nimal\\Desktop\\test.php`', 'Nothing works. It is not inside `htdocs`, so move it there'],
+        ],
+      },
+      { b: 'h3', text: 'When it does not work' },
+      {
+        b: 'table',
+        head: ['What you see', 'What it usually means', 'What to do'],
+        rows: [
+          ['Your PHP code, as text', 'You opened the file directly', 'Use a `http://localhost/…` address'],
+          ['*This site can’t be reached*', 'Apache is not running', 'Press **Start** beside Apache in the control panel'],
+          ['*Object not found* or *404*', 'Wrong folder or wrong spelling', 'Compare the address with the folder, letter by letter'],
+          ['A completely blank page', 'Often an error that is not being shown', 'Look for a missing `;` or quotation mark'],
+          ['Apache starts, then stops again', 'Another program is using port 80', 'Close it, then start Apache again'],
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Which runs on the server and which runs on the client: HTML, PHP, CSS?',
+            a: '**Server:** PHP. **Client:** HTML and CSS.',
+          },
+          {
+            level: 'try-it',
+            q: 'The server has this file. Write exactly what the browser receives.',
+            code: `<h1>Hello</h1>
+<?php echo "<p>" . (2 + 3) . "</p>"; ?>`,
+            lang: 'php',
+            a: 'The PHP is replaced by its result. The browser never learns that a sum was done.',
+            aCode: `<h1>Hello</h1>
+<p>5</p>`,
+            aLang: 'html',
+          },
+          {
+            level: 'exam',
+            q: 'Explain why a PHP file cannot be opened directly in a browser like an HTML file. (2 marks)',
+            a: 'A browser has **no PHP interpreter**, so it cannot run the code (1). The file must be processed by a **web server with PHP installed**, which sends back HTML (1).',
+          },
+        ],
+      },
       {
         b: 'quiz',
         questions: [
@@ -379,6 +510,21 @@ echo "<p>Next year will be " . ($year + 1) . ".</p>";
     outcomes: ['Creates PHP code to save/retrieve data to and from MySQL'],
     blocks: [
       {
+        b: 'plain',
+        text: 'PHP code goes between `<?php` and `?>`. Inside, you write one instruction after another, and each one ends with a **semicolon**. The instruction you will use most is `echo`, which means “print this on the page”.',
+        like: 'giving instructions to a very obedient helper. Finish each instruction with a full stop, or the helper runs two together and gets confused. In PHP the full stop is `;`.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Syntax', m: 'The grammar of a language: where the marks and words must go.' },
+          { w: 'Statement', m: 'One complete instruction.' },
+          { w: 'String', m: 'Some text, inside quotation marks.' },
+          { w: 'Parse error', m: 'PHP’s way of saying “I cannot understand this sentence”. Usually a missing mark.' },
+          { w: 'Comment', m: 'A note for people. PHP skips it.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'PHP code is written between `<?php` and `?>`. Everything outside those tags is passed through untouched — which is what makes it so easy to mix PHP into an HTML page.',
       },
@@ -396,6 +542,27 @@ echo "<p>Next year will be " . ($year + 1) . ".</p>";
         text: 'To trigger the PHP commands, the `<?php` tag is used. The entire block of PHP is placed after it and ended with a closing `?>` tag. Each statement written inside that pair is a **PHP command**.',
       },
 
+      {
+        b: 'walk',
+        title: 'Your first script, line by line',
+        lang: 'php',
+        code: `<?php
+$name = "Kasun";
+echo "Hello, ";
+echo $name;
+echo "<br>";
+echo 5 + 3;
+?>`,
+        steps: [
+          { at: 1, text: 'PHP starts here. There is no space inside `<?php`.' },
+          { at: 2, text: 'Put the word *Kasun* in a box called `$name`. Nothing appears on the page yet.' },
+          { at: 3, text: 'Print *Hello,* with a space after it. The quotation marks say “this is text”; they are not printed.' },
+          { at: 4, text: 'Print what is **in** the box: *Kasun*. There are no quotation marks, because this is a name for something and not the text itself.' },
+          { at: 5, text: 'Print a `<br>` tag. To PHP it is only text. The browser is the one that turns it into a new line.' },
+          { at: 6, text: 'Work out 5 + 3 and print **8**. With quotation marks, `"5 + 3"`, it would print *5 + 3*.' },
+          { at: 7, text: 'PHP ends here. The page shows *Hello, Kasun* and, on the next line, *8*.' },
+        ],
+      },
       { b: 'h2', text: 'Embedding PHP in HTML' },
       {
         b: 'lab',
@@ -534,6 +701,66 @@ echo "Hello, World!";
       },
 
       {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'php',
+            wrong: `echo "Hello"
+echo "World";`,
+            right: `echo "Hello";
+echo "World";`,
+            why: 'The first line has no semicolon. PHP complains about line **2**, because that is where it noticed. Always look at the line **above** the one named in the error.',
+          },
+          {
+            lang: 'php',
+            wrong: `echo "She said "hello" to me";`,
+            right: `echo "She said 'hello' to me";`,
+            why: 'The second double quote ends the text too early. Use single quotes inside double quotes, or write `\\"`.',
+          },
+          {
+            lang: 'php',
+            wrong: `echo <p>Hello</p>;`,
+            right: `echo "<p>Hello</p>";`,
+            why: 'HTML inside PHP is only text, so it needs quotation marks like any other text.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'What does each of these print: `echo "4 + 4";` and `echo 4 + 4;`?',
+            a: 'The first prints **4 + 4**, because it is text. The second prints **8**, because it is a sum.',
+          },
+          {
+            level: 'try-it',
+            q: 'Find the **two** mistakes.',
+            code: `<?php
+echo "Welcome to ICT"
+echo 'Lesson one;
+?>`,
+            lang: 'php',
+            a: '**1.** The semicolon is missing after the first `echo`. **2.** The closing single quote is missing after *Lesson one*.',
+            aCode: `<?php
+echo "Welcome to ICT";
+echo 'Lesson one';
+?>`,
+            aLang: 'php',
+          },
+          {
+            level: 'exam',
+            q: 'Write a PHP script that displays your name as a level-one heading and your school below it as a paragraph. (3 marks)',
+            a: 'One mark for the PHP tags, one for each `echo` with the HTML inside quotation marks.',
+            aCode: `<?php
+echo "<h1>Nimali Perera</h1>";
+echo "<p>Vidya College</p>";
+?>`,
+            aLang: 'php',
+          },
+        ],
+      },
+      {
         b: 'challenge',
         spec: {
           id: 'm7c1',
@@ -648,6 +875,22 @@ echo $x;
     outcomes: ['Creates PHP code to save/retrieve data to and from MySQL'],
     blocks: [
       {
+        b: 'plain',
+        text: 'A **variable** is a named place to keep something. `$age = 17;` means “keep 17 in a box labelled `$age`”. Later you write `$age` and PHP looks in the box.',
+        like: 'labelled jars in a kitchen. The jar marked SUGAR can be emptied and refilled, but the label stays. When a recipe says *sugar*, you use whatever is in the jar today.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Variable', m: 'A named box that holds one value. In PHP the name starts with `$`.' },
+          { w: 'Value', m: 'What is in the box.' },
+          { w: 'Assign', m: 'To put a value in a variable, with `=`.' },
+          { w: 'Data type', m: 'What kind of value it is: text, a whole number, a number with a decimal point, or true/false.' },
+          { w: 'Boolean', m: 'A value that is only ever `true` or `false`, like a light switch.' },
+          { w: 'NULL', m: 'Nothing at all. An empty box.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Variables store data that can be manipulated and retrieved later in a script. In PHP every one of them begins with a **dollar sign**.',
       },
@@ -674,6 +917,35 @@ $count = 17.5;
 ?>`,
       },
 
+      {
+        b: 'note',
+        tone: 'tip',
+        title: 'The = sign does not mean “equals”',
+        text: 'Read `$x = 5;` as “**put** 5 into `$x`”. The right side is worked out first, and then the answer is stored on the left. That is why `$x = $x + 1;` makes sense in PHP, although it is nonsense in maths.',
+      },
+      { b: 'h3', text: 'Watch the boxes change' },
+      {
+        b: 'code',
+        lang: 'php',
+        code: `$a = 5;
+$b = $a;
+$a = 9;
+$b = $b + 1;`,
+      },
+      {
+        b: 'table',
+        head: ['After this line', '`$a` holds', '`$b` holds', 'Why'],
+        rows: [
+          ['`$a = 5;`', '5', 'nothing yet', 'Put 5 in `$a`'],
+          ['`$b = $a;`', '5', '5', '**Copy** the value of `$a` into `$b`'],
+          ['`$a = 9;`', '9', '5', 'Only `$a` changes. `$b` has its own copy'],
+          ['`$b = $b + 1;`', '9', '6', 'Take 5, add 1, put the 6 back'],
+        ],
+      },
+      {
+        b: 'p',
+        text: 'This is called **tracing**: write down every variable and update it after each line. Exam questions that ask “what is the output?” are solved in exactly this way, with a pencil.',
+      },
       { b: 'h2', text: 'Naming rules' },
       {
         b: 'ul',
@@ -786,6 +1058,52 @@ var_dump($a, $b);
         text: 'It is for you, while you are working. Take it out before anyone else sees the page — it exposes the internal shape of your data and looks like an error to a visitor.',
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'php',
+            wrong: `name = "Nimali";
+echo "Hello $Name";`,
+            right: `$name = "Nimali";
+echo "Hello $name";`,
+            why: 'Two mistakes. A variable **always** starts with `$`, and `$Name` is not the same as `$name`: capital letters matter in variable names.',
+          },
+          {
+            lang: 'php',
+            wrong: `echo 'Total: $total';`,
+            right: `echo "Total: $total";`,
+            why: 'Inside **single** quotes PHP prints `$total` exactly as you typed it. Use **double** quotes when there is a variable inside.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Which of these are valid names: `$total`, `$2nd`, `$first_name`, `$my-mark`, `$_x`?',
+            a: '**Valid:** `$total`, `$first_name`, `$_x`. **Not valid:** `$2nd` starts with a digit, and `$my-mark` contains a hyphen, which PHP reads as a minus sign.',
+          },
+          {
+            level: 'try-it',
+            q: 'Trace this and say what it prints.',
+            code: `<?php
+$x = 4;
+$y = $x * 2;
+$x = $y - 3;
+echo "$x and $y";
+?>`,
+            lang: 'php',
+            a: '`$x` is 4. `$y` becomes 8. `$x` becomes 8 − 3 = 5. It prints **5 and 8**.',
+          },
+          {
+            level: 'exam',
+            q: 'State the data type of each value: `"45"`, `45`, `4.5`, `true`. (4 marks)',
+            a: '`"45"` is a **string**, because of the quotation marks. `45` is an **integer**. `4.5` is a **float**. `true` is a **boolean**.',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {
@@ -904,6 +1222,22 @@ echo 'Hello $name';
     outcomes: ['Creates PHP code to save/retrieve data to and from MySQL'],
     blocks: [
       {
+        b: 'plain',
+        text: 'Operators are the signs that **do something** with values: add them (`+`), store them (`=`), compare them (`==`) or join them (`.`). Most are the signs you know from maths. A few are new.',
+        like: 'the buttons on a calculator, with three new ones added. One button asks “are these the same?”, one asks “are both of these true?”, and one glues words together.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Operator', m: 'A sign that does something: `+`, `==`, `&&`.' },
+          { w: 'Modulus (%)', m: 'The **remainder** after dividing. 17 % 5 is 2.' },
+          { w: 'Increment', m: 'Add one: `$x++`.' },
+          { w: 'Decrement', m: 'Take one away: `$x--`.' },
+          { w: 'Concatenate', m: 'Join pieces of text together, with a full stop.' },
+          { w: 'Condition', m: 'A question whose answer is true or false.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Operators are the verbs of a language. PHP has five families in the syllabus, and one of them contains the single most examined detail in the whole module: the difference between `==` and `===`.',
       },
@@ -945,6 +1279,22 @@ echo 5 ** 2;  echo "<br>";  # 25 ← power
         },
       },
 
+      { b: 'h3', text: 'The remainder, in plain numbers' },
+      {
+        b: 'p',
+        text: 'Share 17 mangoes between 5 children. Everyone gets 3, and **2 are left over**. So `17 % 5` is **2**. The `%` sign has nothing to do with percentages here.',
+      },
+      {
+        b: 'table',
+        head: ['Sum', 'Goes in', 'Left over', 'So'],
+        rows: [
+          ['`10 % 3`', '3 times (9)', '1', '`10 % 3` is 1'],
+          ['`12 % 4`', '3 times (12)', '0', '`12 % 4` is 0, so 12 divides exactly by 4'],
+          ['`7 % 2`', '3 times (6)', '1', 'An **odd** number always leaves 1'],
+          ['`8 % 2`', '4 times (8)', '0', 'An **even** number always leaves 0'],
+          ['`3 % 5`', '0 times', '3', 'Five does not fit into 3, so all of it is left over'],
+        ],
+      },
       { b: 'h2', text: 'Assignment operators' },
       {
         b: 'p',
@@ -1029,6 +1379,17 @@ var_dump(10 >= 11);     // false
         text: '`&&` and `and` mean the same thing but bind differently. `$x = true and false;` sets `$x` to **true**, because `=` binds tighter than `and`. Use `&&` and `||` and the problem disappears.',
       },
 
+      { b: 'h3', text: 'And, or, not in everyday words' },
+      {
+        b: 'table',
+        head: ['You mean', 'You write'],
+        rows: [
+          ['You may vote if you are 18 or over **and** registered', '`$age >= 18 && $registered`'],
+          ['You get a discount if you are a student **or** over 60', '`$student || $age > 60`'],
+          ['The shop is **not** open', '`!$open`'],
+          ['A mark must be **between** 0 and 100', '`$mark >= 0 && $mark <= 100`'],
+        ],
+      },
       { b: 'h2', text: 'Increment and decrement' },
       {
         b: 'p',
@@ -1083,6 +1444,62 @@ echo $number;     // 3
         },
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'php',
+            wrong: `if ($age = 18) {
+    echo "Exactly 18";
+}`,
+            right: `if ($age == 18) {
+    echo "Exactly 18";
+}`,
+            why: 'One `=` **stores**. Two `==` **ask**. The left version puts 18 in `$age` and is always true, whatever the age was before.',
+          },
+          {
+            lang: 'php',
+            wrong: `if (0 <= $mark <= 100)`,
+            right: `if ($mark >= 0 && $mark <= 100)`,
+            why: 'Maths lets you write a range in one go, but PHP does not. Ask two questions and join them with `&&`.',
+          },
+          {
+            lang: 'php',
+            wrong: `$full = $first + $last;`,
+            right: `$full = $first . " " . $last;`,
+            why: 'In PHP `+` is only for numbers. Text is joined with a **full stop**.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Work out: `15 % 4`, `20 % 5`, `2 ** 3`.',
+            a: '15 % 4 = **3**. 20 % 5 = **0**. 2 ** 3 = 2 × 2 × 2 = **8**.',
+          },
+          {
+            level: 'try-it',
+            q: 'What is printed?',
+            code: `<?php
+$n = 7;
+$n += 3;
+$n *= 2;
+echo $n++;
+echo " ";
+echo $n;
+?>`,
+            lang: 'php',
+            a: '7 + 3 = 10, then 10 × 2 = 20. `$n++` prints **20** first and adds one afterwards, so the last line prints **21**. Output: **20 21**.',
+          },
+          {
+            level: 'exam',
+            q: 'Give the value (true or false) of each: `7 == "7"`, `7 === "7"`, `!(5 > 3)`, `(4 > 2) && (1 > 6)`. (4 marks)',
+            a: '**true**: the values match. **false**: a number and a string are different types. **false**: 5 > 3 is true, and `!` reverses it. **false**: both sides must be true and the second is not.',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {

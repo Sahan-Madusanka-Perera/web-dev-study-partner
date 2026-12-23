@@ -92,6 +92,18 @@ export interface WidgetSpec {
   widget: WidgetName
 }
 
+// ── Practice ──────────────────────────────────────────────────
+
+export interface PracticeItem {
+  level: 'warm-up' | 'try-it' | 'exam'
+  q: RichText
+  code?: string
+  lang?: Lang
+  a: RichText
+  aCode?: string
+  aLang?: Lang
+}
+
 // ── Blocks ────────────────────────────────────────────────────
 
 export type Block =
@@ -105,7 +117,8 @@ export type Block =
   | { b: 'code'; lang: Lang; code: string; filename?: string; caption?: RichText; highlight?: number[] }
   | { b: 'result'; html?: string; text?: string; caption?: RichText; label?: string }
   | { b: 'codeResult'; lang: Lang; code: string; filename?: string; resultHtml?: string; resultText?: string; caption?: RichText }
-  | { b: 'note'; tone: 'note' | 'tip' | 'warn' | 'exam' | 'syllabus' | 'history'; title?: string; text: RichText }
+  /** `beyond` marks anything the syllabus does not ask for, so nobody revises it by accident. */
+  | { b: 'note'; tone: 'note' | 'tip' | 'warn' | 'exam' | 'syllabus' | 'history' | 'beyond'; title?: string; text: RichText }
   | { b: 'table'; head: string[]; rows: RichText[][]; caption?: RichText; compact?: boolean; firstColHead?: boolean }
   | { b: 'compare'; left: { title: string; items: RichText[] }; right: { title: string; items: RichText[] } }
   | { b: 'steps'; items: { title: string; text: RichText; code?: string; lang?: Lang }[] }
@@ -116,6 +129,16 @@ export type Block =
   | { b: 'quiz'; title?: string; questions: Question[] }
   | { b: 'challenge'; spec: ChallengeSpec }
   | { b: 'recap'; items: RichText[] }
+  /** The idea in everyday language, for someone who has never met it. */
+  | { b: 'plain'; text: RichText; like?: RichText }
+  /** Terms this lesson uses for the first time. They also feed the glossary. */
+  | { b: 'words'; items: { w: string; m: RichText }[] }
+  /** Code explained one piece at a time. `at` is a line, or a [first, last] range. */
+  | { b: 'walk'; title?: string; lang: Lang; code: string; steps: { at: number | [number, number]; text: RichText }[] }
+  /** Broken code beside the working version, and the reason. */
+  | { b: 'mistakes'; items: { lang: Lang; wrong: string; right: string; why: RichText }[] }
+  /** Questions to try on paper first, easiest to hardest, with answers to reveal. */
+  | { b: 'practice'; items: PracticeItem[] }
   | { b: 'divider' }
 
 // ── Lessons & modules ─────────────────────────────────────────

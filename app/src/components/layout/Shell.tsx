@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   BookOpen,
   ChartNoAxesColumn,
+  Compass,
   Check,
   ChevronRight,
   FlaskConical,
@@ -25,6 +26,7 @@ import { MadeBy } from './MadeBy'
 
 const TOOLS = [
   { to: '/', label: 'Dashboard', icon: LayoutGrid, end: true },
+  { to: '/start', label: 'Start here', icon: Compass, end: false },
   { to: '/playground', label: 'Playground', icon: FlaskConical, end: false },
   { to: '/reference', label: 'Reference', icon: BookOpen, end: false },
   { to: '/practice', label: 'Exam practice', icon: PenLine, end: false },
@@ -53,6 +55,10 @@ export function Shell() {
     <div className="min-h-dvh bg-chrome">
       <a
         href="#lesson-main"
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('lesson-main')?.focus()
+        }}
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-violet focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
@@ -101,7 +107,7 @@ export function Shell() {
           </div>
         </aside>
 
-        <main id="lesson-main" className="relative z-10 min-w-0 flex-1">
+        <main id="lesson-main" tabIndex={-1} className="outline-none relative z-10 min-w-0 flex-1">
           <Outlet />
           {!inCourse && (
             <footer className="mx-auto max-w-[84rem] px-5 pb-8 sm:px-8">
@@ -143,10 +149,10 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
                 title={label}
                 className={({ isActive }) =>
                   cn(
-                    'flex h-10 items-center gap-2 rounded-full font-display text-[0.95rem] font-medium transition-all duration-200',
+                    'flex h-10 items-center gap-2 rounded-full font-display text-[0.95rem] font-medium whitespace-nowrap transition-all duration-200 xl:gap-1.5 xl:text-[0.9rem] min-[87.5rem]:gap-2 min-[87.5rem]:text-[0.95rem]',
                     isActive
-                      ? 'bg-[#141519] px-4 text-chrome-ink'
-                      : 'w-11 justify-center text-chrome-dim hover:bg-white/5 hover:text-chrome-ink xl:w-auto xl:px-3.5',
+                      ? 'bg-[#141519] px-4 text-chrome-ink xl:px-3 min-[87.5rem]:px-4'
+                      : 'w-11 justify-center text-chrome-dim hover:bg-white/5 hover:text-chrome-ink xl:w-auto xl:px-2 min-[87.5rem]:px-3.5',
                   )
                 }
               >
@@ -255,7 +261,7 @@ function CourseNav() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-[0.97rem] leading-snug font-medium">{m.title}</span>
-                  <span className="mt-0.5 block font-mono text-[0.68rem] text-ink-3 tabular-nums">
+                  <span className="mt-0.5 block font-mono text-[0.68rem] text-ink-3 tabular-nums in-[.bg-violet]:text-white">
                     {doneCount}/{m.lessons.length} lessons
                   </span>
                 </span>
@@ -276,7 +282,7 @@ function CourseNav() {
                           )
                         }
                       >
-                        <span className="mt-[2px] w-3.5 shrink-0 font-mono text-[0.68rem] text-ink-3 tabular-nums">
+                        <span className="mt-[2px] w-3.5 shrink-0 font-mono text-[0.68rem] text-ink-3 tabular-nums in-[.bg-violet]:text-white">
                           {done[l.id] ? (
                             <Check className="size-3 text-ok in-[.bg-violet]:text-white" strokeWidth={3} />
                           ) : (

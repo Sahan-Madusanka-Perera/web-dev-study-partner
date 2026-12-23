@@ -5,6 +5,7 @@ import { lessonPath, moduleMinutes } from '../lib/course'
 import { useProgress } from '../lib/progress'
 import { Crumb } from '../components/layout/Shell'
 import { LinkButton } from '../components/ui'
+import { rich } from '../lib/rich'
 import { cn } from '../lib/cn'
 
 const KINDS: Record<string, string> = {
@@ -35,7 +36,7 @@ export function ModulePage() {
           {module.title}
         </h1>
         <p className="mt-4 max-w-[64ch] text-[1.08rem] leading-relaxed text-ink-2">
-          {module.blurb}
+          {rich(module.blurb)}
         </p>
 
         <div className="mt-5 rounded-2xl border border-rule bg-surface px-4 py-3.5">
@@ -97,7 +98,7 @@ export function ModulePage() {
                     {lesson.title}
                   </span>
                   <span className="mt-1 block max-w-[64ch] text-[0.93rem] leading-relaxed text-ink-2">
-                    {lesson.summary}
+                    {rich(lesson.summary)}
                   </span>
                   <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.7rem] text-ink-3">
                     <span>{lesson.minutes} min</span>

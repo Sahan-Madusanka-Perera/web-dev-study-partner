@@ -23,6 +23,20 @@ export const m4: Module = {
       outcomes: ['Links pages and multimedia objects to the web page'],
       blocks: [
         {
+          b: 'plain',
+          text: 'A link has two parts: **where it goes** and **what the visitor clicks**. The first goes inside the tag, in `href`. The second goes between the tags.',
+          like: 'a signboard on the road. The words on the board are what you see (*Kandy*). The arrow is `href`: it decides where you end up. A board with no arrow takes you nowhere.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Anchor', m: 'The proper name of the link tag. That is why it is `<a>` and not `<link>`.' },
+            { w: 'href', m: 'Hypertext reference: the address the link goes to.' },
+            { w: 'External link', m: 'Goes to somebody else’s website. Needs the full address.' },
+            { w: 'Internal link', m: 'Goes to another page of your own site.' },
+          ],
+        },
+        {
           b: 'lead',
           text: 'Hyperlinks connect one resource to another. They let users navigate easily from one web page to another, or even within the same page — and they are the reason the Web is a *web* rather than a pile of documents.',
         },
@@ -45,6 +59,26 @@ export const m4: Module = {
           text: 'When the user clicks the word *Home*, the browser jumps to the `home.html` page. When you hover over a hyperlink the cursor changes to a **hand icon (pointer)**, telling the user the element is clickable — a small visual cue that does a lot of work.',
         },
 
+        {
+          b: 'walk',
+          title: 'One link, taken apart',
+          lang: 'html',
+          code: `<a
+  href="https://www.nie.lk"
+  target="_blank"
+  title="Opens the NIE website"
+>
+  Visit the NIE
+</a>`,
+          steps: [
+            { at: 1, text: 'Open the anchor tag.' },
+            { at: 2, text: '**Where to go.** Another website needs the whole address, starting with `https://`.' },
+            { at: 3, text: '**How to open it.** `_blank` means a new tab. Leave this line out and the page opens in the same tab.' },
+            { at: 4, text: '**Extra help.** These words appear when the mouse rests on the link.' },
+            { at: 6, text: '**What people see and click.** Say where the link goes. “Click here” tells nobody anything.' },
+            { at: 7, text: 'Close it. If you forget, the rest of your page becomes one enormous link.' },
+          ],
+        },
         { b: 'h2', text: 'The three attributes' },
         {
           b: 'tagref',
@@ -141,10 +175,55 @@ export const m4: Module = {
   <button>Click Me</button>
 </a>`,
             height: 320,
-            note: 'The whole image is clickable, and so is the whole button. Notice the browser draws a border around a linked image by default — `border="0"` used to be the fix; CSS is the modern one.',
+            note: 'The whole image is clickable, and so is the whole button. Older browsers drew a blue border around a linked image, and `border="0"` was used to remove it. Today’s browsers draw none, but you will still see `border="0"` in notes and past papers.',
           },
         },
 
+        {
+          b: 'mistakes',
+          items: [
+            {
+              lang: 'html',
+              wrong: `<a href="www.nie.lk">NIE</a>`,
+              right: `<a href="https://www.nie.lk">NIE</a>`,
+              why: 'Without `https://` the browser thinks `www.nie.lk` is the name of a **file in your own folder**, and shows *not found*.',
+            },
+            {
+              lang: 'html',
+              wrong: `<a href="about.html"></a>About us`,
+              right: `<a href="about.html">About us</a>`,
+              why: 'The words must be **between** the tags. On the left the link exists, but there is nothing to click.',
+            },
+            {
+              lang: 'html',
+              wrong: `<a src="about.html">About us</a>`,
+              right: `<a href="about.html">About us</a>`,
+              why: 'Links use `href` and pictures use `src`. A link *refers* to a page; an image has a *source*.',
+            },
+          ],
+        },
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'In `<a href="results.html">See the results</a>`, what will the visitor see on the page?',
+              a: '*See the results*, blue and underlined. They do not see `results.html` unless they rest the mouse on the link.',
+            },
+            {
+              level: 'try-it',
+              q: 'Write a link that says *Watch the lesson*, goes to `https://www.youtube.com`, and opens in a new tab.',
+              a: 'Three things: the full address, the target, and the words between the tags.',
+              aCode: `<a href="https://www.youtube.com" target="_blank">Watch the lesson</a>`,
+            },
+            {
+              level: 'exam',
+              q: 'Write HTML that uses the image `logo.png` as a link to `index.html`. (3 marks)',
+              a: 'The image goes where the words would normally go. One mark each for the anchor with `href`, the image with `src`, and correct nesting.',
+              aCode: `<a href="index.html"><img src="logo.png" alt="Home"></a>`,
+            },
+          ],
+        },
         {
           b: 'challenge',
           spec: {
@@ -238,6 +317,20 @@ export const m4: Module = {
       outcomes: ['Links pages and multimedia objects to the web page'],
       blocks: [
         {
+          b: 'plain',
+          text: 'A **path** is directions to a file. An **absolute** path starts from the very top of the disk. A **relative** path starts from **where you are now**, which is the folder your page is in.',
+          like: 'telling someone how to find the staff room. Absolute: “Sri Lanka, Kandy, Peradeniya Road, Vidya College, first floor, room 4.” Relative: “Go out of this room and it is next door.” Shorter, and it still works if the whole school moves.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Folder', m: 'A place that holds files. Also called a **directory**.' },
+            { w: 'Subfolder', m: 'A folder inside another folder.' },
+            { w: 'Root', m: 'The very top, where everything starts: `C:` on Windows.' },
+            { w: '../', m: '“Go up one level”: leave this folder and stand in the one that contains it.' },
+          ],
+        },
+        {
           b: 'lead',
           text: 'A **file pathname** is the complete address that specifies the location of a file or directory in a file system. Getting the path wrong is the single most common reason a student’s image does not appear.',
         },
@@ -279,6 +372,41 @@ C:\\mysite\\images\\cheems.jpg          ← Windows`,
 
         { b: 'widget', spec: { widget: 'path-explorer' } },
 
+        { b: 'h3', text: 'Three questions that always give the path' },
+        {
+          b: 'steps',
+          items: [
+            { title: 'Which folder is my page in?', text: 'That is your starting point. Put your finger on it in the drawing.' },
+            { title: 'Do I have to climb out first?', text: 'Write `../` once for every folder you leave. If the file is in or below your folder, write nothing.' },
+            { title: 'Which folders do I go down into?', text: 'Write each folder name and a slash, then the file name.' },
+          ],
+        },
+        {
+          b: 'code',
+          lang: 'text',
+          filename: 'the site',
+          code: `mysite/
+├── index.html
+├── css/
+│   └── main.css
+├── images/
+│   └── logo.png
+└── pages/
+    ├── about.html
+    └── staff/
+        └── list.html`,
+        },
+        {
+          b: 'table',
+          head: ['I am writing…', 'I want…', 'Climb out', 'Go down', 'So I write'],
+          rows: [
+            ['`index.html`', '`logo.png`', 'no', '`images/`', '`images/logo.png`'],
+            ['`pages/about.html`', '`logo.png`', 'once, out of `pages`', '`images/`', '`../images/logo.png`'],
+            ['`pages/about.html`', '`index.html`', 'once', 'nothing', '`../index.html`'],
+            ['`pages/staff/list.html`', '`main.css`', 'twice', '`css/`', '`../../css/main.css`'],
+            ['`pages/about.html`', '`list.html`', 'no', '`staff/`', '`staff/list.html`'],
+          ],
+        },
         { b: 'h2', text: 'The rule to memorise' },
         {
           b: 'ul',
@@ -317,6 +445,44 @@ C:\\mysite\\images\\cheems.jpg          ← Windows`,
             'Linking to media opens or downloads it. Embedding it — with `<img>`, `<audio>` or `<video>` — puts it inside the page. Two different jobs.',
         },
 
+        {
+          b: 'mistakes',
+          items: [
+            {
+              lang: 'html',
+              wrong: `<img src="images\\logo.png">`,
+              right: `<img src="images/logo.png">`,
+              why: 'Windows uses `\\` between folders, but the Web uses `/`. The left one may work at home and then break on the real server.',
+            },
+            {
+              lang: 'html',
+              wrong: `<img src="Images/Logo.PNG">
+<!-- the real file is images/logo.png -->`,
+              right: `<img src="images/logo.png">`,
+              why: 'Most web servers treat capital and small letters as **different**. Name every file in small letters with no spaces, and this can never catch you.',
+            },
+          ],
+        },
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'Your page and `cat.jpg` are in the same folder. What goes in `src`?',
+              a: 'Just `cat.jpg`. You are already standing in the right folder.',
+            },
+            {
+              level: 'try-it',
+              q: 'Using the site above, you are writing `pages/staff/list.html`. Write the path to `about.html`.',
+              a: '`../about.html`. Climb out of `staff` and you are standing in `pages`, where `about.html` is.',
+            },
+            {
+              level: 'exam',
+              q: 'A page has `<img src="C:\\web\\photo.jpg">`. It works on the student’s computer but not after uploading. Explain why, and correct it. (3 marks)',
+              a: 'It is an **absolute path** to a place on the student’s own disk (1). The web server does not have that folder (1). Use a relative path, such as `<img src="photo.jpg">`, and upload the picture too (1).',
+            },
+          ],
+        },
         {
           b: 'challenge',
           spec: {
@@ -415,6 +581,19 @@ C:\\mysite\\images\\cheems.jpg          ← Windows`,
         'Uses HTML to create linked web pages',
       ],
       blocks: [
+        {
+          b: 'plain',
+          text: 'Pages become a website when they link to each other. A **bookmark** is a link to a place on the *same* page. You give a spot a name with `id`, then link to that name with `#`.',
+          like: 'the contents page of a textbook. *Chapter 3* at the front is the link. The heading “Chapter 3” deep in the book is the `id`. The names must match or you never find it.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'id', m: 'A name for one place on the page. Each name is used only once.' },
+            { w: 'Bookmark', m: 'A link that jumps to a place on a page. Also called a **fragment** link.' },
+            { w: '#', m: 'Says “look for this id”. It goes in the link only.' },
+          ],
+        },
         {
           b: 'lead',
           text: 'When a number of web pages are developed and linked together, it is called a **website**. Enterprises have more information than one page can hold, so it is classified across multiple pages that are then linked with hyperlinks so visitors can navigate back and forth.',
@@ -532,6 +711,44 @@ C:\\mysite\\images\\cheems.jpg          ← Windows`,
         },
 
         {
+          b: 'mistakes',
+          items: [
+            {
+              lang: 'html',
+              wrong: `<a href="history">History</a>
+<h2 id="#history">History</h2>`,
+              right: `<a href="#history">History</a>
+<h2 id="history">History</h2>`,
+              why: 'The `#` is on the wrong side. It belongs in the **link**, never in the `id`.',
+            },
+          ],
+        },
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'A heading is `<h2 id="fees">Fees</h2>`. Write the link that jumps to it.',
+              a: 'Take the id and put `#` in front.',
+              aCode: `<a href="#fees">Fees</a>`,
+            },
+            {
+              level: 'try-it',
+              q: 'Write a “Back to top” link that works at the bottom of a long page. You need two pieces of code.',
+              a: 'Name something at the top, then link to it from the bottom.',
+              aCode: `<h1 id="top">Our School</h1>
+<!-- …a very long page… -->
+<a href="#top">Back to top</a>`,
+            },
+            {
+              level: 'exam',
+              q: 'On `index.html`, write a link that opens `subjects.html` at the section whose id is `ict`. (2 marks)',
+              a: 'File name first, then `#`, then the id, with no spaces.',
+              aCode: `<a href="subjects.html#ict">ICT</a>`,
+            },
+          ],
+        },
+        {
           b: 'challenge',
           spec: {
             id: 'm4c3',
@@ -646,6 +863,21 @@ C:\\mysite\\images\\cheems.jpg          ← Windows`,
       ],
       blocks: [
         {
+          b: 'plain',
+          text: 'HTML does not hold the picture itself. The `<img>` tag only says **which file to fetch** (`src`) and **what to say if it cannot be shown** (`alt`).',
+          like: 'a photo frame with a label. `src` tells you which photo to put in the frame. `alt` is the label underneath, which still makes sense if the photo falls out.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'src', m: 'Source: the path to the picture file.' },
+            { w: 'alt', m: 'Alternative text: a short description in words.' },
+            { w: 'Pixel (px)', m: 'One tiny dot on the screen. A phone is about 360–430 dots wide.' },
+            { w: 'Screen reader', m: 'Software that reads a page aloud for someone who cannot see it.' },
+            { w: 'Aspect ratio', m: 'The shape of a picture: its width compared with its height.' },
+          ],
+        },
+        {
           b: 'lead',
           text: 'The `<img>` tag embeds an image in an HTML document. It is a **self-closing tag** — there is no content to wrap, so there is no `</img>`.',
         },
@@ -727,6 +959,17 @@ C:\\mysite\\images\\cheems.jpg          ← Windows`,
           },
         },
 
+        { b: 'h3', text: 'Which picture format?' },
+        {
+          b: 'table',
+          firstColHead: true,
+          head: ['Format', 'Best for', 'Good to know'],
+          rows: [
+            ['JPEG (`.jpg`)', 'Photographs', 'Small files. Cannot be see-through'],
+            ['PNG (`.png`)', 'Logos, drawings, screenshots', 'Sharp edges. Can have a see-through background'],
+            ['GIF (`.gif`)', 'Tiny animations', 'Only 256 colours, so photographs look poor'],
+          ],
+        },
         { b: 'h2', text: 'Images that are also links' },
         {
           b: 'p',
@@ -740,6 +983,43 @@ C:\\mysite\\images\\cheems.jpg          ← Windows`,
 </a>`,
         },
 
+        {
+          b: 'mistakes',
+          items: [
+            {
+              lang: 'html',
+              wrong: `<img src="bird.jpg" alt="image">`,
+              right: `<img src="bird.jpg" alt="A blue bird on a branch">`,
+              why: 'Everyone already knows it is an image. Say **what is in it**, as if you were describing it over the phone.',
+            },
+            {
+              lang: 'html',
+              wrong: `<img href="bird.jpg" alt="A blue bird">`,
+              right: `<img src="bird.jpg" alt="A blue bird">`,
+              why: '`href` is for links and `src` is for pictures. With `href` the browser has no idea which file to load.',
+            },
+          ],
+        },
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'Which two attributes should every `<img>` have?',
+              a: '`src` and `alt`.',
+            },
+            {
+              level: 'try-it',
+              q: 'A photo is 800 pixels wide and 600 high. You write `width="400"` and leave out the height. How high will it be?',
+              a: '**300 pixels.** Half the width gives half the height, because the browser keeps the shape.',
+            },
+            {
+              level: 'exam',
+              q: 'Give **three** reasons for using the `alt` attribute. (3 marks)',
+              a: 'It is **shown when the image cannot load** (1). **Screen readers** read it aloud to visitors who cannot see (1). **Search engines** use it to understand the picture (1).',
+            },
+          ],
+        },
         {
           b: 'challenge',
           spec: {
@@ -842,6 +1122,20 @@ C:\\mysite\\images\\cheems.jpg          ← Windows`,
       ],
       blocks: [
         {
+          b: 'plain',
+          text: 'Sound and video work like pictures: you point to a file with `src`. The one extra thing to remember is **`controls`**. Without it there is no play button.',
+          like: 'a radio with no buttons. The radio is there and it works, but nobody can switch it on. `controls` puts the buttons on.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Plug-in', m: 'Extra software you once had to install before a browser could play video.' },
+            { w: 'Format', m: 'The way a file is stored: MP3 for sound, MP4 for video.' },
+            { w: 'MIME type', m: 'A label that says what kind of file this is, such as `video/mp4`.' },
+            { w: 'Boolean attribute', m: 'An attribute that needs no value. Writing `controls` turns it on; leaving it out turns it off.' },
+          ],
+        },
+        {
           b: 'lead',
           text: 'HTML5 is the latest version of HTML, and one of its headline features is the ability to **play built-in videos and animations without downloading an additional add-on** — something earlier versions could not do.',
         },
@@ -907,6 +1201,29 @@ C:\\mysite\\images\\cheems.jpg          ← Windows`,
           },
         },
 
+        {
+          b: 'walk',
+          title: 'How the browser chooses',
+          lang: 'html',
+          code: `<audio controls>
+  <source src="anthem.mp3" type="audio/mp3">
+  <source src="anthem.ogg" type="audio/ogg">
+  Your browser cannot play this sound.
+</audio>`,
+          steps: [
+            { at: 1, text: 'Show a player with buttons. There is no `src` here, because the choices are listed inside.' },
+            { at: 2, text: 'First choice. If the browser can play MP3, it uses this one and **stops looking**.' },
+            { at: 3, text: 'Second choice, tried only if the first one failed.' },
+            { at: 4, text: 'Words for a very old browser that does not know the `<audio>` tag at all. Nobody else sees them.' },
+            { at: 5, text: 'Unlike `<img>`, this tag **does** close.' },
+          ],
+        },
+        {
+          b: 'note',
+          tone: 'beyond',
+          title: 'The official label for MP3',
+          text: 'Your notes write `type="audio/mp3"` and browsers accept it. The official name is `audio/mpeg`, and you will see that on real websites. Both mean MP3.',
+        },
         { b: 'h2', text: '<video>' },
         {
           b: 'p',
@@ -965,6 +1282,44 @@ C:\\mysite\\images\\cheems.jpg          ← Windows`,
           text: 'Use `<img>` for pictures, `<audio>` for sound and `<video>` for video — they are purpose-built and give the browser the most to work with. Reach for `<embed>` only when the content does not fit those three, such as a PDF.',
         },
 
+        {
+          b: 'mistakes',
+          items: [
+            {
+              lang: 'html',
+              wrong: `<audio src="song.mp3"></audio>`,
+              right: `<audio src="song.mp3" controls></audio>`,
+              why: 'The page looks empty, so you think the file is broken. It is not: there are simply no buttons to show.',
+            },
+            {
+              lang: 'html',
+              wrong: `<img src="tour.mp4">`,
+              right: `<video src="tour.mp4" controls></video>`,
+              why: 'Each kind of file has its own tag. `<img>` is for pictures only.',
+            },
+          ],
+        },
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'Which attribute makes a video play again and again?',
+              a: '`loop`.',
+            },
+            {
+              level: 'try-it',
+              q: 'Write a video 400 pixels wide that shows buttons and starts silently by itself. The file is `intro.mp4`.',
+              a: 'To start by itself it needs `autoplay`, and browsers allow that only when it is also `muted`.',
+              aCode: `<video src="intro.mp4" width="400" controls autoplay muted></video>`,
+            },
+            {
+              level: 'exam',
+              q: 'State **two** advantages of HTML5 `<video>` over older ways of showing video. (2 marks)',
+              a: '**No plug-in** has to be installed (1). The browser gives **built-in controls**, and several formats can be listed so that it works in different browsers (1).',
+            },
+          ],
+        },
         {
           b: 'challenge',
           spec: {
@@ -1070,6 +1425,10 @@ C:\\mysite\\images\\cheems.jpg          ← Windows`,
         'Links pages and multimedia objects to the web page',
       ],
       blocks: [
+        {
+          b: 'plain',
+          text: 'A website is a **folder with pages in it**. Make the folder first, put the pictures in their own subfolder, then write one page completely before you copy it to make the others.',
+        },
         {
           b: 'lead',
           text: 'You now have every tag you need to build a real, if plain, website. This project puts them together the way a practical question would.',

@@ -15,7 +15,7 @@ export function rich(text: string): ReactNode {
     if (part.startsWith('**') && part.endsWith('**'))
       return (
         <strong key={i} className="font-semibold text-ink">
-          {part.slice(2, -2)}
+          {rich(part.slice(2, -2))}
         </strong>
       )
     if (part.startsWith('~~') && part.endsWith('~~'))
@@ -30,13 +30,13 @@ export function rich(text: string): ReactNode {
           key={i}
           className="rounded-[3px] bg-accent-tint px-1 py-px text-ink decoration-clone"
         >
-          {part.slice(2, -2)}
+          {rich(part.slice(2, -2))}
         </mark>
       )
     if (part.startsWith('`') && part.endsWith('`'))
       return <InlineCode key={i}>{part.slice(1, -1)}</InlineCode>
     if (part.startsWith('*') && part.endsWith('*'))
-      return <em key={i}>{part.slice(1, -1)}</em>
+      return <em key={i}>{rich(part.slice(1, -1))}</em>
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part)
     if (link) {
       const external = /^https?:/.test(link[2])

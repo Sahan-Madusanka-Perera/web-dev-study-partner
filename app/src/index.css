@@ -255,7 +255,13 @@
     text-wrap: balance;
   }
 
-  code, pre, kbd, samp { font-family: var(--font-mono); font-feature-settings: 'calt' 1; }
+  /* No ligatures in code. JetBrains Mono would draw <= as one sign and run
+     ++ together, and a beginner then looks for a key that does not exist. */
+  code, pre, kbd, samp, .cm-editor {
+    font-family: var(--font-mono);
+    font-feature-settings: 'calt' 0, 'liga' 0;
+    font-variant-ligatures: none;
+  }
 
   table { font-variant-numeric: tabular-nums; }
 

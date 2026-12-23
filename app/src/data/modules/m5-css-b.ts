@@ -12,6 +12,21 @@ export const m5LessonsB: Lesson[] = [
     outcomes: ['Applies various CSS formatting in HTML web pages to improve the appearance'],
     blocks: [
       {
+        b: 'plain',
+        text: 'These properties control the writing: **which font, how big, how thick, what colour, and where on the line**. You do not have to use them all. Four are enough for most pages: `font-family`, `font-size`, `color` and `text-align`.',
+        like: 'your own handwriting. You can write bigger, press harder, change your pen, slant the letters or start in the middle of the line. The words stay the same.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Font', m: 'The design of the letters, such as Arial.' },
+          { w: 'Fallback', m: 'The next choice, used if the first font is not on the visitor’s computer.' },
+          { w: 'Serif / sans-serif', m: 'Letters with little feet, as in a printed book / letters without them, as on most screens.' },
+          { w: 'Inherit', m: 'To take a style from the element you are inside. Set a font on `body` and everything in it gets that font.' },
+          { w: 'Shorthand', m: 'One line that sets several properties at once.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Most of what makes a page look designed is typography. These properties are also the most heavily examined part of CSS, so it is worth being able to write each one from memory.',
       },
@@ -212,6 +227,52 @@ h2 {
       },
 
       {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'css',
+            wrong: `h1 { text-color: red; }
+p  { font-color: blue; }`,
+            right: `h1 { color: red; }
+p  { color: blue; }`,
+            why: 'Neither `text-color` nor `font-color` exists. The colour of text is just **`color`**, with the American spelling.',
+          },
+          {
+            lang: 'css',
+            wrong: `p { font-family: Times New Roman, serif; }`,
+            right: `p { font-family: "Times New Roman", serif; }`,
+            why: 'Put quotation marks round a font name that has **spaces** in it. Browsers often forgive you, but your notes and the examiner expect the quotes.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Which property makes text bold? Which makes it italic?',
+            a: '`font-weight: bold;` and `font-style: italic;`. Weight is how **heavy** the letters are.',
+          },
+          {
+            level: 'try-it',
+            q: 'Write a rule for paragraphs: Verdana with a sensible fallback, 16 pixels, dark grey, text lined up on both sides.',
+            a: 'Lined up on both sides is `justify`.',
+            aCode: `p {
+  font-family: Verdana, sans-serif;
+  font-size: 16px;
+  color: #333333;
+  text-align: justify;
+}`,
+            aLang: 'css',
+          },
+          {
+            level: 'exam',
+            q: 'Explain `font-family: Georgia, "Times New Roman", serif;`. (3 marks)',
+            a: 'The browser uses **Georgia** if it is installed (1). If not, it tries **Times New Roman** (1). If that is missing too, it uses **any serif font** the computer has (1).',
+          },
+        ],
+      },
+      {
         b: 'challenge',
         spec: {
           id: 'm5c3',
@@ -331,6 +392,20 @@ p {
     minutes: 12,
     outcomes: ['Applies various CSS formatting in HTML web pages to improve the appearance'],
     blocks: [
+      {
+        b: 'plain',
+        text: '`color` is the **ink** and `background-color` is the **paper**. A background can also be a picture, and then you decide whether it repeats, where it sits and how big it is.',
+        like: 'painting a wall and then hanging a poster on it. The paint is the background colour. The poster is the background image. If the poster does not load, you still see the paint.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Alpha', m: 'How solid a colour is, from 0 (invisible) to 1 (solid).' },
+          { w: 'Opaque', m: 'Not see-through at all.' },
+          { w: 'cover', m: 'Stretch the picture until it fills the whole box. The edges may be cut off.' },
+          { w: 'contain', m: 'Show the whole picture. There may be empty space round it.' },
+        ],
+      },
       {
         b: 'lead',
         text: 'Everything you learned about colour notation in Module 3 applies unchanged — names, hex and `rgb()`. CSS simply adds a fourth form and a great deal more control over where colour goes.',
@@ -485,6 +560,48 @@ body {
       },
 
       {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'css',
+            wrong: `body { background-image: "sky.jpg"; }`,
+            right: `body { background-image: url("sky.jpg"); }`,
+            why: 'CSS needs `url( … )` round a file name. Without it the line is ignored, and nothing tells you why.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Which has to be easier to see through: `rgba(0,0,0,0.2)` or `rgba(0,0,0,0.8)`?',
+            a: '`rgba(0,0,0,0.2)`. It is only 20% solid.',
+          },
+          {
+            level: 'try-it',
+            q: 'Put `flag.png` in the centre of the page once only, without repeating, on a light yellow background.',
+            a: 'Four things: a colour, a picture, no repeating, and a position.',
+            aCode: `body {
+  background-color: lightyellow;
+  background-image: url("flag.png");
+  background-repeat: no-repeat;
+  background-position: center;
+}`,
+            aLang: 'css',
+          },
+          {
+            level: 'exam',
+            q: 'Rewrite your last answer as **one** shorthand declaration. (3 marks)',
+            a: 'The order is colour, image, position, then repeat. Leave out what you do not need, but never change the order.',
+            aCode: `body {
+  background: lightyellow url("flag.png") center no-repeat;
+}`,
+            aLang: 'css',
+          },
+        ],
+      },
+      {
         b: 'quiz',
         questions: [
           {
@@ -540,6 +657,21 @@ body {
     outcomes: ['Applies various CSS formatting in HTML web pages to improve the appearance'],
     blocks: [
       {
+        b: 'plain',
+        text: 'A link has **moods**: not visited yet, already visited, mouse on top, being clicked. CSS lets you give each mood its own look, but you must write them in the right order.',
+        like: 'traffic lights. The same post shows a different colour depending on what is happening. You are choosing the colours.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'State', m: 'What is happening to a link right now.' },
+          { w: 'Hover', m: 'The mouse is resting on it.' },
+          { w: 'Active', m: 'The mouse button is pressed down on it.' },
+          { w: 'Focus', m: 'It is chosen from the keyboard, with the Tab key.' },
+          { w: 'Marker', m: 'The bullet or number in front of a list item.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'Links change appearance depending on what the user is doing with them. CSS calls those situations **states**, and there are five worth styling.',
       },
@@ -592,6 +724,12 @@ a:active  { color: green; }
    because :link comes later and wins. */`,
           height: 240,
         },
+      },
+      {
+        b: 'note',
+        tone: 'tip',
+        title: 'Remember it with two words',
+        text: '**L**o**V**e **HA**te: **L**ink, **V**isited, **H**over, **A**ctive.',
       },
       {
         b: 'h3',
@@ -708,6 +846,56 @@ li { margin-bottom: 4px; font-family: Arial, sans-serif; }`,
         },
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'css',
+            wrong: `a :hover { color: red; }`,
+            right: `a:hover { color: red; }`,
+            why: 'No space is allowed before the colon. The two parts stick together: “a link, when hovered”.',
+          },
+          {
+            lang: 'css',
+            wrong: `li { text-decoration: none; }`,
+            right: `ul { list-style: none; }`,
+            why: 'Two different `none`s. Bullets are removed with **`list-style`**. Underlines are removed with **`text-decoration`**, written on the `a`.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'Which state do you style to change a link when the mouse is over it?',
+            a: '`a:hover`.',
+          },
+          {
+            level: 'try-it',
+            q: 'Make every link black with no underline. When the mouse is over it, the underline comes back.',
+            a: 'One rule for the normal look and one for hover, with hover written **second**.',
+            aCode: `a:link {
+  color: black;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}`,
+            aLang: 'css',
+          },
+          {
+            level: 'exam',
+            q: 'Write CSS so that an ordered list is numbered with capital Roman numerals and the numerals sit inside the text block. (2 marks)',
+            a: 'One mark for each property.',
+            aCode: `ol {
+  list-style-type: upper-roman;
+  list-style-position: inside;
+}`,
+            aLang: 'css',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {
@@ -826,6 +1014,20 @@ li { margin-bottom: 4px; font-family: Arial, sans-serif; }`,
     outcomes: ['Applies various CSS formatting in HTML web pages to improve the appearance'],
     blocks: [
       {
+        b: 'plain',
+        text: 'Everything on a page is a **box**. Each box has four layers: the content, some space inside (*padding*), an edge (*border*), and some space outside (*margin*).',
+        like: 'a framed photo on a wall. The photo is the **content**. The white card round it is the **padding**. The wooden frame is the **border**. The empty wall between this frame and the next one is the **margin**.',
+      },
+      {
+        b: 'words',
+        items: [
+          { w: 'Content', m: 'The words or picture in the middle.' },
+          { w: 'Padding', m: 'Space **inside** the edge.' },
+          { w: 'Border', m: 'The edge itself.' },
+          { w: 'Margin', m: 'Space **outside** the edge, between this box and its neighbours.' },
+        ],
+      },
+      {
         b: 'lead',
         text: 'The **CSS Box Model** describes the rectangular boxes generated for elements on a web page. Introduced in CSS2, it is the single idea that explains why elements sit where they do.',
       },
@@ -891,6 +1093,22 @@ li { margin-bottom: 4px; font-family: Arial, sans-serif; }`,
         text: 'Total width = **content + (padding × 2) + (border × 2) + (margin × 2)**. Questions that give you four numbers and ask for the space occupied are asking for exactly this sum.',
       },
 
+      { b: 'h3', text: 'A second example, slowly' },
+      {
+        b: 'p',
+        text: 'A box has `width: 150px`, `padding: 5px`, `border: 1px solid black` and `margin: 10px`. How much space does it take across the page? Every layer appears **twice**: once on the left and once on the right.',
+      },
+      {
+        b: 'table',
+        head: ['Layer', 'Left', 'Middle', 'Right', 'Total'],
+        rows: [
+          ['Margin', '10', '', '10', '20'],
+          ['Border', '1', '', '1', '2'],
+          ['Padding', '5', '', '5', '10'],
+          ['Content', '', '150', '', '150'],
+          ['**Answer**', '', '', '', '**182px**'],
+        ],
+      },
       { b: 'h2', text: 'Writing the values' },
       {
         b: 'p',
@@ -976,6 +1194,47 @@ li { margin-bottom: 4px; font-family: Arial, sans-serif; }`,
         },
       },
 
+      {
+        b: 'mistakes',
+        items: [
+          {
+            lang: 'css',
+            wrong: `/* total = 200 + 10 + 2 + 20 = 232 */
+div { width: 200px; padding: 10px;
+      border: 2px solid; margin: 20px; }`,
+            right: `/* total = 200 + 20 + 4 + 40 = 264 */
+div { width: 200px; padding: 10px;
+      border: 2px solid; margin: 20px; }`,
+            why: 'Padding, border and margin are on **both sides**, so double each of them. Forgetting this is the most common way to lose the calculation marks.',
+          },
+          {
+            lang: 'css',
+            wrong: `div { padding: 10px, 20px; }`,
+            right: `div { padding: 10px 20px; }`,
+            why: 'Separate the values with **spaces**, not commas.',
+          },
+        ],
+      },
+      {
+        b: 'practice',
+        items: [
+          {
+            level: 'warm-up',
+            q: 'The text touches the border and looks cramped. Do you add padding or margin?',
+            a: '**Padding.** The space you need is inside the border.',
+          },
+          {
+            level: 'try-it',
+            q: 'Write in words what `margin: 5px 10px 15px 20px;` does.',
+            a: 'Clockwise from the top: **top 5, right 10, bottom 15, left 20**.',
+          },
+          {
+            level: 'exam',
+            q: 'A box has `width: 250px; padding: 15px; border: 5px solid; margin: 10px;`. Calculate (a) its width up to and including the border, and (b) the total space it takes across the page. (4 marks)',
+            a: '(a) 250 + 15×2 + 5×2 = **290px**. (b) 290 + 10×2 = **310px**. Read the question carefully: some ask for one and some for the other.',
+          },
+        ],
+      },
       {
         b: 'challenge',
         spec: {

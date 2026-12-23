@@ -388,6 +388,14 @@ function Hero({ to, started, pct }: { to: string; started: boolean; pct: number 
           {started ? 'Continue' : 'Start the course'}
         </span>
       </Link>
+      {!started && (
+        <Link
+          to="/start"
+          className="mt-4 flex w-fit items-center gap-1.5 text-[0.95rem] text-white/90 underline decoration-white/40 underline-offset-4 hover:text-white hover:decoration-white"
+        >
+          New to coding? Read this first
+        </Link>
+      )}
     </section>
   )
 }

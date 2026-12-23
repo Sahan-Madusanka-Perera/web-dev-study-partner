@@ -6,6 +6,7 @@ import { drawPaper, questionPool, structuredQuestions } from '../data/exam'
 import { Quiz } from '../components/quiz/Quiz'
 import { Button } from '../components/ui'
 import { rich } from '../lib/rich'
+import { CodeView } from '../components/blocks/CodePanel'
 import { cn } from '../lib/cn'
 
 const LENGTHS = [
@@ -249,7 +250,12 @@ function StructuredList() {
                     {s.marks} marks
                   </span>
                 </div>
-                <p className="mt-2 text-[0.98rem] leading-relaxed text-ink">{s.question}</p>
+                <p className="mt-2 text-[0.98rem] leading-relaxed text-ink">{rich(s.question)}</p>
+                {s.code && (
+                  <div className="mt-3 overflow-hidden rounded-lg bg-[var(--code-bg)]">
+                    <CodeView code={s.code.text} lang={s.code.lang} />
+                  </div>
+                )}
 
                 <Button
                   size="sm"
@@ -287,6 +293,11 @@ function StructuredList() {
                       </li>
                     ))}
                   </ul>
+                  {s.answerCode && (
+                    <div className="mt-3 overflow-hidden rounded-lg bg-[var(--code-bg)]">
+                      <CodeView code={s.answerCode.text} lang={s.answerCode.lang} />
+                    </div>
+                  )}
                 </div>
               )}
             </li>

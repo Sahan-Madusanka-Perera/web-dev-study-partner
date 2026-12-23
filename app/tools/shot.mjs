@@ -1,11 +1,12 @@
 import puppeteer from 'puppeteer-core'
+import { chromePath } from './chrome.mjs'
 import { mkdirSync } from 'node:fs'
 
 const targets = process.argv.slice(2)
 mkdirSync('shots', { recursive: true })
 
 const browser = await puppeteer.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath: chromePath,
   headless: 'new',
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--force-device-scale-factor=2'],
 })

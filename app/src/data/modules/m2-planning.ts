@@ -26,6 +26,20 @@ export const m2: Module = {
       ],
       blocks: [
         {
+          b: 'plain',
+          text: 'Before you build anything, ask **why**. The answer is your **objective**. Then ask **how will I know it worked?** The answer, with a number and a date, is your **goal**.',
+          like: '“I want to get fit” is an objective. “I will run 5 km without stopping by the end of March” is a goal. Only the second can be checked.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Client', m: 'Here it means the **person or organisation who wants the website**. (In Module 1 it meant the computer that asks for a page. The word has both meanings.)' },
+            { w: 'Objective', m: 'The reason the website exists. It gives a direction.' },
+            { w: 'Goal', m: 'A target you can measure. It has a number and a deadline.' },
+            { w: 'User experience', m: 'How easy and pleasant the site feels to use. Often written **UX**.' },
+          ],
+        },
+        {
           b: 'lead',
           text: 'The syllabus is blunt about this: **objectives of a website should be defined well to build a great website.** Good objectives help the designer identify the users’ requirements, define them, and satisfy them — and a set of well-defined objectives with usable solutions increases the user experience and keeps people coming back.',
         },
@@ -107,6 +121,46 @@ export const m2: Module = {
           ],
         },
 
+        { b: 'h3', text: 'A second scenario: a small shop' },
+        {
+          b: 'note',
+          tone: 'note',
+          title: 'The scenario',
+          text: '*Kamala sells handmade batik from a shop in Kandy. Tourists buy a lot, but local customers rarely know what is in stock. She takes orders by phone and often writes the size down wrongly.*',
+        },
+        {
+          b: 'p',
+          text: 'Work it out the same way every time: **find a problem in the story, turn it round into an objective, then add a number and a date.**',
+        },
+        {
+          b: 'table',
+          head: ['Problem in the story', 'Objective', 'Goal'],
+          rows: [
+            ['Locals do not know what is in stock', 'Show every item with its price online', 'All 60 items on the site by the end of the month'],
+            ['Only visitors to Kandy buy', 'Sell to customers in other districts', '25 orders from outside Kandy each month within six months'],
+            ['Sizes are written down wrongly', 'Take orders through a form instead of by phone', 'Fewer than 2 wrong orders a month by December'],
+          ],
+        },
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'Objective or goal? (a) “Help patients find the clinic’s hours.” (b) “300 online appointments a month by June.”',
+              a: '(a) is an **objective**: a direction, with nothing to measure. (b) is a **goal**: it has a number (300) and a deadline (June).',
+            },
+            {
+              level: 'try-it',
+              q: 'Turn this into a goal: “Get more students to join the school’s science club.”',
+              a: 'Add a number and a date. For example: “**40 new members** sign up through the website **before the end of the first term**.” Any sensible number and date will do.',
+            },
+            {
+              level: 'exam',
+              q: 'A village library wants a website. State **two** objectives, with one measurable goal for each. (4 marks)',
+              a: 'For example. Objective: let members see which books are available without visiting. Goal: 80% of the books listed online within three months. Objective: remind members about late books. Goal: halve the number of overdue books by the end of the year. One mark for each objective and each goal; a goal without a number loses its mark.',
+            },
+          ],
+        },
         {
           b: 'quiz',
           questions: [
@@ -177,6 +231,21 @@ export const m2: Module = {
       ],
       blocks: [
         {
+          b: 'plain',
+          text: 'The **audience** is the people who will use the site. **Requirements** are the things the site must have or do for them. List the people first, because what they need decides everything else.',
+          like: 'cooking for guests. Before you choose the menu you ask who is coming. Small children and grandparents need different food, and you cook for the most important guest first.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Audience', m: 'The group of people the site is for.' },
+            { w: 'Requirement', m: 'Something the site must have or must do.' },
+            { w: 'Usability', m: 'How easy the site is to use, including for people with disabilities.' },
+            { w: 'Multimedia', m: 'More than text: pictures, sound, video and animation.' },
+            { w: 'Copyright', m: 'The owner’s right to decide who may use their work. You need permission to use someone else’s photo.' },
+          ],
+        },
+        {
           b: 'lead',
           text: 'A website cannot be equally good for everybody. Deciding **who it is mainly for** is what turns a list of pages into a design.',
         },
@@ -236,6 +305,24 @@ export const m2: Module = {
           ],
         },
 
+        { b: 'h3', text: 'All six headings, worked for a guest house' },
+        {
+          b: 'p',
+          text: 'A guest house in Ella wants a website. Go down the six headings and ask one plain question for each.',
+        },
+        {
+          b: 'table',
+          firstColHead: true,
+          head: ['Heading', 'Ask yourself', 'Answer for the guest house'],
+          rows: [
+            ['Content', 'What must be on it?', 'Rooms, prices, photographs, directions'],
+            ['Layout & navigation', 'What do people look for first?', 'A “Book a room” link at the top of every page'],
+            ['Usability', 'Can everyone use it?', 'Large text, English and Sinhala, works on a phone'],
+            ['Security', 'What must be protected?', 'Guests’ names, phone numbers and payment details'],
+            ['Loading times', 'Will it open on slow data?', 'Small, compressed photographs on the home page'],
+            ['Legal', 'What do the rules say?', 'Permission for every photo, and a privacy notice'],
+          ],
+        },
         { b: 'h2', text: 'Multimedia requirements' },
         {
           b: 'p',
@@ -259,6 +346,26 @@ export const m2: Module = {
           text: 'Every piece of media improves the message and worsens the loading time. A good requirements document says which way that trade-off is being made and why — *large photographs are acceptable on the gallery page but not on the home page*, for instance.',
         },
 
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'A tuition class wants a website. Name two audiences.',
+              a: '**Students** already in the class and **parents** looking for a class for their child. Future students, or the teachers themselves, also count.',
+            },
+            {
+              level: 'try-it',
+              q: 'Which of the six headings does this belong to: “Pages must open within 3 seconds on mobile data”?',
+              a: '**Loading times.** It says how fast the site must be, not what is on it.',
+            },
+            {
+              level: 'exam',
+              q: 'A dental clinic wants a website where patients book appointments. State **three** user requirements, each under a different heading. (3 marks)',
+              a: '**Content:** the clinic’s hours, services and prices. **Security:** patients’ details must be kept private. **Usability:** the booking form must be easy to use on a phone. Naming the heading shows the marker you know the list.',
+            },
+          ],
+        },
         {
           b: 'quiz',
           questions: [
@@ -335,6 +442,21 @@ export const m2: Module = {
       ],
       blocks: [
         {
+          b: 'plain',
+          text: 'Plan a site in three steps. Decide **which pages** you need. Decide **what goes on each one**. Then decide **which page links to which**. Use a pencil, because rubbing out is faster than rewriting code.',
+          like: 'building a house. You draw the rooms, decide what each is for, and then decide where the doors go. The links are the doors. Nobody starts by painting a wall.',
+        },
+        {
+          b: 'words',
+          items: [
+            { w: 'Home page', m: 'The first page of a site, with links to the rest.' },
+            { w: 'Layout', m: 'Where things sit on the page.' },
+            { w: 'Header / footer', m: 'The strip across the top / the strip across the bottom.' },
+            { w: 'Navigation', m: 'The menu of links that moves you between pages.' },
+            { w: 'Sidebar', m: 'A narrow column beside the main content.' },
+          ],
+        },
+        {
           b: 'lead',
           text: 'Three decisions turn requirements into something buildable: **which pages exist**, **what goes on each page**, and **how a visitor gets from one to another**. Do them in that order.',
         },
@@ -408,6 +530,18 @@ export const m2: Module = {
           text: 'Whichever shape you choose, two rules hold. Every page carries a link **back to the home page**, and no useful page is more than two or three clicks from the start.',
         },
 
+        { b: 'h3', text: 'Which shape suits which site?' },
+        {
+          b: 'table',
+          firstColHead: true,
+          head: ['Shape', 'Picture it as', 'Good for'],
+          rows: [
+            ['Linear', 'Beads on a string: next, next, next', 'A tutorial, a quiz, paying at a shop'],
+            ['Hierarchical', 'A family tree: home at the top, branches below', 'Most sites: schools, businesses'],
+            ['Hub and spoke', 'A bicycle wheel: every page goes out from home and comes back to home', 'A small site with separate topics'],
+            ['Networked', 'A spider’s web: any page can link to any other', 'Wikipedia'],
+          ],
+        },
         { b: 'h2', text: 'Writing it down' },
         {
           b: 'p',
@@ -435,6 +569,26 @@ export const m2: Module = {
           ],
         },
 
+        {
+          b: 'practice',
+          items: [
+            {
+              level: 'warm-up',
+              q: 'Name the five regions of a typical page layout, from top to bottom.',
+              a: '**Header**, **navigation**, **main content** with a **sidebar** beside it, and the **footer**.',
+            },
+            {
+              level: 'try-it',
+              q: 'Kamala’s batik shop wants to show items, take orders and tell her story. List the pages and give a reason for each.',
+              a: '**Home**: welcome and links. **Shop**: every item and price. **Order**: the order form. **About**: her story. **Contact**: address and phone. Five is plenty, because each one serves an objective.',
+            },
+            {
+              level: 'exam',
+              q: 'Give **two** reasons why the navigation menu should be the same on every page. (2 marks)',
+              a: 'Visitors **learn where it is once** and never have to search for it again (1). They can **reach any section from any page** without going back to the home page (1).',
+            },
+          ],
+        },
         {
           b: 'challenge',
           spec: {

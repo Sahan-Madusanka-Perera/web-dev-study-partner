@@ -4,6 +4,8 @@ import { TagExplorerWidget } from '../components/widgets/HtmlWidgets'
 import { cssReference, glossary, phpReference, sqlReference, type RefEntry } from '../data/reference'
 import { CodeView } from '../components/blocks/CodePanel'
 import type { Lang } from '../types/content'
+import { modules } from '../data/course'
+import { rich } from '../lib/rich'
 import { cn } from '../lib/cn'
 
 const TABS = [
@@ -14,11 +16,29 @@ const TABS = [
   { key: 'glossary', label: 'Glossary', accent: 'var(--accent)' },
 ] as const
 
+/** The hand-written glossary, then every word a lesson introduces, so a
+ *  new word added to a lesson turns up here without a second edit. */
+const allWords: RefEntry[] = (() => {
+  const seen = new Set(glossary.map((e) => e.name.toLowerCase()))
+  const out = [...glossary]
+  for (const m of modules)
+    for (const lesson of m.lessons)
+      for (const b of lesson.blocks) {
+        if (b.b !== 'words') continue
+        for (const { w, m: meaning } of b.items) {
+          if (seen.has(w.toLowerCase())) continue
+          seen.add(w.toLowerCase())
+          out.push({ name: w, group: `First met in ${m.title}`, what: meaning })
+        }
+      }
+  return out
+})()
+
 const DATA: Record<string, { entries: RefEntry[]; lang: Lang }> = {
   css: { entries: cssReference, lang: 'css' },
   php: { entries: phpReference, lang: 'php' },
   sql: { entries: sqlReference, lang: 'sql' },
-  glossary: { entries: glossary, lang: 'text' },
+  glossary: { entries: allWords, lang: 'text' },
 }
 
 export function ReferencePage() {
@@ -117,7 +137,7 @@ function RefTable({ entries, lang }: { entries: RefEntry[]; lang: Lang }) {
                     {e.name}
                   </code>
                   <span className="min-w-0 flex-1 text-[0.9rem] leading-relaxed text-ink-2">
-                    {e.what}
+                    {lang === 'text' ? rich(e.what) : e.what}
                   </span>
                 </div>
                 {e.example && (

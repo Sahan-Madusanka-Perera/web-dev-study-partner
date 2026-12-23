@@ -1,6 +1,7 @@
 import puppeteer from 'puppeteer-core'
+import { chromePath } from './chrome.mjs'
 const browser = await puppeteer.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath: chromePath,
   headless: 'new', args: ['--no-sandbox'],
 })
 const page = await browser.newPage()
